@@ -9,7 +9,7 @@ Portfolio v3 needs a distinctive interface that demonstrates frontend craft with
 
 ## Decision
 
-Use `docs/design/v3-reference.md` as the canonical visual specification. Recreate approved behavior with maintainable Astro components and standards-based web APIs.
+Use `docs/design/v3-reference.md` as the canonical visual specification. Recreate approved behavior with maintainable React components and standards-based web APIs.
 
 Use the following design direction:
 
@@ -34,11 +34,11 @@ Interactive elements must use semantic controls, visible focus states, keyboard 
 - The implementation preserves the reference's visual identity without depending on generated code.
 - Central tokens make visual changes deliberate and consistent.
 - Accessibility and responsive behavior are design requirements rather than cleanup tasks.
-- Component documentation and production rendering consume the same Astro components and CSS tokens.
+- Component documentation and production rendering consume the same React components and CSS tokens.
 
 ### Negative
 
 - Recreating the reference faithfully takes longer than embedding or copying its output.
 - Complex interactions may eventually justify a client UI integration, but that decision is deferred until the interaction exists.
 - Motion and layered effects require performance testing on lower-powered devices.
-- The Astro Storybook integration is community maintained and must be upgraded or replaced if it stops supporting the active Astro and Storybook majors, static builds, or browser story tests.
+- The Next.js Storybook integration is community maintained and must be upgraded or replaced if it stops supporting the active Next.js and Storybook majors, static builds, or browser story tests.

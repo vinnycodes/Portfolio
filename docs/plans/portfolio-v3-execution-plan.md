@@ -2,23 +2,23 @@
 
 ## Objective
 
-Build Portfolio v3 from a clean Astro foundation in a pnpm and Turborepo monorepo. Keep the public experience static by default, add dependencies only for implemented features, and preserve a clear path to Sanity, Vercel Functions, managed data, and background workers.
+Build Portfolio v3 from a clean Next.js foundation in a pnpm and Turborepo monorepo. Keep the public experience static by default, add dependencies only for implemented features, and preserve a clear path to Prismic, Vercel Functions, managed data, and background workers.
 
 ## Architecture
 
 ```text
 /
 ├── apps/
-│   └── web/       # Astro 7, deployed to Vercel
+│   └── web/       # Next.js, deployed to Vercel
 ├── docs/
 ├── package.json
 ├── pnpm-workspace.yaml
 └── turbo.json
 ```
 
-- **Web:** Astro 7 with no client framework by default.
+- **Web:** Next.js with no client framework by default.
 - **Styles:** Modern CSS and custom properties; add tooling only when justified.
-- **Content:** Sanity and `apps/studio` are introduced during the content phase.
+- **Content:** Prismic and `apps/web` are introduced during the content phase.
 - **Hosting:** Vercel provides previews, production delivery, and bounded server functions.
 - **Database:** Managed PostgreSQL with pgvector when application or retrieval features require it.
 - **Workers:** A dedicated worker platform or DigitalOcean only for long-running workloads.
@@ -37,7 +37,7 @@ Build Portfolio v3 from a clean Astro foundation in a pnpm and Turborepo monorep
 **Status:** Complete (2026-09-30)
 
 1. Remove the legacy application and dependency graph.
-2. Create a fresh Astro 7 application under `apps/web`.
+2. Create a fresh Next.js application under `apps/web`.
 3. Pin Node 24 and pnpm 12.6.0.
 4. Add Turborepo and root commands for development, checking, building, previewing, and formatting.
 5. Keep raw design exports private and ignored.
@@ -54,8 +54,8 @@ Build Portfolio v3 from a clean Astro foundation in a pnpm and Turborepo monorep
 
 **Status:** Complete (2026-09-30)
 
-1. Add GitHub Actions for frozen installation, formatting, linting, Astro checks, browser story tests, and production builds.
-2. Lint Astro templates, TypeScript, and Storybook authoring.
+1. Add GitHub Actions for frozen installation, formatting, linting, TypeScript checks, browser story tests, and production builds.
+2. Lint React components, TypeScript, and Storybook authoring.
 3. Test every component story in Chromium under light and dark themes, with accessibility violations treated as failures.
 4. Keep quality commands workspace-aware and runnable from the root.
 
@@ -82,40 +82,30 @@ Build Portfolio v3 from a clean Astro foundation in a pnpm and Turborepo monorep
 - No styling dependency has been added without an implemented need.
 - Storybook builds statically and all stories pass browser and accessibility checks in both themes.
 
-## Phase 4: Sanity Foundation
+## Phase 4: Prismic Foundation
 
-1. Create a new Sanity project and production dataset.
-2. Scaffold Sanity Studio in `apps/studio`.
-3. Define schemas for site settings, profile information, social links, projects, notes, pages, images, and SEO.
-4. Configure schema extraction and generated TypeScript types.
-5. Configure local, Vercel preview, and production CORS origins.
-6. Deploy Studio through Sanity.
+1. Create a Prismic repository and connect Slice Machine in `apps/web`.
+2. Define models for settings, profiles, projects, notes, pages, SEO, and reusable slices.
+3. Generate TypeScript types from the models.
+4. Configure previews and the Prismic toolbar.
+5. Configure local, preview, and production domains.
 
 ### Environment Variables
 
 ```text
-# apps/web
-PUBLIC_SANITY_PROJECT_ID=
-PUBLIC_SANITY_DATASET=
-PUBLIC_SANITY_API_VERSION=
-
-# Add only with protected server-side draft access
-SANITY_API_READ_TOKEN=
-
-# apps/studio
-SANITY_STUDIO_PROJECT_ID=
-SANITY_STUDIO_DATASET=
-SANITY_STUDIO_PREVIEW_URL=
+NEXT_PUBLIC_PRISMIC_ENVIRONMENT=
+PRISMIC_ACCESS_TOKEN=
+PRISMIC_WEBHOOK_SECRET=
 ```
 
 Commit example environment files, never credentials.
 
 ## Phase 5: Profile Vertical Slice
 
-1. Add the typed Sanity client and colocated GROQ profile query.
+1. Add the typed Prismic client and colocated Prismic API profile query.
 2. Build the profile and social-link cards from published content.
 3. Handle optional and unavailable content intentionally.
-4. Add a Sanity publish webhook that triggers a Vercel rebuild.
+4. Add a Prismic publish webhook that triggers a Vercel rebuild.
 5. Validate the complete content-to-page workflow before expanding schema usage.
 
 ### Completion Criteria
@@ -152,14 +142,14 @@ Commit example environment files, never credentials.
 1. Connect `apps/web` to Vercel.
 2. Keep `master` as production and enable previews for `v3` and pull requests.
 3. Add environment variables with development, preview, and production scope.
-4. Connect Sanity publish events to a Vercel deploy hook.
+4. Connect Prismic publish events to the protected revalidation Route Handler.
 5. Attach the custom domain only after launch QA passes.
 
 ## Phase 9: Launch Verification
 
 1. Run formatting, framework checks, tests where present, and production builds across the monorepo.
 2. Verify Vercel preview and production deployment behavior.
-3. Verify Sanity publishing and rebuild hooks.
+3. Verify Prismic publishing and rebuild hooks.
 4. Audit responsive behavior, accessibility, keyboard navigation, and reduced motion.
 5. Validate metadata, canonical URLs, sitemap, robots directives, and social previews.
 6. Measure Core Web Vitals and fix avoidable regressions.
@@ -169,10 +159,10 @@ Commit example environment files, never credentials.
 
 Add dynamic infrastructure only when a feature requires it.
 
-1. Install `@astrojs/vercel` with the first server-rendered route or endpoint.
+1. Install `Next.js dynamic rendering` with the first server-rendered route or endpoint.
 2. Run bounded authentication, orchestration, and chat requests in Vercel Functions.
 3. Add managed PostgreSQL and pgvector for durable application data or semantic retrieval.
-4. Trigger content ingestion from protected Sanity webhooks.
+4. Trigger content ingestion from protected Prismic webhooks.
 5. Run long embedding, indexing, or scheduled jobs on a dedicated worker service.
 6. Do not provision an idle server before persistent workloads justify it.
 

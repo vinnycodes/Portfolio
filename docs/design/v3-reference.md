@@ -105,7 +105,7 @@ Content and links must be validated before publishing; mockup copy is not automa
 ## Implementation Boundaries
 
 - Do not copy generated templates, scripts, inline styles, or remote asset URLs into production.
-- Start with Astro, modern CSS, and browser APIs.
+- Start with Next.js, modern CSS, and browser APIs.
 - Add a client framework only when interaction complexity demonstrates a maintainability benefit.
 - Self-host only assets with confirmed usage rights.
 - Test blur, shadows, canvas work, and pointer effects on lower-powered mobile devices.

@@ -1,11 +1,9 @@
 # build output
 **/dist/
+**/.next/
 **/storybook-static/
 .turbo/
 .vercel/
-
-# generated types
-**/.astro/
 
 # dependencies
 **/node_modules/

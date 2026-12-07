@@ -1,6 +1,6 @@
 # Portfolio v3 Roadmap
 
-This roadmap tracks the Astro, Sanity, and Vercel rebuild from foundation through launch. Detailed implementation steps and completion criteria live in `docs/plans/portfolio-v3-execution-plan.md`.
+This roadmap tracks the Next.js, Prismic, and Vercel rebuild from foundation through launch. Detailed implementation steps and completion criteria live in `docs/plans/portfolio-v3-execution-plan.md`.
 
 ## Phase 0: Governance
 
@@ -13,7 +13,7 @@ This roadmap tracks the Astro, Sanity, and Vercel rebuild from foundation throug
 **Status:** Complete (2026-09-30)
 
 - Create the pnpm and Turborepo workspace.
-- Create a fresh Astro 7 application in `apps/web` and discard the legacy implementation.
+- Create a fresh Next.js application in `apps/web` and discard the legacy implementation.
 - Pin Node and pnpm versions and establish root commands.
 - Keep raw design-reference artifacts private and ignored.
 - Verify the minimal application before adding integrations.
@@ -38,18 +38,18 @@ This roadmap tracks the Astro, Sanity, and Vercel rebuild from foundation throug
 - Implement accessible focus and reduced-motion behavior with the initial components.
 - Maintain granular Storybook documentation for foundations, actions, navigation, surfaces, layouts, and composed patterns.
 
-## Phase 4: Sanity Foundation
+## Phase 4: Prismic Foundation
 
-- Create a new Sanity project and production dataset.
-- Scaffold Sanity Studio in `apps/studio`.
+- Create a new Prismic repository and production dataset.
+- Scaffold Slice Machine in `apps/web`.
 - Define profile, social-link, project, note, page, image, and SEO schemas.
-- Generate TypeScript types from schemas and GROQ queries.
-- Deploy Studio through Sanity and configure allowed origins.
+- Generate TypeScript types from schemas and Prismic API queries.
+- Deploy Studio through Prismic and configure allowed origins.
 
 ## Phase 5: Profile Vertical Slice
 
-- Add the typed Sanity client and profile query to `apps/web`.
-- Build the profile and social-card experience from published Sanity content.
+- Add the typed Prismic client and profile query to `apps/web`.
+- Build the profile and social-card experience from published Prismic content.
 - Handle optional and unavailable content intentionally.
 - Trigger a Vercel rebuild when relevant content is published.
 - Validate the complete content-to-page workflow before expanding the schema usage.
@@ -76,14 +76,14 @@ This roadmap tracks the Astro, Sanity, and Vercel rebuild from foundation throug
 - Connect `apps/web` to Vercel.
 - Keep `master` as production and use `v3` and pull requests for previews.
 - Configure development, preview, and production environment variables.
-- Connect Sanity publish events to a Vercel deploy hook.
+- Connect Prismic publish events to a Vercel deploy hook.
 - Attach the production domain only after launch checks pass.
 
 ## Phase 9: Launch
 
 - Seed and review production content.
 - Complete accessibility, responsive, SEO, and performance audits.
-- Verify Sanity publishing, preview deployments, and production rebuilds.
+- Verify Prismic publishing, preview deployments, and production rebuilds.
 - Merge `v3` into `master` and promote the new site.
 
 ## Future Application Work

@@ -1,18 +1,14 @@
-import type { StorybookConfig } from '@storybook-astro/framework';
+import type { StorybookConfig } from '@storybook/nextjs-vite';
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|ts)'],
+  stories: ['../src/**/*.stories.@(ts|tsx)'],
   addons: [
-    '@storybook/addon-docs',
     '@storybook/addon-a11y',
+    '@storybook/addon-docs',
     '@storybook/addon-themes',
     '@storybook/addon-vitest',
   ],
-  framework: {
-    name: '@storybook-astro/framework',
-    options: {},
-  },
-  staticDirs: ['../public'],
+  framework: { name: '@storybook/nextjs-vite', options: {} },
 };
 
 export default config;

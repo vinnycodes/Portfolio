@@ -1,47 +1,38 @@
 # 001 - Application Architecture
 
-**Date:** 2026-09-28
-**Status:** Accepted
+**Date:** 2026-12-07
+**Status:** Accepted (supersedes the Astro decision dated 2026-09-28)
 
 ## Context
 
-Portfolio v3 needs fast public pages, focused client-side interactions, structured editorial content, and a path to future authenticated and AI-backed features. The initial release does not require a persistent application server or database.
-
-The architecture should keep the launch simple without forcing future dynamic features into the same deployment model.
+Portfolio v3 needs fast public pages and structured editorial content, but it
+also needs a straightforward path to authenticated features, webhooks,
+scheduled jobs, and other backend capabilities. The team is already productive
+with React and Next.js and values an integrated platform for routing, layouts,
+caching, metadata, and server endpoints.
 
 ## Decision
 
-Use Astro 7 in a pnpm and Turborepo monorepo. The initial workspace contains only the web application:
+Use Next.js with the App Router in the existing pnpm and Turborepo monorepo.
+React Server Components are the default component boundary. Add Client
+Components only when browser state, effects, or event handlers require them.
 
-```text
-/
-├── apps/
-│   └── web/       # Astro 7
-├── docs/
-├── package.json
-├── pnpm-workspace.yaml
-└── turbo.json
-```
-
-The web application uses Astro for routing, layouts, content rendering, and static generation. Client-side JavaScript and UI-framework integrations are opt-in and are added only when a concrete interaction requires them.
-
-Sanity Studio will be added later as `apps/studio`. Sanity will own editorial content and media; it will not be the application database for future user data.
-
-Published pages are generated statically by default. On-demand routes and API endpoints can be added with the Vercel adapter when a concrete feature needs them.
-
-Shared packages will be introduced only when code is genuinely reused across applications. The initial monorepo will not add speculative package abstractions.
+Generate public content statically and use Next.js cache revalidation after CMS
+publishing. Use Route Handlers for bounded backend work such as CMS webhooks,
+authentication callbacks, and endpoints invoked by Vercel Cron.
 
 ## Consequences
 
 ### Positive
 
-- Public pages ship minimal JavaScript and remain fast and search-friendly.
-- Future applications and integrations can evolve independently.
-- The repository has one command surface for development, validation, and builds.
-- Dynamic services can be added without converting the entire site to server rendering.
+- Routing, layouts, metadata, caching, revalidation, and backend endpoints use
+  one maintained application model.
+- Static pages remain fast while dynamic features have a direct upgrade path.
+- Prismic preview and visual-editing integrations have first-party Next.js
+  support.
 
 ### Negative
 
-- Monorepo tooling adds configuration beyond a single Astro application.
-- Build-time content requires a rebuild after publishing.
-- Features spanning Sanity, the web app, and future services need explicit integration boundaries.
+- The framework surface is larger than a static-first Astro site.
+- Developers must avoid unnecessary client JavaScript.
+- Existing Astro components and stories require migration.

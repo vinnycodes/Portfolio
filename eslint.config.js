@@ -1,32 +1,18 @@
-import js from '@eslint/js';
-import astro from 'eslint-plugin-astro';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTypeScript from 'eslint-config-next/typescript';
 import storybook from 'eslint-plugin-storybook';
-import globals from 'globals';
-import tseslint from 'typescript-eslint';
 
-export default tseslint.config(
-  {
-    ignores: [
-      '**/.astro/**',
-      '**/dist/**',
-      '**/node_modules/**',
-      '**/storybook-static/**',
-      '.turbo/**',
-      'Vinnycodes_bento_grid_redesign/**',
-    ],
-  },
-  js.configs.recommended,
-  ...tseslint.configs.recommended,
-  ...astro.configs['flat/recommended'],
-  ...astro.configs['flat/jsx-a11y-recommended'],
+export default defineConfig(
+  ...nextVitals,
+  ...nextTypeScript,
   ...storybook.configs['flat/recommended'],
-  {
-    files: ['**/*.{js,mjs,cjs,ts}'],
-    languageOptions: {
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-      },
-    },
-  }
+  globalIgnores([
+    '**/.next/**',
+    '**/dist/**',
+    '**/node_modules/**',
+    '**/storybook-static/**',
+    '.turbo/**',
+    'Vinnycodes_bento_grid_redesign/**',
+  ])
 );

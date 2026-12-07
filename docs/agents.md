@@ -68,11 +68,11 @@ Available scripts:
 
 ### Testing
 
-Add tests with the first behavior that benefits from automated coverage. Astro pages and layouts are validated through framework checks and production builds until a dedicated test layer is justified. When modifying tested behavior, update its tests in the same change.
+Add tests with the first behavior that benefits from automated coverage. Next.js routes and layouts are validated through framework checks and production builds until a dedicated test layer is justified. When modifying tested behavior, update its tests in the same change.
 
 ### TypeScript
 
-All new code must be typed. No `any` unless explicitly justified in a comment. Web types live in `apps/web/src/types/`; generated Sanity types live with the application that generates them unless they become genuinely shared.
+All new code must be typed. No `any` unless explicitly justified in a comment. Web types live in `apps/web/src/types/`; generated Prismic types live with the application that generates them unless they become genuinely shared.
 
 ---
 
@@ -80,15 +80,15 @@ All new code must be typed. No `any` unless explicitly justified in a comment. W
 
 ### File Structure
 
-- **Astro application** -> `apps/web/`
-- **Astro pages** -> `apps/web/src/pages/`
-- **Astro components** -> `apps/web/src/components/*.astro`
+- **Next.js application** -> `apps/web/`
+- **Next.js routes** -> `apps/web/src/pages/`
+- **React components** -> `apps/web/src/components/*.tsx`
 - **Interactive islands** -> colocated with the web component that owns the behavior
 - **Web types** -> `apps/web/src/types/`
 - **Data and content config** -> `apps/web/src/data/`
 - **Styles** -> `apps/web/src/styles/`
 - **Web tests** -> colocated or under `apps/web/src/test/` when introduced
-- **Sanity Studio** -> `apps/studio/` when introduced
+- **Slice Machine** -> `apps/web/` when introduced
 - **Governance docs** -> `docs/`
 
 ### Styling
@@ -97,7 +97,7 @@ Use modern CSS, custom properties, and cascade layers as the default styling sys
 
 ### Interactive Islands
 
-Prefer Astro and browser APIs. When a feature justifies a client framework, keep hydrated islands small and focused. Data fetching, routing, and static rendering remain in Astro unless a documented decision changes that boundary.
+Prefer React Server Components and browser APIs. When a feature justifies a client framework, keep hydrated islands small and focused. Data fetching, routing, and static rendering remain in Next.js unless a documented decision changes that boundary.
 
 ---
 
@@ -131,7 +131,7 @@ The InteractiveWorkspace component was resetting selectedTab to 1 on every
 app click, even when the same app was already selected. Added an early
 return guard to preserve tab state during redundant selections.
 
-docs(decisions): record Sanity content architecture
+docs(decisions): record Prismic content architecture
 ```
 
 ### Rules

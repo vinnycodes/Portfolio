@@ -144,3 +144,27 @@ Running log of decisions, learnings, and pitfalls encountered during development
 - Design tokens are split across SCSS variables and Tailwind config with no single source of truth. Consolidation is deferred but tracked.
 
 **Pitfalls:** None yet — this is the foundation. The risk is over-governing a solo project. Keep governance lightweight; add process only when it prevents a real problem.
+
+# 2026-12-07 - Next.js and Prismic architecture migration
+
+**What:** Replaced Astro with the Next.js App Router, migrated the production
+shell and core Storybook stories to React, and added a Prismic client foundation
+with protected cache revalidation.
+
+**Decisions:**
+
+- Public pages remain statically generated while Route Handlers provide bounded
+  backend capabilities.
+- React Server Components are the default; Client Components are introduced
+  only for browser interactions.
+- Prismic publishing revalidates Next.js caches instead of triggering full
+  deployments.
+- Storybook uses the official Next.js Vite framework.
+
+**Learnings:** Next.js preserves static delivery while adding routing, layouts,
+caching, webhooks, and future cron endpoints within one application.
+
+**Pitfalls:** Playwright browsers may need reinstalling after dependency
+updates. Current Slice Machine packages report upstream deprecation and a
+TypeScript 5 peer range while the application uses the pinned TypeScript
+version.

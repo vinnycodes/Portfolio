@@ -4,8 +4,8 @@ pnpm-lock.yaml
 
 # Build outputs
 **/dist/
+**/.next/
 **/storybook-static/
-**/.astro/
 .turbo/
 
 # Environment files
