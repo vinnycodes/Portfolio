@@ -1,7 +1,8 @@
 import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import type { Preview } from '@storybook/nextjs-vite';
 
-import '../src/styles/global.css';
+import '../src/styles/tailwind.css';
+import '../src/styles/global.scss';
 
 const preview: Preview = {
   parameters: {

@@ -19,6 +19,7 @@ pnpm-lock.yaml
 coverage/
 
 # Generated files
+**/next-env.d.ts
 *.min.js
 *.min.css
 

@@ -74,7 +74,8 @@ This roadmap tracks the Next.js, Prismic, and Vercel rebuild from foundation thr
 **Status:** In progress
 
 - Connect `apps/web` to Vercel.
-- Keep `master` as production and use `v3` and pull requests for previews.
+- Keep `prod` as production, promote only from `master`, and use pull requests
+  for previews.
 - Configure development, preview, and production environment variables.
 - Connect Prismic publish events to a Vercel deploy hook.
 - Attach the production domain only after launch checks pass.
@@ -84,7 +85,8 @@ This roadmap tracks the Next.js, Prismic, and Vercel rebuild from foundation thr
 - Seed and review production content.
 - Complete accessibility, responsive, SEO, and performance audits.
 - Verify Prismic publishing, preview deployments, and production rebuilds.
-- Merge `v3` into `master` and promote the new site.
+- Merge the approved integration branch into `master`, then promote `master`
+  into `prod` after CI and Vercel checks pass.
 
 ## Future Application Work
 

@@ -1,3 +1,5 @@
+@use 'abstracts/variables' as vars;
+
 @layer tokens {
   :root {
     color-scheme: dark;
@@ -45,12 +47,12 @@
     --border-thin: 1px;
 
     /* Layout */
-    --layout-max-width: 80rem;
+    --layout-max-width: #{vars.$layout-max-width};
     --layout-gutter: clamp(1rem, 4vw, 2.5rem);
     --grid-gap: clamp(1rem, 3vw, 1.75rem);
-    --card-min-height: 16.875rem;
-    --breakpoint-tablet: 40rem;
-    --breakpoint-desktop: 62.5rem;
+    --card-min-height: #{vars.$card-min-height};
+    --breakpoint-tablet: #{vars.$breakpoint-tablet};
+    --breakpoint-desktop: #{vars.$breakpoint-desktop};
 
     /* Motion */
     --duration-instant: 100ms;

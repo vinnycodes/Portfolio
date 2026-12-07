@@ -1,8 +1,9 @@
-@layer reset, tokens, base, components, utilities;
+@use 'abstracts/mixins' as mix;
+@use 'actions';
+@use 'components';
+@use 'tokens';
 
-@import './tokens.css';
-@import './actions.css';
-@import './components.css';
+@layer reset, tokens, base, components, utilities;
 
 @font-face {
   font-family: 'Figtree';
@@ -95,7 +96,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@include mix.reduced-motion {
   *,
   *::before,
   *::after {

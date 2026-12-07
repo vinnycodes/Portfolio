@@ -1,6 +1,6 @@
 # 004 - Hosting And Delivery
 
-**Date:** 2026-09-28
+**Date:** 2026-12-07
 **Status:** Accepted
 
 ## Context
@@ -13,9 +13,13 @@ Deploy `apps/web` to Vercel through its Git integration.
 
 Keep the Vercel project rooted at the repository root. The tracked `vercel.json` runs the frozen workspace install and root Turbo build, then publishes the static Next.js output from `apps/web/.next`.
 
-- `master` is the production branch.
-- `v3` and pull requests receive preview deployments.
-- The production domain is attached after the v3 launch checks pass.
+- `prod` is the production branch and the only source for the live site.
+- Approved integration branches merge into `master`.
+- Only `master` may merge into `prod`.
+- Pull requests and non-production branches receive preview deployments.
+- GitHub rulesets require CI, merge-direction, and Vercel checks before
+  protected branches can advance.
+- The production domain is attached only to successful `prod` deployments.
 - Failed builds do not replace the last healthy production deployment.
 - Slice Machine is hosted separately by Prismic.
 

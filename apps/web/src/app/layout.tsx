@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import '../styles/global.css';
+import '../styles/tailwind.css';
+import '../styles/global.scss';
 
 export const metadata: Metadata = {
   title: 'Vinny Codes · Frontend Engineer',

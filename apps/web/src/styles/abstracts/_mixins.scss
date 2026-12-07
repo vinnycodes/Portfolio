@@ -1,0 +1,17 @@
+@mixin above($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin motion-enabled {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

@@ -93,7 +93,12 @@ All new code must be typed. No `any` unless explicitly justified in a comment. W
 
 ### Styling
 
-Use modern CSS, custom properties, and cascade layers as the default styling system. Add preprocessors or utility frameworks only when a concrete limitation justifies the dependency. Reserve inline styles for genuinely dynamic values that cannot be represented by classes or CSS custom properties.
+Use SCSS variables, functions, mixins, partials, custom properties, and cascade
+layers for the design system and reusable visual behavior. Use Tailwind for
+localized utilities that do not justify a reusable selector. Both systems must
+consume the same runtime tokens; do not duplicate component styling or brand
+values across them. Reserve inline styles for genuinely dynamic values that
+cannot be represented by classes or CSS custom properties.
 
 ### Interactive Islands
 

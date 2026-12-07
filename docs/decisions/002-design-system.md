@@ -1,6 +1,6 @@
 # 002 - Portfolio v3 Design System
 
-**Date:** 2026-09-28
+**Date:** 2026-12-07
 **Status:** Accepted
 
 ## Context
@@ -16,10 +16,16 @@ Use the following design direction:
 - Dark, layered bento surfaces with clear visual hierarchy.
 - Figtree as the self-hosted primary typeface.
 - Explicit tokens for color, typography, spacing, radii, shadows, and motion.
-- Modern CSS, custom properties, and cascade layers as the initial styling system.
+- SCSS variables, functions, mixins, and partials for tokens, themes, responsive
+  behavior, and reusable component styling.
+- Tailwind CSS for localized utility adjustments that do not justify a reusable
+  selector.
+- Separate SCSS and Tailwind entry points that share runtime CSS custom
+  properties rather than duplicate brand tokens.
 - Storybook as the executable design-system workspace for foundations, production primitives, responsive states, and accessibility contracts.
 - Browser-backed Storybook tests in both themes, with automated accessibility violations treated as failures.
-- Additional styling or UI dependencies only when the implementation demonstrates a concrete need.
+- Prefer SCSS for system behavior and Tailwind for local composition; do not
+  reproduce the same component styling in both.
 - Responsive layouts designed for mobile and desktop rather than scaled from one fixed canvas.
 - Restrained interaction feedback with reduced-motion alternatives.
 
@@ -33,6 +39,8 @@ Interactive elements must use semantic controls, visible focus states, keyboard 
 
 - The implementation preserves the reference's visual identity without depending on generated code.
 - Central tokens make visual changes deliberate and consistent.
+- Mixins and functions provide consistent responsive behavior.
+- Tailwind keeps small component-level adjustments close to their markup.
 - Accessibility and responsive behavior are design requirements rather than cleanup tasks.
 - Component documentation and production rendering consume the same React components and CSS tokens.
 
@@ -41,4 +49,5 @@ Interactive elements must use semantic controls, visible focus states, keyboard 
 - Recreating the reference faithfully takes longer than embedding or copying its output.
 - Complex interactions may eventually justify a client UI integration, but that decision is deferred until the interaction exists.
 - Motion and layered effects require performance testing on lower-powered devices.
-- The Next.js Storybook integration is community maintained and must be upgraded or replaced if it stops supporting the active Next.js and Storybook majors, static builds, or browser story tests.
+- Maintaining two styling tools requires a strict ownership boundary.
+- Next.js, Tailwind, Sass, and Storybook upgrades require compatibility checks.

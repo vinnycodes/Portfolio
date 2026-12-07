@@ -168,3 +168,26 @@ caching, webhooks, and future cron endpoints within one application.
 updates. Current Slice Machine packages report upstream deprecation and a
 TypeScript 5 peer range while the application uses the pinned TypeScript
 version.
+
+# 2026-12-07 - Styling and production promotion foundations
+
+**What:** Added SCSS foundations and Tailwind utilities, documented the styling
+boundary, and established `master` to `prod` as the only production promotion
+path.
+
+**Decisions:**
+
+- SCSS owns tokens, themes, functions, mixins, responsive rules, and reusable
+  component styling.
+- Tailwind runs through a separate CSS entry point and is reserved for localized
+  utilities.
+- Both styling systems consume shared runtime CSS custom properties.
+- `prod` is the live Vercel branch; only `master` may promote into it.
+
+**Learnings:** Keeping Tailwind and Sass in separate entry points avoids asking
+Sass to preprocess Tailwind-specific directives while preserving Next.js'
+supported pipelines for both tools.
+
+**Pitfalls:** The merge-direction workflow provides a required status check but
+does not itself configure GitHub branch protection. Repository rulesets must
+require that check alongside CI and Vercel.

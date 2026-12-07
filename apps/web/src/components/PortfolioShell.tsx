@@ -8,7 +8,7 @@ export function PortfolioShell() {
   return (
     <>
       <AmbientBackground />
-      <div className="portfolio-shell">
+      <div className="portfolio-shell min-h-screen">
         <SiteHeader />
         <main>
           <section className="hero" aria-labelledby="hero-title">

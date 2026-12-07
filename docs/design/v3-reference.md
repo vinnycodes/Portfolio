@@ -4,6 +4,13 @@
 
 This document is the tracked visual specification for Portfolio v3. It captures approved design intent without carrying generated mockup code, remote assets, bundled fonts, or private reference material into production.
 
+## Source References
+
+- Visual inspiration: [nevflynn.com](https://nevflynn.com)
+- This written specification is canonical; no public Figma file is currently
+  linked.
+- Private design exports are references only and must remain ignored.
+
 ## Visual Direction
 
 - A dark-first bento portfolio with an optional light theme.
@@ -105,7 +112,7 @@ Content and links must be validated before publishing; mockup copy is not automa
 ## Implementation Boundaries
 
 - Do not copy generated templates, scripts, inline styles, or remote asset URLs into production.
-- Start with Next.js, modern CSS, and browser APIs.
+- Use Next.js, SCSS foundations, targeted Tailwind utilities, and browser APIs.
 - Add a client framework only when interaction complexity demonstrates a maintainability benefit.
 - Self-host only assets with confirmed usage rights.
 - Test blur, shadows, canvas work, and pointer effects on lower-powered mobile devices.

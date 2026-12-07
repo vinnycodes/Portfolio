@@ -17,7 +17,8 @@ Build Portfolio v3 from a clean Next.js foundation in a pnpm and Turborepo monor
 ```
 
 - **Web:** Next.js with no client framework by default.
-- **Styles:** Modern CSS and custom properties; add tooling only when justified.
+- **Styles:** SCSS foundations and shared custom properties, with Tailwind for
+  localized utility adjustments.
 - **Content:** Prismic and `apps/web` are introduced during the content phase.
 - **Hosting:** Vercel provides previews, production delivery, and bounded server functions.
 - **Database:** Managed PostgreSQL with pgvector when application or retrieval features require it.
@@ -26,10 +27,11 @@ Build Portfolio v3 from a clean Next.js foundation in a pnpm and Turborepo monor
 
 ## Branch And Deployment Strategy
 
-- Keep `master` as the production branch.
-- Use `v3` for active rebuild work and Vercel preview deployments.
+- Keep `prod` as the production branch.
+- Use `master` as the protected integration branch and pull requests for Vercel
+  preview deployments.
 - Attach the production domain only after launch readiness is confirmed.
-- Merge `v3` into `master` to promote the rebuild.
+- Merge approved work into `master`, then promote `master` into `prod`.
 - Let Vercel's Git integration own deployment; CI owns validation.
 
 ## Phase 1: Clean Foundation
