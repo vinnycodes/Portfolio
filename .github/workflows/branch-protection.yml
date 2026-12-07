@@ -1,0 +1,49 @@
+name: Branch Protection
+
+on:
+  pull_request:
+    branches:
+      - master
+      - prod
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-source:
+    name: Validate Source Branch
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate merge direction
+        env:
+          SOURCE: ${{ github.head_ref }}
+          TARGET: ${{ github.base_ref }}
+          SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          TARGET_REPO: ${{ github.repository }}
+        run: |
+          if [[ "$SOURCE_REPO" != "$TARGET_REPO" ]]; then
+            echo "External repository merges are prohibited."
+            exit 1
+          fi
+
+          if [[ "$TARGET" == "prod" ]]; then
+            if [[ "$SOURCE" != "master" ]]; then
+              echo "Only master can merge into prod."
+              exit 1
+            fi
+          fi
+
+          if [[ "$TARGET" == "master" ]]; then
+            case "$SOURCE" in
+              preview|beta|testing)
+                ;;
+              *)
+                echo "Invalid source branch for master."
+                exit 1
+                ;;
+            esac
+          fi
+
+          echo "Branch validation passed."
