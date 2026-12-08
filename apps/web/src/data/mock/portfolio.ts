@@ -56,9 +56,19 @@ export const mockPortfolioContent = {
     introduction:
       'I build things that live on the internet. I started at a web agency and I’m now looking for my next opportunity.',
     story: [
-      'I started in an agency environment, learning how to turn ideas into dependable experiences on real deadlines.',
-      'Today I care about the full journey: the problem, the system beneath it, and the details people ultimately see and feel.',
+      'I realized this was the work for me after coding the night away, again and again. I started at a web agency, shipping client sites on real deadlines. These days I’m deep in React and TypeScript, and I run my own server. Yes, I once locked myself out with the wrong SSH key.',
     ],
+    portrait: {
+      src: '/images/about/portrait.webp',
+      alt: 'Engraved portrait of Vinny smiling in a navy polo',
+      width: 900,
+      height: 900,
+    },
+  },
+  about: {
+    title: 'Story',
+    intro:
+      'I’m a software engineer who cares about what people see and touch in the browser.',
   },
   work: {
     title: 'Work',
@@ -232,11 +242,48 @@ export const mockPortfolioContent = {
       status: 'mock',
       reviewNote: 'Confirm dates and final title.',
       title: 'Meltwater',
-      subtitle: 'Global Marketing',
-      period: 'Dates pending',
+      subtitle: 'Software implementation lead, Global Marketing',
+      period: 'Add dates',
+    },
+    {
+      status: 'mock',
+      title: 'Previous company',
+      subtitle: 'Your title',
+      period: 'Add dates',
+    },
+    {
+      status: 'mock',
+      title: 'Web agency',
+      subtitle: 'Frontend Developer',
+      period: 'Add dates',
+    },
+    {
+      status: 'mock',
+      title: 'Earlier role',
+      subtitle: 'Your title',
+      period: 'Add dates',
+    },
+    {
+      status: 'mock',
+      title: 'First role',
+      subtitle: 'Your title',
+      period: 'Add dates',
     },
   ],
-  awards: [],
+  awards: [
+    {
+      status: 'mock',
+      title: 'Award or recognition',
+      subtitle: 'Organization',
+      period: 'Year',
+    },
+    {
+      status: 'mock',
+      title: 'Certification or talk',
+      subtitle: 'Organization',
+      period: 'Year',
+    },
+  ],
   reading: [
     {
       status: 'mock',

@@ -183,6 +183,8 @@ export interface PortfolioContent {
   work: SectionCopy;
   projects: readonly ProjectContent[];
   play: SectionCopy;
+  /** Title and the large lead line; body paragraphs are profile.story. */
+  about: SectionCopy;
   sideProjects: readonly SideProjectContent[];
   featuredSideProject: FeaturedSideProjectContent;
   experience: readonly TimelineEntry[];

@@ -1,0 +1,24 @@
+// About — what utilities can't say cleanly (ADR 008): the portrait frame's
+// layered glow (design: .pframe) and the experience scroller's fade-out
+// mask and thin scrollbar (design: .xs). Layout and text are utilities in
+// the About components.
+
+@layer components {
+  .frame {
+    background:
+      radial-gradient(
+        circle at 50% 35%,
+        rgb(124 92 255 / 22%),
+        rgb(255 95 162 / 12%) 55%,
+        transparent 75%
+      ),
+      var(--color-surface-solid);
+  }
+
+  .scroller {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+}
