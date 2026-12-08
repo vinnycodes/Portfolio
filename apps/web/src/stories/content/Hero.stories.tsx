@@ -24,7 +24,9 @@ export const Default: Story = {};
 export const WordSwap: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const word = canvas.getByRole('button', { name: profile.headline.words[0] });
+    const word = canvas.getByRole('button', {
+      name: profile.headline.words[0],
+    });
     await userEvent.click(word);
     await expect(word).toHaveTextContent(profile.headline.words[1]);
   },

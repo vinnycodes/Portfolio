@@ -7,9 +7,16 @@ const HOUR = 60 * 60 * 1000;
  * first being the current viewer.
  */
 export function mockVisitors(now = Date.now()): Visitor[] {
-  const at = (hoursAgo: number) => new Date(now - hoursAgo * HOUR).toISOString();
+  const at = (hoursAgo: number) =>
+    new Date(now - hoursAgo * HOUR).toISOString();
   return [
-    { id: 'v1', location: 'Los Angeles, CA', countryCode: 'US', lastSeen: at(0), isCurrent: true },
+    {
+      id: 'v1',
+      location: 'Los Angeles, CA',
+      countryCode: 'US',
+      lastSeen: at(0),
+      isCurrent: true,
+    },
     { id: 'v2', location: 'London', countryCode: 'GB', lastSeen: at(0.4) },
     { id: 'v3', location: 'Nairobi', countryCode: 'KE', lastSeen: at(3) },
     { id: 'v4', location: 'Toronto, ON', countryCode: 'CA', lastSeen: at(9) },
