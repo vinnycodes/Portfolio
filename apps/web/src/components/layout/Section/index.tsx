@@ -6,22 +6,25 @@ import styles from './Section.module.scss';
 
 interface RootProps extends ComponentProps<'section'> {
   as?: 'header' | 'main' | 'section' | 'footer';
-  /** Classes for the inner width column (e.g. a grid or flex bar). */
+  /**
+   * Classes for the inner width column. Defaults to a content section's
+   * top rule and vertical space; pass your own to replace them.
+   */
   wrapClassName?: string;
 }
 
 /**
  * Full-width page region with the design's centered `.wrap` column inside.
- * Used for the header, each content section and the footer; spacing
- * belongs to each one's own styles.
+ * Content sections get the design's rule and spacing on the column (the
+ * rule spans the content width, as in the design's main.wrap).
  *
  * @param as - Element to render. Defaults to `section`.
- * @param wrapClassName - Classes for the inner column, e.g. a grid.
+ * @param wrapClassName - Replaces the default rule and spacing, e.g. a grid.
  */
 function Root({
   as: Element = 'section',
   className,
-  wrapClassName,
+  wrapClassName = 'border-t border-border py-(--section-space)',
   children,
   ...props
 }: RootProps) {

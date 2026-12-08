@@ -33,11 +33,7 @@ export function Play({
   reading,
 }: PlayProps) {
   return (
-    <Section.Root
-      id="play"
-      aria-labelledby="play-title"
-      className="border-t border-border py-(--section-space)"
-    >
+    <Section.Root id="play" aria-labelledby="play-title">
       <Section.Title id="play-title" className="mb-9" data-particles-perch>
         {copy.title}
       </Section.Title>

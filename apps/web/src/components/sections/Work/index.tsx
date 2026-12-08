@@ -18,7 +18,7 @@ export function Work({ copy, projects }: WorkProps) {
     <Section.Root
       id="work"
       aria-labelledby="work-title"
-      className="border-t border-border pt-11 pb-2"
+      wrapClassName="border-t border-border pt-11 pb-2"
     >
       <Section.Title id="work-title" className="mb-2" data-particles-perch>
         {copy.title}

@@ -3,7 +3,8 @@ import type { SiteSettings } from '@/types/content';
 
 /**
  * Closing contact section rendered as the page `<footer>`: statement,
- * email link and social links from `SiteSettings`.
+ * email link and social links from `SiteSettings`. It sits outside the
+ * design's main column, so its rule spans the full page width.
  */
 export function Footer({ site }: { site: SiteSettings }) {
   return (
@@ -11,6 +12,7 @@ export function Footer({ site }: { site: SiteSettings }) {
       as="footer"
       id="contact"
       className="border-t border-border pt-(--section-space) pb-8"
+      wrapClassName=""
     >
       <Section.Header>
         <Section.Eyebrow>Have something in mind?</Section.Eyebrow>
