@@ -21,7 +21,7 @@ Keep the Vercel project rooted at the repository root. The tracked `vercel.json`
   protected branches can advance.
 - The production domain is attached only to successful `prod` deployments.
 - Failed builds do not replace the last healthy production deployment.
-- Slice Machine is hosted separately by Prismic.
+- Prismic hosts content modeling and delivery separately from Vercel.
 
 Keep the Next.js site static until a route needs server execution. Add `Next.js dynamic rendering` at that point and use Vercel Functions for bounded request-response work.
 

@@ -165,9 +165,8 @@ with protected cache revalidation.
 caching, webhooks, and future cron endpoints within one application.
 
 **Pitfalls:** Playwright browsers may need reinstalling after dependency
-updates. Current Slice Machine packages report upstream deprecation and a
-TypeScript 5 peer range while the application uses the pinned TypeScript
-version.
+updates. Content tooling must follow the current Prismic CLI and hosted Type
+Builder workflow rather than deprecated local tooling.
 
 # 2026-12-07 - Styling and production promotion foundations
 
@@ -191,3 +190,31 @@ supported pipelines for both tools.
 **Pitfalls:** The merge-direction workflow provides a required status check but
 does not itself configure GitHub branch protection. Repository rulesets must
 require that check alongside CI and Vercel.
+
+# 2026-12-07 - Final design reference sanitation
+
+**What:** Sanitized the tracked final design artifact, isolated the duplicate
+implementation study, documented candidate content and asset provenance, and
+updated the canonical visual specification to match the approved editorial
+portfolio direction.
+
+**Decisions:**
+
+- `Portfolio_final.html` remains tracked as a visual reference but is excluded
+  from the application bundle.
+- `vinnycodes/` remains an ignored local implementation study.
+- The candidate FAQ uses deterministic mock entries with no external model
+  provider.
+- Candidate images remain blocked until ownership and intended use are
+  confirmed.
+- Prismic work will use the current hosted Type Builder and CLI rather than
+  deprecated local modeling packages.
+
+**Learnings:** The generated artifact combines useful visual choreography with
+platform runtime calls and large embedded assets. Sanitizing the reference
+before implementation prevents those dependencies from leaking into the
+production architecture.
+
+**Pitfalls:** Removing a direct provider integration is insufficient when
+deprecated tooling introduces the same provider transitively. Dependency-lock
+verification is part of the sanitation gate.

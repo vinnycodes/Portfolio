@@ -86,7 +86,8 @@ Build Portfolio v3 from a clean Next.js foundation in a pnpm and Turborepo monor
 
 ## Phase 4: Prismic Foundation
 
-1. Create a Prismic repository and connect Slice Machine in `apps/web`.
+1. Create a Prismic repository and configure the Prismic CLI and Type Builder
+   in `apps/web`.
 2. Define models for settings, profiles, projects, notes, pages, SEO, and reusable slices.
 3. Generate TypeScript types from the models.
 4. Configure previews and the Prismic toolbar.

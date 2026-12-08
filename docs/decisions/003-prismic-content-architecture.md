@@ -10,8 +10,9 @@ cleanly with the Next.js application architecture.
 
 ## Decision
 
-Use Prismic as the hosted content platform. Use Slice Machine for reusable page
-sections and Custom Types for settings, projects, notes, and managed pages.
+Use Prismic as the hosted content platform. Use the hosted Type Builder for
+content models and the Prismic CLI to synchronize models, generate types, and
+create component files.
 Generate TypeScript types from the models and fetch content in React Server
 Components.
 
@@ -23,7 +24,8 @@ Prismic owns editorial content and media, not future user data.
 
 ### Positive
 
-- Slice Machine provides composable pages and generated types.
+- The Type Builder and CLI provide composable pages and generated types without
+  a separate local modeling application.
 - First-party Next.js tooling supports previews and visual editing.
 - Publishing can update cached pages without a full deployment.
 

@@ -41,7 +41,7 @@ This roadmap tracks the Next.js, Prismic, and Vercel rebuild from foundation thr
 ## Phase 4: Prismic Foundation
 
 - Create a new Prismic repository and production dataset.
-- Scaffold Slice Machine in `apps/web`.
+- Configure the Prismic CLI and Type Builder for `apps/web`.
 - Define profile, social-link, project, note, page, image, and SEO schemas.
 - Generate TypeScript types from schemas and Prismic API queries.
 - Deploy Studio through Prismic and configure allowed origins.

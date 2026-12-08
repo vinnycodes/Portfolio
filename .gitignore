@@ -20,8 +20,8 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
-# local design references
-**/vinnycodes
+# local implementation studies
+/vinnycodes/
 
 # macOS-specific files
 .DS_Store

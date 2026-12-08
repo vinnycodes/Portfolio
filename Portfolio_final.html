@@ -5,7 +5,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VinnyCodes · Vinny Nyamu, Software Engineer</title>
-<meta name="claude:search" content="Portfolio of Vinny Nyamu, a US-based frontend engineer working in React and TypeScript. A dark page with a headshot wrapped in a glowing aura, a bento image grid, case studies, a Play section with personal interests, an about story, keyboard shortcuts, a custom cursor and a Let’s work together hover menu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -473,13 +472,6 @@ if(hov.matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
 (function(){
 function tick(){try{var t=new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Los_Angeles",timeZoneName:"short"}).format(new Date());document.getElementById("laT").textContent=t}catch(e){}}
 tick();setInterval(tick,30000);
-if(window.claude&&claude.use){claude.use("room").then(function(r){if(!r)return;var v=document.getElementById("vis");function up(){var n=r.peers().length+1;document.getElementById("vc").textContent=n;document.getElementById("vl").textContent=n==1?"here now":"here now";v.hidden=false}var me="",mycc="";try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";me=z.split("/").pop().replace(/_/g," ");var TZ={Los_Angeles:"US",New_York:"US",Chicago:"US",Denver:"US",Phoenix:"US",Anchorage:"US",Honolulu:"US",Toronto:"CA",Vancouver:"CA",Edmonton:"CA",Halifax:"CA",Mexico_City:"MX",Sao_Paulo:"BR",Buenos_Aires:"AR",Bogota:"CO",Lima:"PE",Santiago:"CL",London:"GB",Dublin:"IE",Paris:"FR",Berlin:"DE",Madrid:"ES",Rome:"IT",Amsterdam:"NL",Brussels:"BE",Zurich:"CH",Vienna:"AT",Stockholm:"SE",Oslo:"NO",Copenhagen:"DK",Helsinki:"FI",Warsaw:"PL",Prague:"CZ",Lisbon:"PT",Athens:"GR",Istanbul:"TR",Moscow:"RU",Kiev:"UA",Kyiv:"UA",Nairobi:"KE",Lagos:"NG",Accra:"GH",Johannesburg:"ZA",Cairo:"EG",Addis_Ababa:"ET",Kampala:"UG",Dar_es_Salaam:"TZ",Kolkata:"IN",Calcutta:"IN",Dubai:"AE",Karachi:"PK",Dhaka:"BD",Bangkok:"TH",Jakarta:"ID",Singapore:"SG",Hong_Kong:"HK",Shanghai:"CN",Manila:"PH",Tokyo:"JP",Seoul:"KR",Sydney:"AU",Melbourne:"AU",Perth:"AU",Brisbane:"AU",Auckland:"NZ"};mycc=TZ[z.split("/").pop()]||"";if(!mycc){var lg=(navigator.language||"").split("-")[1];mycc=lg?lg.toUpperCase():""}}catch(e){}
-function flag(c){return c&&c.length===2?String.fromCodePoint(127397+c.charCodeAt(0),127397+c.charCodeAt(1)):""}
-var RN=null;try{RN=new Intl.DisplayNames(["en"],{type:"region"})}catch(e){}
-function cname(c){try{return RN?RN.of(c):c}catch(e){return c}}
-function tip(){var t=document.getElementById("vtip");t.textContent="";var rows=[["Anonymous (you)",me,mycc]];r.peers().forEach(function(q){var c=q.presence&&typeof q.presence.where==="string"?q.presence.where.slice(0,40):"";rows.push(["Anonymous",c,(q.presence&&typeof q.presence.cc==="string"?q.presence.cc.slice(0,2).toUpperCase():"")])});rows.slice(0,8).forEach(function(x){var d=document.createElement("div"),a=document.createElement("span"),b=document.createElement("small");var av=document.createElement("span");av.className="av";av.style.background="hsl("+((x[1]||"?").length*47+x[0].length*13)%360+",65%,55%)";av.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';a.appendChild(av);a.appendChild(document.createTextNode(x[0]));b.textContent=x[1]||"Somewhere";if(x[2]){var tg=document.createElement("em");tg.className="cc";tg.textContent=flag(x[2])+" "+cname(x[2]);tg.title=x[2];b.appendChild(document.createTextNode(" "));b.appendChild(tg)}d.appendChild(a);d.appendChild(b);t.appendChild(d)})}
-function up2(){up();tip()}
-r.presence({page:"home",where:me,cc:mycc}).catch(function(){});r.onPeers(up2);up2()}).catch(function(){})}
 var box=document.getElementById("ask"),btn=document.getElementById("askb"),log=document.getElementById("alog"),sg=document.getElementById("asg"),inp=document.getElementById("ai"),hist=[],busy=false,smp=null;
 var SEED=["What have you built at Meltwater?","What kind of work are you looking for?","What are you building on the side?","How is this site built?"];
 var CTX="You answer questions about Vinny Nyamu for visitors of his portfolio. Facts: software engineer in Los Angeles, CA, open to work. Recently led software implementation on the Meltwater global marketing team. Previously at a web agency. Side projects: P2P browser connections, RAG, architecture work on this site (GitHub cron jobs, webhooks, monorepo, Vercel and Linear integrations). Contact via the links in the footer. Only state these facts; if asked something not covered, say you do not know and point to the contact links. Keep answers under 80 words, friendly, first person as an assistant speaking about Vinny.";
@@ -488,9 +480,8 @@ function add(c,t){var d=document.createElement("div");d.className=c;d.textConten
 var flog=document.getElementById("flog"),fsg=document.getElementById("fsg"),fi=document.getElementById("fi"),inF=false,fc=0;
 function sugF(a){fsg.textContent="";a.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){ask(t)};fsg.appendChild(b)})}
 async function ask(q){if(busy||!q)return;busy=true;inp.value="";fi.value="";var out;if(inF){var d=document.createElement("div"),qq=document.createElement("p");qq.className="q";qq.textContent=q;out=document.createElement("div");out.className="a";out.textContent="Thinking...";d.appendChild(qq);d.appendChild(out);flog.insertBefore(d,flog.firstChild)}else{add("q",q);out=add("a","Thinking...")}
-try{if(!smp)smp=await claude.use("sample");if(!smp)throw 0;
-var r=await smp.json(CTX+"\nConversation so far: "+JSON.stringify(hist.slice(-6))+"\nVisitor question: "+q+"\nReply with JSON only: {\"answer\": string, \"followups\": [three short follow-up questions the visitor might ask next]}",{cache:false});
-out.textContent=r.answer;hist.push({q:q,a:r.answer});if(inF)fc=hist.length;var f=(r.followups||[]).slice(0,3);sug(f);sugF(f)}catch(e){out.textContent="The assistant is not available right now. Use the contact links above.";}
+out.textContent="This reference uses static mock answers. Use the contact links for anything not covered.";
+hist.push({q:q,a:out.textContent});sug(SEED);sugF(SEED);
 busy=false;log.scrollTop=log.scrollHeight}
 sugF(SEED);
 document.getElementById("ff").onsubmit=function(e){e.preventDefault();ask(fi.value.trim())};
