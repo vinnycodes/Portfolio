@@ -17,7 +17,9 @@
  * | prtfo-description | —          | body          | sans    | normal   | muted |
  * | prtfo-eyebrow     | —          | xs, uppercase | sans    | semibold | muted |
  * | prtfo-meta        | small      | sm            | sans    | normal   | muted |
+ * | prtfo-statement   | —          | statement     | display | normal   | text  |
  * | prtfo-label       | —          | ui (15px)     | sans    | medium   | —     |
+ * | prtfo-subheading  | —          | ui (15px)     | sans    | medium   | muted |
  */
 
 @utility prtfo-body {
@@ -88,10 +90,24 @@
   color: var(--color-text-muted);
 }
 
+/* Large serif line that opens a section's copy (design: .story .big). */
+@utility prtfo-statement {
+  font-family: var(--font-display);
+  font-size: var(--text-statement);
+  line-height: var(--text-statement--line-height);
+}
+
 @utility prtfo-label {
+  font-family: var(--font-sans);
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
   line-height: normal;
+}
+
+/* Small muted heading over a list (design: .lists h3, .gh). */
+@utility prtfo-subheading {
+  @apply prtfo-label;
+  color: var(--color-text-muted);
 }
 
 @layer base {

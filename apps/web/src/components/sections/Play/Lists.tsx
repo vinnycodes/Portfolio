@@ -9,7 +9,7 @@ interface ListsProps {
   reading: readonly ReadingItem[];
 }
 
-const heading = 'prtfo-label mb-3.5 font-sans text-text-muted';
+const heading = 'prtfo-subheading mb-3.5';
 const item = 'border-b border-border py-2.75 text-base';
 
 /**
@@ -46,7 +46,10 @@ export function Lists({ inspiration, reading }: ListsProps) {
         <h3 className={heading}>Current reads</h3>
         <ul>
           {reading.map((book) => (
-            <li key={book.title} className={cn(item, styles.read)}>
+            <li
+              key={book.title}
+              className={cn(item, 'after:font-symbol', styles.read)}
+            >
               {book.href ? <a href={book.href}>{book.title}</a> : book.title}
             </li>
           ))}

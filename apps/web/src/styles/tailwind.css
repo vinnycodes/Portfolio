@@ -45,6 +45,9 @@
   --text-heading-sm: 1.875rem;
   --text-heading-sm--line-height: normal;
   --text-heading-sm--letter-spacing: normal;
+  /* About lead line (design: .story .big, 28px serif). */
+  --text-statement: 1.75rem;
+  --text-statement--line-height: 1.25;
   /* 13px: status pills and the card "Open" pill. */
   --text-caption: 0.8125rem;
   /* Section h2 (design: 44px; 36px below layout, see _themes.scss). */

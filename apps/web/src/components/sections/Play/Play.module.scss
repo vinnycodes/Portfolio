@@ -10,8 +10,6 @@
     &::after {
       content: '→';
       float: right;
-      // System font's arrow, as in the design (see --font-symbol).
-      font-family: var(--font-symbol);
       color: var(--color-text-muted);
       transition:
         transform 250ms,
