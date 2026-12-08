@@ -26,7 +26,10 @@ test.describe('rebuild header', () => {
     const context = await browser.newContext({ colorScheme: 'dark' });
     const page = await context.newPage();
     await page.goto('/rebuild');
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-theme',
+      'dark'
+    );
     await context.close();
   });
 
@@ -57,7 +60,10 @@ test.describe('rebuild header', () => {
   });
 
   test('shortcut keys scroll to sections', async ({ page }) => {
-    await page.keyboard.press('c');
-    await expect(page.locator('#contact')).toBeInViewport();
+    // Retry until the nav has hydrated and attached its key listener.
+    await expect(async () => {
+      await page.keyboard.press('c');
+      await expect(page.locator('#contact')).toBeInViewport({ timeout: 1000 });
+    }).toPass();
   });
 });
