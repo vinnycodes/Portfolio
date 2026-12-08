@@ -24,6 +24,9 @@
     --section-space: 6rem;
     --card-min-height: 16.875rem;
 
+    /* Hero aura glow strength (design: --glow). */
+    --aura-glow: 0.5;
+
     @include below($breakpoint-layout) {
       --section-space: 4.5rem;
     }
@@ -37,6 +40,7 @@
 
   :root[data-theme='dark'] {
     color-scheme: dark;
+    --aura-glow: 1;
     --color-canvas: var(--color-night);
     --color-surface: rgb(16 16 24 / 78%);
     --color-surface-raised: rgb(24 23 34 / 92%);

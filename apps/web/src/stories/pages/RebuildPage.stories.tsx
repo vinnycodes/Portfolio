@@ -4,6 +4,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Hero } from '@/components/sections/Hero';
 import { mockPortfolioContent } from '@/data/mock/portfolio';
+import { mockVisitors } from '@/data/mock/visitors';
 
 function RebuildComposition() {
   return (
@@ -13,6 +14,7 @@ function RebuildComposition() {
         <Hero
           profile={mockPortfolioContent.profile}
           site={mockPortfolioContent.site}
+          visitors={mockVisitors()}
         />
       </main>
       <Footer site={mockPortfolioContent.site} />

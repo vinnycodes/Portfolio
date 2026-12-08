@@ -29,7 +29,7 @@
     var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 
-  --leading-display: 0.98;
+  --leading-display: 1.03;
   --leading-heading: 1.05;
   --leading-body: 1.55;
   --tracking-label: 0.08em;
@@ -44,11 +44,10 @@
   --text-heading-md: clamp(2.25rem, 5vw, 4.5rem);
   --text-heading-md--line-height: var(--leading-heading);
   --text-heading-md--letter-spacing: var(--tracking-tight);
-  --text-display: clamp(2.5rem, 6.4vw, 5rem);
+  /* Hero h1 (design: clamp(40px, 5.6vw, 72px)). */
+  --text-display: clamp(2.5rem, 5.6vw, 4.5rem);
   --text-display--line-height: var(--leading-display);
-  --text-display--letter-spacing: var(--tracking-tight);
-  --text-monogram: clamp(7rem, 24vw, 14rem);
-  --text-monogram--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
 
   /* Geometry */
   --radius-panel: 0.875rem;
@@ -62,6 +61,15 @@
   --ease-expressive: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-expansion: cubic-bezier(0.7, 0, 0.2, 1);
 
+  /* Entrance: fade up into place (hero text and aura). */
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
   /* Primitive color */
   --color-white: #ffffff;
   --color-ink: #15141b;
@@ -71,6 +79,8 @@
   --color-pink: #ff5fa2;
   --color-amber: #ffb347;
   --color-cyan: #3de0ff;
+  /* Live status dot (hero visitors). */
+  --color-live: #3ddc84;
 
   /* Semantic color (light). */
   --color-canvas: #f5f3ef;

@@ -44,15 +44,23 @@ export interface SiteSettings extends ReviewableContent {
   title: string;
   description: string;
   location: string;
+  /** IANA zone for the local time shown beside the location. */
   timeZone: string;
-  availability: string;
   email: string;
   navigation: readonly NavigationItem[];
   socialLinks: readonly SocialLink[];
 }
 
+/** Hero heading: `before` + one of `words` (cycled on click) + `after`. */
+export interface HeadlineContent {
+  before: string;
+  /** First word renders on the server; the rest cycle on click. */
+  words: readonly [string, ...string[]];
+  after: string;
+}
+
 export interface ProfileContent extends ReviewableContent {
-  headline: string;
+  headline: HeadlineContent;
   introduction: string;
   story: readonly string[];
   portrait?: ImageContent;
@@ -152,4 +160,17 @@ export interface PortfolioContent {
   reading: readonly ReadingItem[];
   inspiration: readonly InspirationGroup[];
   faq: readonly FaqEntry[];
+}
+
+/** One visit in the last 24 hours, shown in the hero visitors widget. */
+export interface Visitor {
+  id: string;
+  /** City-level location, e.g. "Los Angeles, CA". */
+  location: string;
+  /** ISO 3166-1 alpha-2 code, e.g. "US". */
+  countryCode: string;
+  /** ISO timestamp of the most recent visit. */
+  lastSeen: string;
+  /** The person viewing the page right now. */
+  isCurrent?: boolean;
 }

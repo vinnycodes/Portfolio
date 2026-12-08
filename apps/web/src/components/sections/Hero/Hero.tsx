@@ -1,57 +1,50 @@
-import { cn } from '@/lib/cn';
 import { Section } from '@/components/layout/Section';
-import type { ProfileContent, SiteSettings } from '@/types/content';
+import { MapPinIcon } from '@/components/ui/Icon';
+import type { ProfileContent, SiteSettings, Visitor } from '@/types/content';
 
-import styles from './Hero.module.scss';
+import { Aura } from './Aura';
+import { LocalTime } from './LocalTime';
+import { Visitors } from './Visitors';
+import { WordSwap } from './WordSwap';
 
 interface HeroProps {
   profile: ProfileContent;
   site: SiteSettings;
+  /** Visits in the last 24 hours, including the current viewer. */
+  visitors: readonly Visitor[];
 }
 
 /**
- * Opening section of the page: eyebrow, `h1` headline, introduction,
- * location/availability facts, and a decorative monogram orb.
- * Content comes from `ProfileContent` and `SiteSettings`.
+ * Opening section (design: .hero): `h1` with a swappable word, lede,
+ * location with local time, recent visitors, and the particle aura.
  */
-export function Hero({ profile, site }: HeroProps) {
+export function Hero({ profile, site, visitors }: HeroProps) {
+  const { headline } = profile;
+
   return (
     <Section.Root
       id="home"
       aria-labelledby="hero-title"
-      className={styles.root}
-      wrapClassName={styles.grid}
+      className="pt-12 pb-6"
+      wrapClassName="grid grid-cols-[1.25fr_1fr] items-center gap-14 max-layout:grid-cols-1"
     >
-      <div className="relative z-1">
-        <Section.Header>
-          <Section.Title id="hero-title" as="h1" size="display">
-            {profile.headline}
-          </Section.Title>
-          <Section.Lead>{profile.introduction}</Section.Lead>
-        </Section.Header>
-        <dl
-          className={cn(
-            styles.facts,
-            'prtfo-meta mt-8 flex flex-wrap gap-x-6 gap-y-2 [&>div]:flex [&>div]:items-center'
-          )}
-        >
-          <div>
-            <dt className="sr-only">Location</dt>
-            <dd>{site.location}</dd>
-          </div>
-          <div>
-            <dt className="sr-only">Availability</dt>
-            <dd>{site.availability}</dd>
-          </div>
-        </dl>
+      <div className="relative z-1 animate-rise">
+        <h1 id="hero-title" className="prtfo-h1">
+          {headline.before} <WordSwap words={headline.words} /> {headline.after}
+        </h1>
+        <p className="prtfo-description mt-5 max-w-[46ch]">
+          {profile.introduction}
+        </p>
+        <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-ui text-text-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPinIcon size={16} className="flex-none text-text" />
+            {site.location}
+            <LocalTime timeZone={site.timeZone} />
+          </span>
+          <Visitors visitors={visitors} />
+        </div>
       </div>
-
-      <div
-        className={cn(styles.orb, 'font-display text-monogram italic')}
-        aria-hidden="true"
-      >
-        V
-      </div>
+      <Aura />
     </Section.Root>
   );
 }

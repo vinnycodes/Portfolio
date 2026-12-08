@@ -1,58 +1,87 @@
-// Hero — minimum height, two-column grid, fact separator dots, and the
-// decorative gradient orb. Text styles come from prtfo-* roles.
+// Hero — only what Tailwind cannot say cleanly (ADR 008): the visitors
+// tooltip (hover/focus reveal with a hover bridge), the live-dot pulse, and
+// the aura glow (pseudo-elements, keyframes, particle handoff). Layout and
+// text are utilities in the Hero components.
 
 @use 'scss' as *;
 
 @layer components {
-  .root {
-    padding-block: var(--section-space);
-    min-height: min(46rem, calc(100svh - var(--header-height)));
+  .visitors {
+    position: relative;
+    display: inline-flex;
+    gap: space(1.75);
+    align-items: center;
+    cursor: default;
+
+    &:hover .tip,
+    &:focus .tip,
+    &:focus-within .tip {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+  }
+
+  .pulse {
+    width: space(2);
+    height: space(2);
+    border-radius: var(--radius-full);
+    background: var(--color-live);
+    box-shadow: 0 0 0 0 rgb(61 220 132 / 60%);
+    animation: pulse 2s infinite;
+  }
+
+  .tip {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + #{space(2.5)});
+    left: 0;
+    display: grid;
+    min-width: 25rem;
+    padding: space(2.5) space(3);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-canvas);
+    box-shadow: var(--shadow-popover);
+    color: var(--color-text);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition:
+      opacity 180ms,
+      transform 180ms;
+
+    // Hover bridge across the gap above the tooltip.
+    &::before {
+      position: absolute;
+      top: space(-3.5);
+      right: 0;
+      left: 0;
+      height: space(3.5);
+      content: '';
+    }
 
     @include below($breakpoint-compact) {
-      min-height: auto;
+      min-width: min(25rem, calc(100vw - 2 * var(--layout-gutter)));
     }
   }
 
-  .grid {
-    display: grid;
-    gap: clamp(2rem, 7vw, 5rem);
-    align-items: center;
-
-    @include above($breakpoint-layout) {
-      grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
-    }
-  }
-
-  // Inline facts separated by a brand dot.
-  .facts > div + div::before {
-    width: 0.45rem;
-    height: 0.45rem;
-    margin-right: space(2);
-    border-radius: var(--radius-full);
-    background: var(--color-violet);
-    content: '';
-  }
-
-  // Decorative orb with the monogram.
-  .orb {
+  // Fallback glow (no JS or no canvas); particles replace it.
+  .aura {
     position: relative;
-    display: grid;
-    width: min(78vw, 28rem);
-    aspect-ratio: 1;
-    place-items: center;
-    justify-self: center;
     isolation: isolate;
+    justify-self: center;
+    width: min(100%, 31.25rem);
+    aspect-ratio: 1;
+    animation: var(--animate-rise);
+    animation-delay: 120ms;
 
     &::before,
     &::after {
       position: absolute;
       z-index: -1;
-      border-radius: var(--radius-full);
-      content: '';
-    }
-
-    &::before {
-      inset: 2%;
+      inset: -6% -10%;
+      border-radius: 50%;
       background: conic-gradient(
         from 200deg,
         var(--color-violet),
@@ -61,20 +90,51 @@
         var(--color-cyan),
         var(--color-violet)
       );
-      filter: blur(3.5rem);
-      opacity: 0.58;
+      content: '';
+      filter: blur(64px);
+      opacity: calc(var(--aura-glow) * 0.6);
+      animation: breathe 5s ease-in-out infinite;
     }
 
     &::after {
-      inset: 15%;
-      border: var(--border-thin) solid var(--color-border-strong);
-      background: color-mix(
-        in srgb,
-        var(--color-surface-solid) 72%,
-        transparent
-      );
-      box-shadow: var(--shadow-card);
-      backdrop-filter: blur(1rem);
+      inset: 4%;
+      filter: blur(28px);
+      opacity: calc(var(--aura-glow) * 0.35);
+      animation-delay: -2.5s;
+    }
+
+    &[data-particles] {
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
+    @include below($breakpoint-layout) {
+      display: none;
+
+      &[data-particles] {
+        display: block;
+        width: min(80%, 18.75rem);
+        margin: space(2) auto 0;
+      }
+    }
+  }
+
+  @keyframes breathe {
+    50% {
+      opacity: calc(var(--aura-glow) * 0.95);
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 7px rgb(61 220 132 / 0%);
+    }
+
+    100% {
+      box-shadow: 0 0 0 0 rgb(61 220 132 / 0%);
     }
   }
 }

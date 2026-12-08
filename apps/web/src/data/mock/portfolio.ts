@@ -3,7 +3,7 @@ import type { PortfolioContent } from '@/types/content';
 export const mockPortfolioContent = {
   site: {
     status: 'mock',
-    reviewNote: 'Confirm public positioning, availability, and social links.',
+    reviewNote: 'Confirm public positioning and social links.',
     name: 'Vinny Nyamu',
     brand: { prefix: 'Vinny', accent: 'Codes', emoji: '🧑🏿‍💻' },
     title: 'Vinny Nyamu · Portfolio',
@@ -11,7 +11,6 @@ export const mockPortfolioContent = {
       'Selected work, experiments, and the ideas shaping what comes next.',
     location: 'Los Angeles, CA',
     timeZone: 'America/Los_Angeles',
-    availability: 'Open to thoughtful opportunities',
     email: 'vincenyamu@gmail.com',
     navigation: [
       { id: 'home', label: 'Home', href: '#home', shortcut: 'h' },
@@ -44,9 +43,18 @@ export const mockPortfolioContent = {
   profile: {
     status: 'mock',
     reviewNote: 'Rewrite and approve the final narrative before launch.',
-    headline: 'Lost in the art of building thoughtful digital experiences.',
+    headline: {
+      before: 'I’m Vinny Nyamu, a',
+      words: [
+        'software engineer',
+        'night-owl coder',
+        'self-hosting nerd',
+        'builder',
+      ],
+      after: 'lost in the art of building.',
+    },
     introduction:
-      'I bring structure, curiosity, and a sharp eye for interaction to ambitious digital work.',
+      'I build things that live on the internet. I started at a web agency and I’m now looking for my next opportunity.',
     story: [
       'I started in an agency environment, learning how to turn ideas into dependable experiences on real deadlines.',
       'Today I care about the full journey: the problem, the system beneath it, and the details people ultimately see and feel.',

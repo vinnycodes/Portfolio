@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { Hero } from '@/components/sections/Hero';
 import { getPortfolioContent } from '@/data/portfolio';
+import { getRecentVisitors } from '@/data/visitors';
 
 export const metadata: Metadata = {
   title: 'Rebuild · Vinny Nyamu',
@@ -9,7 +10,12 @@ export const metadata: Metadata = {
 };
 
 export default async function RebuildRoute() {
-  const content = await getPortfolioContent();
+  const [content, visitors] = await Promise.all([
+    getPortfolioContent(),
+    getRecentVisitors(),
+  ]);
 
-  return <Hero profile={content.profile} site={content.site} />;
+  return (
+    <Hero profile={content.profile} site={content.site} visitors={visitors} />
+  );
 }
