@@ -25,7 +25,8 @@ Use the following design direction:
 - Storybook as the executable design-system workspace for foundations, production primitives, responsive states, and accessibility contracts.
 - Browser-backed Storybook tests in both themes, with automated accessibility violations treated as failures.
 - Prefer SCSS for system behavior and Tailwind for local composition; do not
-  reproduce the same component styling in both.
+  reproduce the same component styling in both. ADR 008 defines the exact
+  boundary.
 - Responsive layouts designed for mobile and desktop rather than scaled from one fixed canvas.
 - Restrained interaction feedback with reduced-motion alternatives.
 

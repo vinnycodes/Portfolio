@@ -101,6 +101,11 @@ consume the same runtime tokens; do not duplicate component styling or brand
 values across them. Reserve inline styles for genuinely dynamic values that
 cannot be represented by classes or CSS custom properties.
 
+Before translating any part of the design or touching styles, read
+[ADR 008](decisions/008-translating-the-design.md). It defines how to match
+`Portfolio_final.html` without copying its code, and the exact test for
+whether a style belongs in Tailwind or an SCSS module.
+
 ### Interactive Islands
 
 Prefer React Server Components and browser APIs. When a feature justifies a client framework, keep hydrated islands small and focused. Data fetching, routing, and static rendering remain in Next.js unless a documented decision changes that boundary.
@@ -148,6 +153,32 @@ docs(decisions): record Prismic content architecture
 - **Commit messages must explain the reasoning**, not just describe the diff. A reviewer reading only the commit log should understand _why_ each change was made.
 - **One logical change per commit.** Don't bundle unrelated fixes. If formatting changes accompany a feature, they get their own commit (`style(workspace): format with prettier`).
 - **PR descriptions** (when used) should include: what changed, why, how to test, and any follow-up work.
+
+### Committing Workflow
+
+- **Commit only when asked.** Never commit on your own initiative.
+- **Detailed messages.** The body covers every meaningful change, grouped by
+  area (component, tokens, docs, tests), each with the reason behind it.
+  Note any deliberate departure from the design and any check that was not
+  run.
+- **Heredoc format.** Write the message as a heredoc so formatting survives
+  the shell:
+
+  ```bash
+  git commit -F - <<'EOF'
+  feat(hero): short summary
+
+  Why this change was made.
+
+  Area
+  - Change and its reason.
+  EOF
+  ```
+
+- **Ask how to commit.** Before committing, show the staged files and the
+  full command, then ask whether the user wants to copy it and commit
+  themselves, or have the agent run it. Do not run it until they choose.
+- **Never stage local-only files** such as `.claude/` or credentials.
 
 ### Branch Naming
 

@@ -8,3 +8,10 @@ Read `docs/README.md` inside that installed package first, then read the relevan
 
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": false` in the root `turbo.json` or `turbo.jsonc` to opt out; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
 <!-- END:turborepo-agent-rules -->
+
+# Project rules
+
+Every agent working in this repository must read and follow
+[docs/AGENTS.md](docs/AGENTS.md) before making changes. It covers planning,
+commits, conventions, and styling. Styling and design translation follow
+[ADR 008](docs/decisions/008-translating-the-design.md).
