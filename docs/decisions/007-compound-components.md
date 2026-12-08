@@ -29,8 +29,9 @@ Use the `Name.Root` object form for every compound component.
 
 ### Rules
 
-1. **Structure.** One folder per component: `Card/Card.tsx`,
-   `Card/Card.module.scss`, `Card/index.ts`. The module exports one object
+1. **Structure.** One folder per component: the component itself is
+   `Card/index.tsx` (no separate re-export file), with `Card/Card.module.scss`
+   and any private parts beside it. The module exports one object
    (`export const Card = { Root, Header, … }`), never a default export.
 2. **Root is a part.** Parts are separate function declarations collected into the
    object. We do not attach parts to the root function (`Modal.Header = …`):
