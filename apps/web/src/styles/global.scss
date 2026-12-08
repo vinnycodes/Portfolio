@@ -22,6 +22,9 @@
 
   body {
     min-height: 100vh;
+    // Matches the design's body; without it macOS renders text heavier.
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   :focus-visible {
@@ -44,4 +47,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+// Theme switch (ThemeToggle): replace the default View Transition cross-fade
+// with the circle reveal the component animates on ::view-transition-new.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

@@ -10,7 +10,7 @@ export function Footer({ site }: { site: SiteSettings }) {
     <Section.Root
       as="footer"
       id="contact"
-      className="border-t border-border pb-8"
+      className="border-t border-border pt-(--section-space) pb-8"
     >
       <Section.Header>
         <Section.Eyebrow>Have something in mind?</Section.Eyebrow>

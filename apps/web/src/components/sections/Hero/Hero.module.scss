@@ -5,6 +5,7 @@
 
 @layer components {
   .root {
+    padding-block: var(--section-space);
     min-height: min(46rem, calc(100svh - var(--header-height)));
 
     @include below($breakpoint-compact) {

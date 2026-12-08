@@ -1,0 +1,47 @@
+// Button — every button style in the design (Portfolio_final.html):
+//   solid   .cta      pill call to action
+//   outline #thm      round hairline icon button (34px)
+//   ghost   .drop a   square icon button (40px), tinted on hover
+// Text style: prtfo-label.
+
+@use 'scss' as *;
+
+@layer components {
+  .root {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    color: var(--color-text);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .solid {
+    padding: space(2.25) space(4);
+    border-radius: var(--radius-full);
+    background: var(--color-action);
+    color: var(--color-action-text);
+    white-space: nowrap;
+
+    @include below($breakpoint-compact) {
+      padding-inline: space(3.5);
+    }
+  }
+
+  .outline {
+    width: 2.125rem;
+    height: 2.125rem;
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-full);
+  }
+
+  .ghost {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5625rem;
+
+    &:hover {
+      background: var(--color-border);
+    }
+  }
+}

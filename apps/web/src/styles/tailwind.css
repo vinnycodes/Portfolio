@@ -2,7 +2,7 @@
  * Design tokens — the single source for shared values.
  *
  * Rule: use Tailwind's defaults (spacing, weights, tracking-tight, text-xs/sm/lg,
- * radius-lg/full…) unless the design is custom AND repeated. Only those
+ * radius-lg…) unless the design is custom AND repeated. Only those
  * custom values are declared here. Tailwind exposes every token as a CSS
  * custom property, which SCSS modules read with var().
  * Dark-theme overrides: _themes.scss.
@@ -34,6 +34,8 @@
   --leading-body: 1.55;
   --tracking-label: 0.08em;
 
+  /* 15px: nav links, buttons, menu items. */
+  --text-ui: 0.9375rem;
   --text-body: 1.0625rem;
   --text-body--line-height: var(--leading-body);
   --text-heading-sm: clamp(1.75rem, 3vw, 2.125rem);
@@ -51,6 +53,9 @@
   /* Geometry */
   --radius-panel: 0.875rem;
   --radius-card: 1.25rem;
+  /* Pills and circles. Tailwind v4 hard-codes rounded-full without a
+     variable, so SCSS modules need this token to share it. */
+  --radius-full: calc(infinity * 1px);
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -90,4 +95,5 @@
   --shadow-card:
     0 1px 0 rgb(255 255 255 / 80%) inset, 0 24px 70px rgb(38 34 50 / 12%);
   --shadow-control: 0 10px 30px rgb(38 34 50 / 14%);
+  --shadow-popover: 0 20px 50px rgb(0 0 0 / 28%);
 }

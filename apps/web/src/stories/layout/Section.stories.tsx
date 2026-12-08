@@ -16,8 +16,8 @@ const meta = {
           Case studies that explain the decisions.
         </Section.Title>
         <Section.Lead>
-          Section.Root provides page rhythm and the shared Container. Compose
-          parts inside it.
+          Section.Root renders the element and the centered width column.
+          Compose parts inside it.
         </Section.Lead>
       </Section.Header>
     ),
@@ -28,8 +28,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-
-export const Secondary: Story = { args: { tone: 'secondary' } };
 
 export const Display: Story = {
   args: {

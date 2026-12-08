@@ -1,17 +1,15 @@
-// Section — page region rhythm, the `secondary` tone band, and header/title/
-// lead spacing. Layout only; text styles come from prtfo-* roles
+// Section — the centered width column (design: .wrap) and header/title/lead
+// spacing. Layout only; text styles come from prtfo-* roles
 // (styles/typography.css).
 
 @use 'scss' as *;
 
 @layer components {
-  .root {
-    padding-block: var(--section-space);
-
-    &[data-tone='secondary'] {
-      border-block: var(--border-thin) solid var(--color-border);
-      background: var(--color-surface);
-    }
+  // Max width includes the gutters, as in the design.
+  .wrap {
+    max-width: var(--layout-max-width);
+    margin-inline: auto;
+    padding-inline: var(--layout-gutter);
   }
 
   .header {

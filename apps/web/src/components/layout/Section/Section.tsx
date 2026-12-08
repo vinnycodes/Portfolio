@@ -1,37 +1,33 @@
 import type { ComponentProps } from 'react';
 
-import { Container } from '@/components/layout/Container';
 import { cn } from '@/lib/cn';
 
 import styles from './Section.module.scss';
 
 interface RootProps extends ComponentProps<'section'> {
-  as?: 'section' | 'footer';
-  /** `secondary` renders an alternate surface band. */
-  tone?: 'default' | 'secondary';
-  /** Classes for the inner content column (e.g. a grid). */
-  containerClassName?: string;
+  as?: 'header' | 'main' | 'section' | 'footer';
+  /** Classes for the inner width column (e.g. a grid or flex bar). */
+  wrapClassName?: string;
 }
 
 /**
- * Page region: renders `<section>` (or `<footer>`) with section rhythm and
- * wraps children in `Container`.
+ * Full-width page region with the design's centered `.wrap` column inside.
+ * Used for the header, each content section and the footer; spacing
+ * belongs to each one's own styles.
  *
- * @param as - Landmark element. Defaults to `section`.
- * @param tone - `secondary` draws an alternate surface band.
- * @param containerClassName - Classes for the inner column, e.g. a grid.
+ * @param as - Element to render. Defaults to `section`.
+ * @param wrapClassName - Classes for the inner column, e.g. a grid.
  */
 function Root({
   as: Element = 'section',
-  tone = 'default',
   className,
-  containerClassName,
+  wrapClassName,
   children,
   ...props
 }: RootProps) {
   return (
-    <Element className={cn(styles.root, className)} data-tone={tone} {...props}>
-      <Container className={containerClassName}>{children}</Container>
+    <Element className={className} {...props}>
+      <div className={cn(styles.wrap, wrapClassName)}>{children}</div>
     </Element>
   );
 }

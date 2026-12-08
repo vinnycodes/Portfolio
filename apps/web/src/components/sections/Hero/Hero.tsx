@@ -20,11 +20,10 @@ export function Hero({ profile, site }: HeroProps) {
       id="home"
       aria-labelledby="hero-title"
       className={styles.root}
-      containerClassName={styles.grid}
+      wrapClassName={styles.grid}
     >
       <div className="relative z-1">
         <Section.Header>
-          <Section.Eyebrow>{profile.eyebrow}</Section.Eyebrow>
           <Section.Title id="hero-title" as="h1" size="display">
             {profile.headline}
           </Section.Title>

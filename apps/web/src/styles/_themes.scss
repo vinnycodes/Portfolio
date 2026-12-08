@@ -2,6 +2,9 @@
 // tailwind.css `@theme`. This file holds only:
 //   1. runtime tokens Tailwind has no namespace for
 //   2. theme overrides for the semantic color tokens
+
+@use 'scss' as *;
+
 @layer theme {
   :root {
     color-scheme: light;
@@ -15,10 +18,15 @@
 
     /* Layout */
     --layout-max-width: 70rem;
-    --layout-gutter: clamp(1rem, 3vw, 1.5rem);
+    --layout-gutter: 1.5rem;
     --grid-gap: clamp(0.75rem, 2vw, 1.25rem);
-    --section-space: clamp(4rem, 10vw, 7rem);
+    /* Section padding (design: section{padding:96px 0}, 72px below 820px). */
+    --section-space: 6rem;
     --card-min-height: 16.875rem;
+
+    @include below($breakpoint-layout) {
+      --section-space: 4.5rem;
+    }
 
     /* Motion */
     --duration-instant: 100ms;

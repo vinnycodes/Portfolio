@@ -5,6 +5,7 @@ export const mockPortfolioContent = {
     status: 'mock',
     reviewNote: 'Confirm public positioning, availability, and social links.',
     name: 'Vinny Nyamu',
+    brand: { prefix: 'Vinny', accent: 'Codes', emoji: '🧑🏿‍💻' },
     title: 'Vinny Nyamu · Portfolio',
     description:
       'Selected work, experiments, and the ideas shaping what comes next.',
@@ -13,21 +14,29 @@ export const mockPortfolioContent = {
     availability: 'Open to thoughtful opportunities',
     email: 'vincenyamu@gmail.com',
     navigation: [
-      { id: 'home', label: 'Home', href: '#home', shortcut: 'H' },
-      { id: 'work', label: 'Work', href: '#work', shortcut: 'W' },
-      { id: 'play', label: 'Play', href: '#play', shortcut: 'P' },
-      { id: 'about', label: 'About', href: '#about', shortcut: 'A' },
-      { id: 'contact', label: 'Contact', href: '#contact', shortcut: 'C' },
+      { id: 'home', label: 'Home', href: '#home', shortcut: 'h' },
+      { id: 'work', label: 'Work', href: '#work', shortcut: 'w' },
+      { id: 'play', label: 'Play', href: '#play', shortcut: 'p' },
+      { id: 'about', label: 'About', href: '#about', shortcut: 'a' },
+      { id: 'contact', label: 'Contact', href: '#contact', shortcut: 'c' },
     ],
     socialLinks: [
       {
         label: 'LinkedIn',
+        platform: 'linkedin',
         href: 'https://www.linkedin.com/in/vincentnyamu/',
         external: true,
       },
       {
         label: 'GitHub',
+        platform: 'github',
         href: 'https://github.com/vinnycodes',
+        external: true,
+      },
+      {
+        label: 'Twitter',
+        platform: 'twitter',
+        href: 'https://twitter.com/vinny_codes',
         external: true,
       },
     ],
@@ -35,7 +44,6 @@ export const mockPortfolioContent = {
   profile: {
     status: 'mock',
     reviewNote: 'Rewrite and approve the final narrative before launch.',
-    eyebrow: 'Portfolio v3',
     headline: 'Lost in the art of building thoughtful digital experiences.',
     introduction:
       'I bring structure, curiosity, and a sharp eye for interaction to ambitious digital work.',

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { Container } from '@/components/layout/Container';
+import { Section } from '@/components/layout/Section';
 
 interface StorybookPageProps {
   children: ReactNode;
@@ -16,14 +16,14 @@ export function StorybookPage({
   introduction,
 }: StorybookPageProps) {
   return (
-    <Container as="main" className="sb-page">
+    <Section.Root as="main" wrapClassName="sb-page">
       <StorybookHeader
         eyebrow={eyebrow}
         title={title}
         introduction={introduction}
       />
       {children}
-    </Container>
+    </Section.Root>
   );
 }
 

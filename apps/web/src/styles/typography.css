@@ -17,7 +17,7 @@
  * | prtfo-description | —          | body          | sans    | normal   | muted |
  * | prtfo-eyebrow     | —          | xs, uppercase | sans    | semibold | muted |
  * | prtfo-meta        | small      | sm            | sans    | normal   | muted |
- * | prtfo-label       | —          | sm            | sans    | medium   | —     |
+ * | prtfo-label       | —          | ui (15px)     | sans    | medium   | —     |
  */
 
 @utility prtfo-body {
@@ -89,9 +89,9 @@
 }
 
 @utility prtfo-label {
-  font-size: var(--text-sm);
+  font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
-  line-height: var(--text-sm--line-height);
+  line-height: normal;
 }
 
 @layer base {

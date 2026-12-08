@@ -82,10 +82,10 @@ function Tags({ className, ...props }: ComponentProps<'ul'>) {
 Tags.displayName = 'Card.Tags';
 
 /**
- * Outlined pill for a technology or topic (`prtfo-label`).
+ * Outlined pill for a technology or topic (14px, per design).
  */
 function Tag({ className, ...props }: ComponentProps<'li'>) {
-  return <li className={cn('prtfo-label', styles.tag, className)} {...props} />;
+  return <li className={cn('text-sm', styles.tag, className)} {...props} />;
 }
 Tag.displayName = 'Card.Tag';
 

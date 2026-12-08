@@ -1,0 +1,43 @@
+// ContactMenu — dropdown panel (design: .drop) and the "Copied email"
+// tooltip under the copy button (design: .cp.copied::after).
+
+@use 'scss' as *;
+
+@layer components {
+  .panel {
+    position: absolute;
+    z-index: 30;
+    top: 100%;
+    right: 0;
+    display: flex;
+    gap: space(1);
+    margin-top: space(2.5);
+    padding: space(2);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface-solid);
+    box-shadow: var(--shadow-popover);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .copy {
+    position: relative;
+  }
+
+  .tooltip {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + #{space(2)});
+    left: 50%;
+    padding: space(1.25) space(2.5);
+    border-radius: var(--radius-lg);
+    background: var(--color-text);
+    color: var(--color-canvas);
+    pointer-events: none;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}

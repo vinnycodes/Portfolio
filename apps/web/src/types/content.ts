@@ -23,8 +23,24 @@ export interface NavigationItem extends LinkContent {
   shortcut?: string;
 }
 
+export interface BrandContent {
+  /** Plain part of the wordmark, e.g. "Vinny". */
+  prefix: string;
+  /** Gradient-highlighted part, e.g. "Codes". */
+  accent: string;
+  /** Decorative emoji before the wordmark (hidden from assistive tech). */
+  emoji: string;
+}
+
+export type SocialPlatform = 'linkedin' | 'github' | 'twitter';
+
+export interface SocialLink extends LinkContent {
+  platform: SocialPlatform;
+}
+
 export interface SiteSettings extends ReviewableContent {
   name: string;
+  brand: BrandContent;
   title: string;
   description: string;
   location: string;
@@ -32,11 +48,10 @@ export interface SiteSettings extends ReviewableContent {
   availability: string;
   email: string;
   navigation: readonly NavigationItem[];
-  socialLinks: readonly LinkContent[];
+  socialLinks: readonly SocialLink[];
 }
 
 export interface ProfileContent extends ReviewableContent {
-  eyebrow: string;
   headline: string;
   introduction: string;
   story: readonly string[];

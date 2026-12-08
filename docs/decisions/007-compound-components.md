@@ -41,7 +41,7 @@ Use the `Name.Root` object form for every compound component.
    the element it renders (`ComponentProps<'div'>`). `className` is destructured
    and merged with `cn()` before the rest are spread.
 5. **Variants.** Variants are typed string unions exposed as `data-*`
-   attributes and styled in the module (`&[data-tone='secondary']`). No `cva`.
+   attributes and styled in the module (`&[data-span='wide']`). No `cva`.
 6. **State.** Shared state lives in the Root, in context, read through a
    `useXContext()` hook that throws outside the Root. Only compounds that need
    state are `'use client'`; the rest stay Server Components.

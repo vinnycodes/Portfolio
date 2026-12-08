@@ -150,13 +150,14 @@ Commit example environment files, never credentials.
 
 ## Phase 9: Launch Verification
 
-1. Run formatting, framework checks, tests where present, and production builds across the monorepo.
-2. Verify Vercel preview and production deployment behavior.
-3. Verify Prismic publishing and rebuild hooks.
-4. Audit responsive behavior, accessibility, keyboard navigation, and reduced motion.
-5. Validate metadata, canonical URLs, sitemap, robots directives, and social previews.
-6. Measure Core Web Vitals and fix avoidable regressions.
-7. Merge `v3` into `master` and attach the production domain.
+1. Style cleanup: remove the legacy homepage styles and components, then shake out every unused token, CSS custom property, SCSS variable, mixin, function, class, and `prtfo-*` role across `tailwind.css`, `typography.css`, `_themes.scss`, `styles/scss/`, and component modules.
+2. Run formatting, framework checks, tests where present, and production builds across the monorepo.
+3. Verify Vercel preview and production deployment behavior.
+4. Verify Prismic publishing and rebuild hooks.
+5. Audit responsive behavior, accessibility, keyboard navigation, and reduced motion.
+6. Validate metadata, canonical URLs, sitemap, robots directives, and social previews.
+7. Measure Core Web Vitals and fix avoidable regressions.
+8. Merge `v3` into `master` and attach the production domain.
 
 ## Future Application Work
 

@@ -1,82 +1,49 @@
-import { cn } from '@/lib/cn';
-import { Container } from '@/components/layout/Container';
-import type { NavigationItem, SiteSettings } from '@/types/content';
+import { Section } from '@/components/layout/Section';
+import { ContactMenu } from '@/components/ui/ContactMenu';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import type { SiteSettings } from '@/types/content';
 
 import styles from './Header.module.scss';
-
-interface HeaderProps {
-  activeId?: NavigationItem['id'];
-  site: SiteSettings;
-}
+import { HeaderNav } from './HeaderNav';
 
 /**
- * Sticky site header: brand link, primary navigation (hidden below the
- * compact breakpoint) and a contact call to action.
- *
- * @param activeId - Navigation item marked `aria-current="location"`.
+ * Sticky site header: brand, section nav, theme toggle and contact menu.
+ * Server Component; HeaderNav, ThemeToggle and ContactMenu are client islands.
  */
-export function Header({ activeId, site }: HeaderProps) {
+export function Header({ site }: { site: SiteSettings }) {
+  const { brand } = site;
+
   return (
-    <header className={styles.root}>
-      <Container className={styles.bar}>
-        <a
-          className="inline-flex items-center gap-2 text-lg font-semibold tracking-tight no-underline"
-          href="#home"
-          aria-label={`${site.name}, home`}
+    <Section.Root
+      as="header"
+      className={styles.root}
+      wrapClassName={styles.bar}
+    >
+      <a
+        href="/"
+        aria-label={`${brand.prefix}${brand.accent}, home`}
+        className="flex items-center gap-2 text-xl font-semibold tracking-[-0.02em] no-underline max-compact:gap-1.5 max-compact:text-body"
+      >
+        <span
+          className="text-[1.375rem] max-compact:text-lg"
+          aria-hidden="true"
         >
-          <span
-            className={cn(
-              styles.mark,
-              'grid size-7 place-items-center rounded-full font-display font-normal text-white'
-            )}
-            aria-hidden="true"
-          >
-            V
-          </span>
-          <span className="max-compact:max-w-28 max-compact:truncate">
-            {site.name}
-          </span>
-        </a>
+          {brand.emoji}
+        </span>
+        <span>
+          {brand.prefix}
+          <span className={styles.accent}>{brand.accent}</span>
+        </span>
+        <span className={styles.cursor} aria-hidden="true" />
+      </a>
 
-        <nav className={styles.nav} aria-label="Primary navigation">
-          <ul className="flex w-max gap-1">
-            {site.navigation
-              .filter(({ id }) => id !== 'contact')
-              .map((item) => (
-                <li key={item.id}>
-                  <a
-                    className={cn(
-                      styles.link,
-                      'inline-flex min-h-9 items-center gap-2 prtfo-label rounded-lg px-3 no-underline'
-                    )}
-                    href={item.href}
-                    aria-current={activeId === item.id ? 'location' : undefined}
-                  >
-                    {item.label}
-                    {item.shortcut ? (
-                      <kbd
-                        className="rounded-[0.3125rem] border border-border px-1.5 font-sans text-[0.6875rem] font-medium text-text-subtle"
-                        aria-hidden="true"
-                      >
-                        {item.shortcut}
-                      </kbd>
-                    ) : null}
-                  </a>
-                </li>
-              ))}
-          </ul>
-        </nav>
+      <HeaderNav
+        items={site.navigation.filter(({ id }) => id !== 'contact')}
+        shortcuts={site.navigation}
+      />
 
-        <a
-          className={cn(
-            styles.cta,
-            'inline-grid min-h-9 place-items-center rounded-full bg-action px-4 text-sm font-semibold text-action-text no-underline max-compact:px-3'
-          )}
-          href={`mailto:${site.email}`}
-        >
-          Let’s work together
-        </a>
-      </Container>
-    </header>
+      <ThemeToggle className="mr-2.5" />
+      <ContactMenu email={site.email} socialLinks={site.socialLinks} />
+    </Section.Root>
   );
 }
