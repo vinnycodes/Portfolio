@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  ComponentPreview,
+  StorybookPage,
+  StorybookSection,
+  TokenTable,
+} from '../components/StorybookDocs';
+
+<Meta title="Foundations/Typography" />
+
+<StorybookPage
+  eyebrow="Foundations"
+  title="Editorial display meets compact interface type."
+  introduction="Instrument Serif carries narrative emphasis. Inter Tight keeps body copy, metadata, and controls direct and space-efficient. Both are optimized and self-hosted by Next.js at build time."
+>
+  <StorybookSection title="Families">
+    <TokenTable
+      rows={[
+        {
+          name: '--font-family-display',
+          value: 'Instrument Serif',
+          purpose: 'Display headings, section titles, and narrative emphasis.',
+        },
+        {
+          name: '--font-family-sans',
+          value: 'Inter Tight',
+          purpose: 'Body copy, controls, labels, and metadata.',
+        },
+      ]}
+    />
+  </StorybookSection>
+  <StorybookSection title="Specimens">
+    <ComponentPreview label="Display">
+      <p className="sb-type-display">
+        Lost in the art of building thoughtful experiences.
+      </p>
+    </ComponentPreview>
+    <ComponentPreview label="Body">
+      <p className="sb-type-body">
+        The supporting voice stays concise, readable, and comfortable across
+        narrow and wide layouts.
+      </p>
+    </ComponentPreview>
+  </StorybookSection>
+</StorybookPage>

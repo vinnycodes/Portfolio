@@ -1,0 +1,34 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  AccessibilityNotes,
+  StorybookPage,
+  StorybookSection,
+  UsageGuidelines,
+} from '../components/StorybookDocs';
+
+<Meta title="Foundations/Accessibility" />
+
+<StorybookPage
+  eyebrow="Foundations"
+  title="Accessibility is part of the design definition."
+  introduction="Semantic structure, keyboard behavior, readable contrast, motion preferences, and resilient content states are documented before a component is considered complete."
+>
+  <StorybookSection title="Component standard">
+    <UsageGuidelines
+      items={[
+        'Use the native element that matches the interaction.',
+        'Maintain visible focus and predictable keyboard order.',
+        'Expose one clear semantic representation of animated text.',
+        'Pair hover behavior with focus behavior.',
+        'Support zoom, narrow layouts, forced colors, and reduced motion.',
+        'Test meaningful interactions in a real browser.',
+      ]}
+    />
+  </StorybookSection>
+  <StorybookSection title="Automation boundary">
+    <AccessibilityNotes>
+      Automated checks catch important regressions but do not replace manual
+      keyboard, screen-reader, zoom, contrast, and content review.
+    </AccessibilityNotes>
+  </StorybookSection>
+</StorybookPage>

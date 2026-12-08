@@ -218,3 +218,27 @@ production architecture.
 **Pitfalls:** Removing a direct provider integration is insufficient when
 deprecated tooling introduces the same provider transitively. Dependency-lock
 verification is part of the sanitation gate.
+
+# 2026-12-07 - Content and Storybook foundations
+
+**What:** Added CMS-neutral portfolio content contracts, typed mock content,
+optimized Instrument Serif and Inter Tight fonts, refreshed theme tokens, and
+established a portfolio-branded Storybook documentation system.
+
+**Decisions:**
+
+- Presentation components will consume application content contracts rather
+  than Prismic response types.
+- Mock and verified content carry explicit review status.
+- Storybook records the rebuild narrative and design standards before page
+  integration.
+- Vibe informs documentation structure only; no external component library or
+  repository fork is used.
+
+**Learnings:** Storybook 10 exposes MDX blocks through
+`@storybook/addon-docs/blocks`; relying on the older standalone blocks package
+is incompatible with the installed major.
+
+**Pitfalls:** Production fonts must be applied explicitly to Storybook's preview
+document so foundation specimens and application rendering use the same font
+variables.

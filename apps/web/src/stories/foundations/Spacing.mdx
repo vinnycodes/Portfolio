@@ -1,0 +1,52 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  StorybookPage,
+  StorybookSection,
+  TokenTable,
+} from '../components/StorybookDocs';
+
+<Meta title="Foundations/Spacing" />
+
+<StorybookPage
+  eyebrow="Foundations"
+  title="A compact scale supports generous composition."
+  introduction="Spacing tokens handle local rhythm while fluid layout values create the larger editorial pauses between sections."
+>
+  <StorybookSection title="Core scale">
+    <TokenTable
+      rows={[
+        {
+          name: '--space-1',
+          value: '0.25rem',
+          purpose: 'Fine optical adjustment.',
+        },
+        {
+          name: '--space-2',
+          value: '0.5rem',
+          purpose: 'Tight inline relationships.',
+        },
+        {
+          name: '--space-4',
+          value: '1rem',
+          purpose: 'Default compact spacing.',
+        },
+        {
+          name: '--space-6',
+          value: '1.5rem',
+          purpose: 'Control and card spacing.',
+        },
+        {
+          name: '--space-8',
+          value: '2rem',
+          purpose: 'Content-group separation.',
+        },
+        {
+          name: '--space-16',
+          value: '4rem',
+          purpose: 'Large composition spacing.',
+        },
+        { name: '--space-24', value: '6rem', purpose: 'Section rhythm.' },
+      ]}
+    />
+  </StorybookSection>
+</StorybookPage>

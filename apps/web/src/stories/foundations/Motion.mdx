@@ -1,0 +1,53 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  AccessibilityNotes,
+  StorybookPage,
+  StorybookSection,
+  TokenTable,
+} from '../components/StorybookDocs';
+
+<Meta title="Foundations/Motion" />
+
+<StorybookPage
+  eyebrow="Foundations"
+  title="Motion explains hierarchy and continuity."
+  introduction="Short feedback uses a standard easing curve. Narrative entrances use an expressive curve. Full-screen expansion uses a deliberate in-out curve and always has a reduced-motion fallback."
+>
+  <StorybookSection title="Motion tokens">
+    <TokenTable
+      rows={[
+        {
+          name: '--duration-fast',
+          value: '180ms',
+          purpose: 'Hover and control feedback.',
+        },
+        {
+          name: '--duration-moderate',
+          value: '350ms',
+          purpose: 'Component state changes.',
+        },
+        {
+          name: '--duration-slow',
+          value: '800ms',
+          purpose: 'Narrative choreography.',
+        },
+        {
+          name: '--ease-expressive',
+          value: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          purpose: 'Reveals and entrances.',
+        },
+        {
+          name: '--ease-expansion',
+          value: 'cubic-bezier(0.7, 0, 0.2, 1)',
+          purpose: 'Card-to-page expansion.',
+        },
+      ]}
+    />
+  </StorybookSection>
+  <StorybookSection title="Reduced motion">
+    <AccessibilityNotes>
+      Reduced motion presents final content immediately and replaces spatial
+      morphs with direct state changes or short opacity transitions.
+    </AccessibilityNotes>
+  </StorybookSection>
+</StorybookPage>

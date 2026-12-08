@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  StorybookPage,
+  StorybookSection,
+  UsageGuidelines,
+} from '../components/StorybookDocs';
+
+<Meta title="Rebuild/Why v3" />
+
+<StorybookPage
+  eyebrow="Rebuild"
+  title="The portfolio is being rebuilt with intent."
+  introduction="Version three replaces an accumulation of pages and effects with a clear editorial story, explicit standards, and foundations that can support richer work without hiding complexity."
+>
+  <StorybookSection title="Goals">
+    <UsageGuidelines
+      items={[
+        'Explain decisions, constraints, and outcomes—not just show screenshots.',
+        'Create a memorable visual rhythm without compromising comprehension.',
+        'Keep public pages static or cached by default.',
+        'Make motion progressive, measurable, and optional.',
+        'Move from reviewed mock data to Prismic without rewriting presentation components.',
+      ]}
+    />
+  </StorybookSection>
+  <StorybookSection title="Non-goals">
+    <UsageGuidelines
+      items={[
+        'Copy generated artifact code into production.',
+        'Build a speculative general-purpose component library.',
+        'Ship unverified claims, placeholder content, or assets with unknown provenance.',
+        'Add parallax, particles, or custom cursors before the core experience is stable.',
+      ]}
+    />
+  </StorybookSection>
+</StorybookPage>

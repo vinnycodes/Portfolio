@@ -1,0 +1,124 @@
+export type ContentStatus = 'mock' | 'verified';
+
+export interface ReviewableContent {
+  status: ContentStatus;
+  reviewNote?: string;
+}
+
+export interface LinkContent {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface ImageContent {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface NavigationItem extends LinkContent {
+  id: 'home' | 'work' | 'play' | 'about' | 'contact';
+  shortcut?: string;
+}
+
+export interface SiteSettings extends ReviewableContent {
+  name: string;
+  title: string;
+  description: string;
+  location: string;
+  timeZone: string;
+  availability: string;
+  email: string;
+  navigation: readonly NavigationItem[];
+  socialLinks: readonly LinkContent[];
+}
+
+export interface ProfileContent extends ReviewableContent {
+  eyebrow: string;
+  headline: string;
+  introduction: string;
+  story: readonly string[];
+  portrait?: ImageContent;
+}
+
+export interface ProjectMeta {
+  label: string;
+  value: string;
+}
+
+export interface ProjectImage extends ImageContent {
+  caption?: string;
+  focalPoint?: 'top' | 'center' | 'bottom';
+}
+
+export type CaseStudySection =
+  | {
+      type: 'narrative';
+      heading: string;
+      body: readonly string[];
+    }
+  | {
+      type: 'metrics';
+      heading: string;
+      items: readonly { label: string; value: string }[];
+    }
+  | {
+      type: 'gallery';
+      heading: string;
+      images: readonly ProjectImage[];
+    };
+
+export interface ProjectContent extends ReviewableContent {
+  slug: string;
+  title: string;
+  tagline: string;
+  summary: string;
+  meta: readonly ProjectMeta[];
+  images: readonly ProjectImage[];
+  caseStudy: readonly CaseStudySection[];
+}
+
+export interface SideProjectContent extends ReviewableContent {
+  slug: string;
+  title: string;
+  summary: string;
+  state: string;
+  tags: readonly string[];
+}
+
+export interface TimelineEntry extends ReviewableContent {
+  title: string;
+  subtitle: string;
+  period: string;
+}
+
+export interface ReadingItem extends ReviewableContent {
+  title: string;
+  author?: string;
+  href?: string;
+  note?: string;
+}
+
+export interface InspirationGroup extends ReviewableContent {
+  heading: string;
+  items: readonly LinkContent[];
+}
+
+export interface FaqEntry extends ReviewableContent {
+  question: string;
+  answer: string;
+}
+
+export interface PortfolioContent {
+  site: SiteSettings;
+  profile: ProfileContent;
+  projects: readonly ProjectContent[];
+  sideProjects: readonly SideProjectContent[];
+  experience: readonly TimelineEntry[];
+  awards: readonly TimelineEntry[];
+  reading: readonly ReadingItem[];
+  inspiration: readonly InspirationGroup[];
+  faq: readonly FaqEntry[];
+}

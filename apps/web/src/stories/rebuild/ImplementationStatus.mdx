@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  StorybookPage,
+  StorybookSection,
+  TokenTable,
+} from '../components/StorybookDocs';
+
+<Meta title="Rebuild/Implementation status" />
+
+<StorybookPage
+  eyebrow="Rebuild"
+  title="Progress is visible and reviewable."
+  introduction="The rebuild advances through small, validated increments. This page records which foundations are active and which experiences remain intentionally deferred."
+>
+  <StorybookSection title="Current status">
+    <TokenTable
+      rows={[
+        {
+          name: 'Reference sanitation',
+          value: 'Complete',
+          purpose:
+            'Generated artifacts and candidate content have explicit boundaries.',
+        },
+        {
+          name: 'Content contracts',
+          value: 'In progress',
+          purpose:
+            'Typed mock content is being established before page composition.',
+        },
+        {
+          name: 'Foundations',
+          value: 'In progress',
+          purpose:
+            'Typography, theme tokens, and documentation are being rebuilt.',
+        },
+        {
+          name: 'Page sections',
+          value: 'Next',
+          purpose: 'Header, Hero, Work, Play, About, and Contact.',
+        },
+        {
+          name: 'Advanced motion',
+          value: 'Deferred',
+          purpose:
+            'Text reveals and card expansion follow stable semantic components.',
+        },
+      ]}
+    />
+  </StorybookSection>
+</StorybookPage>

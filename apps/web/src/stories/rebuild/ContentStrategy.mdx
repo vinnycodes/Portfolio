@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  AccessibilityNotes,
+  StorybookPage,
+  StorybookSection,
+  UsageGuidelines,
+} from '../components/StorybookDocs';
+
+<Meta title="Rebuild/Content strategy" />
+
+<StorybookPage
+  eyebrow="Rebuild"
+  title="Content contracts separate truth from presentation."
+  introduction="Components consume portfolio-shaped TypeScript contracts. Mock loaders and future Prismic loaders satisfy the same boundary, keeping CMS response details out of the component system."
+>
+  <StorybookSection title="Review states">
+    <UsageGuidelines
+      items={[
+        'Mock content supports implementation but is not automatically approved for production.',
+        'Verified content has completed factual, editorial, link, and asset review.',
+        'Missing optional content must produce an intentional state.',
+      ]}
+    />
+  </StorybookSection>
+  <StorybookSection title="Publication standard">
+    <AccessibilityNotes>
+      Image descriptions, link purpose, heading hierarchy, and readable fallback
+      content are part of editorial review—not implementation cleanup.
+    </AccessibilityNotes>
+  </StorybookSection>
+</StorybookPage>

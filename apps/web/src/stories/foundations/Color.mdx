@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  AccessibilityNotes,
+  StorybookPage,
+  StorybookSection,
+  TokenTable,
+} from '../components/StorybookDocs';
+
+<Meta title="Foundations/Color" />
+
+<StorybookPage
+  eyebrow="Foundations"
+  title="Color establishes atmosphere and hierarchy."
+  introduction="Warm neutrals support the light theme, near-black surfaces support the dark theme, and the accent field is reserved for focus, emphasis, and expressive transitions."
+>
+  <StorybookSection title="Semantic colors">
+    <TokenTable
+      rows={[
+        {
+          name: '--color-canvas',
+          value: 'Theme aware',
+          purpose: 'Page background.',
+          swatch: 'var(--color-canvas)',
+        },
+        {
+          name: '--color-surface-solid',
+          value: 'Theme aware',
+          purpose: 'Opaque cards, menus, and documentation surfaces.',
+          swatch: 'var(--color-surface-solid)',
+        },
+        {
+          name: '--color-text',
+          value: 'Theme aware',
+          purpose: 'Primary readable content.',
+          swatch: 'var(--color-text)',
+        },
+        {
+          name: '--color-text-muted',
+          value: 'Theme aware',
+          purpose: 'Supporting copy and metadata.',
+          swatch: 'var(--color-text-muted)',
+        },
+        {
+          name: '--color-focus',
+          value: 'Theme aware',
+          purpose: 'Visible keyboard focus.',
+          swatch: 'var(--color-focus)',
+        },
+      ]}
+    />
+  </StorybookSection>
+  <StorybookSection title="Contrast standard">
+    <AccessibilityNotes>
+      Semantic text and control combinations require contrast validation in both
+      themes. Accent gradients are not substitutes for readable labels.
+    </AccessibilityNotes>
+  </StorybookSection>
+</StorybookPage>

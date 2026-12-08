@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  ResponsivePreview,
+  StorybookPage,
+  StorybookSection,
+} from '../components/StorybookDocs';
+
+<Meta title="Foundations/Layout" />
+
+<StorybookPage
+  eyebrow="Foundations"
+  title="Layouts respond with intent, not simple scaling."
+  introduction="The system uses a seventy-rem content frame, fluid gutters, and section-specific composition changes around tablet and desktop content needs."
+>
+  <StorybookSection
+    title="Reference frames"
+    description="These frames communicate review widths rather than prescribing fixed device categories."
+  >
+    <ResponsivePreview>
+      <div className="sb-layout-sample">
+        <span />
+        <span />
+        <span />
+      </div>
+    </ResponsivePreview>
+  </StorybookSection>
+</StorybookPage>

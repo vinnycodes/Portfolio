@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  StorybookPage,
+  StorybookSection,
+  TokenTable,
+} from '../components/StorybookDocs';
+
+<Meta title="Rebuild/Architecture" />
+
+<StorybookPage
+  eyebrow="Rebuild"
+  title="Architecture should make the next change easier."
+  introduction="The application stays static-first while retaining built-in paths for content previews, revalidation, webhooks, scheduled work, and carefully bounded client interaction."
+>
+  <StorybookSection title="Application boundaries">
+    <TokenTable
+      rows={[
+        {
+          name: 'Next.js App Router',
+          value: 'Application',
+          purpose: 'Routing, layouts, metadata, caching, and route handlers.',
+        },
+        {
+          name: 'Server Components',
+          value: 'Default',
+          purpose:
+            'Render content without shipping unnecessary client JavaScript.',
+        },
+        {
+          name: 'Client Components',
+          value: 'Opt in',
+          purpose: 'Own focused browser interaction and animation boundaries.',
+        },
+        {
+          name: 'Prismic',
+          value: 'Content',
+          purpose:
+            'Replace typed mock loaders one reviewed vertical slice at a time.',
+        },
+      ]}
+    />
+  </StorybookSection>
+  <StorybookSection title="Styling boundaries">
+    <TokenTable
+      rows={[
+        {
+          name: 'SCSS',
+          value: 'System',
+          purpose:
+            'Tokens, themes, mixins, responsiveness, and reusable behavior.',
+        },
+        {
+          name: 'Tailwind',
+          value: 'Local',
+          purpose:
+            'Small markup-level adjustments using shared runtime tokens.',
+        },
+      ]}
+    />
+  </StorybookSection>
+</StorybookPage>

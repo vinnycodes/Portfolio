@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  AccessibilityNotes,
+  DoDont,
+  StorybookPage,
+  StorybookSection,
+} from './components/StorybookDocs';
+
+<Meta title="Welcome" />
+
+<StorybookPage
+  eyebrow="Portfolio v3"
+  title="A deliberate system for an expressive portfolio."
+  introduction="This workspace records the foundations, components, content states, interactions, and standards behind the rebuild. It is evidence of how the portfolio is made—not only a gallery of finished screens."
+>
+  <StorybookSection
+    title="What this workspace proves"
+    description="Production components and production tokens are reviewed here before they are composed into pages."
+  >
+    <DoDont
+      doItems={[
+        'Document why a component exists and which content contract it accepts.',
+        'Show responsive, long-content, missing-content, and reduced-motion states.',
+        'Treat accessibility and performance as design requirements.',
+      ]}
+      dontItems={[
+        'Create undocumented variants to solve one page-specific problem.',
+        'Duplicate brand values in component styles or Tailwind utilities.',
+        'Approve a component because one ideal screenshot looks correct.',
+      ]}
+    />
+  </StorybookSection>
+  <StorybookSection title="Quality contract">
+    <AccessibilityNotes>
+      Every interactive production component requires keyboard behavior, visible
+      focus, reduced-motion behavior, and browser-backed accessibility checks.
+    </AccessibilityNotes>
+  </StorybookSection>
+</StorybookPage>

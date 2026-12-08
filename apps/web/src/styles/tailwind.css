@@ -7,4 +7,5 @@
   --color-portfolio-muted: var(--color-text-muted);
   --radius-portfolio-card: var(--radius-card);
   --font-portfolio-sans: var(--font-family-sans);
+  --font-portfolio-display: var(--font-family-display);
 }

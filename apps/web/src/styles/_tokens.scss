@@ -2,21 +2,24 @@
 
 @layer tokens {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
 
     /* Type */
-    --font-family-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-family-display:
+      var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
+    --font-family-sans:
+      var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
     --font-size-caption: 0.75rem;
     --font-size-label: 0.875rem;
-    --font-size-body: 1rem;
+    --font-size-body: 1.0625rem;
     --font-size-body-lg: 1.125rem;
-    --font-size-heading-sm: 1.5rem;
-    --font-size-heading-md: clamp(2rem, 4vw, 3.5rem);
-    --font-size-display: clamp(3rem, 8vw, 7rem);
-    --line-height-tight: 0.94;
-    --line-height-heading: 1.08;
-    --line-height-body: 1.5;
-    --tracking-tight: -0.045em;
+    --font-size-heading-sm: clamp(1.75rem, 3vw, 2.125rem);
+    --font-size-heading-md: clamp(2.25rem, 5vw, 4.5rem);
+    --font-size-display: clamp(2.5rem, 6.4vw, 5rem);
+    --line-height-tight: 0.98;
+    --line-height-heading: 1.05;
+    --line-height-body: 1.55;
+    --tracking-tight: -0.025em;
     --tracking-label: 0.08em;
 
     /* Space and size */
@@ -42,14 +45,14 @@
     --radius-sm: 0.5rem;
     --radius-md: 0.875rem;
     --radius-lg: 1.25rem;
-    --radius-card: 2rem;
+    --radius-card: 1.25rem;
     --radius-pill: 999px;
     --border-thin: 1px;
 
     /* Layout */
-    --layout-max-width: #{vars.$layout-max-width};
-    --layout-gutter: clamp(1rem, 4vw, 2.5rem);
-    --grid-gap: clamp(1rem, 3vw, 1.75rem);
+    --layout-max-width: 70rem;
+    --layout-gutter: clamp(1rem, 3vw, 1.5rem);
+    --grid-gap: clamp(0.75rem, 2vw, 1.25rem);
     --card-min-height: #{vars.$card-min-height};
     --breakpoint-tablet: #{vars.$breakpoint-tablet};
     --breakpoint-desktop: #{vars.$breakpoint-desktop};
@@ -57,66 +60,63 @@
     /* Motion */
     --duration-instant: 100ms;
     --duration-fast: 180ms;
-    --duration-moderate: 320ms;
-    --duration-slow: 600ms;
+    --duration-moderate: 350ms;
+    --duration-slow: 800ms;
     --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-    --ease-expressive: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-expansion: cubic-bezier(0.7, 0, 0.2, 1);
 
     /* Primitive color */
     --color-white: #ffffff;
-    --color-ink: #111114;
-    --color-night: #06070c;
-    --color-blue-500: #3552ff;
-    --color-blue-300: #91a1ff;
-    --color-magenta-500: #b83e96;
-    --color-teal-500: #11a596;
-    --color-orange-200: #ffdcc8;
-    --color-green-200: #cdefe3;
+    --color-ink: #15141b;
+    --color-night: #08080d;
+    --color-violet: #7c5cff;
+    --color-violet-soft: #a78bfa;
+    --color-pink: #ff5fa2;
+    --color-amber: #ffb347;
+    --color-cyan: #3de0ff;
 
-    /* Dark semantic color */
-    --color-canvas: var(--color-night);
-    --color-surface: rgb(30 30 34 / 72%);
-    --color-surface-raised: rgb(42 42 48 / 82%);
-    --color-surface-solid: #1b1b20;
-    --color-text: var(--color-white);
-    --color-text-muted: rgb(235 235 245 / 70%);
-    --color-text-subtle: rgb(235 235 245 / 52%);
-    --color-border: rgb(255 255 255 / 12%);
-    --color-border-strong: rgb(255 255 255 / 22%);
-    --color-focus: var(--color-blue-300);
-    --color-action: var(--color-white);
-    --color-action-text: var(--color-ink);
-    --color-action-muted: rgb(255 255 255 / 9%);
-    --color-action-muted-hover: rgb(255 255 255 / 15%);
-    --color-ambient-blue: var(--color-blue-500);
-    --color-ambient-warm: var(--color-magenta-500);
-    --color-ambient-cool: var(--color-teal-500);
-    --shadow-card:
-      0 1px 0 rgb(255 255 255 / 8%) inset, 0 24px 70px rgb(0 0 0 / 34%);
-    --shadow-control: 0 10px 30px rgb(0 0 0 / 24%);
-  }
-
-  :root[data-theme='light'] {
-    color-scheme: light;
-    --color-canvas: #eef0f4;
-    --color-surface: rgb(255 255 255 / 68%);
-    --color-surface-raised: rgb(255 255 255 / 88%);
-    --color-surface-solid: #ffffff;
+    /* Light semantic color */
+    --color-canvas: #f5f3ef;
+    --color-surface: rgb(255 255 255 / 78%);
+    --color-surface-raised: rgb(255 255 255 / 92%);
+    --color-surface-solid: var(--color-white);
     --color-text: var(--color-ink);
-    --color-text-muted: #46444e;
-    --color-text-subtle: #676570;
-    --color-border: rgb(20 20 40 / 10%);
-    --color-border-strong: rgb(20 20 40 / 18%);
-    --color-focus: #2947e6;
+    --color-text-muted: #514d5a;
+    --color-text-subtle: #686370;
+    --color-border: #dcd8d0;
+    --color-border-strong: #c8c2b8;
+    --color-focus: var(--color-violet);
     --color-action: var(--color-ink);
     --color-action-text: var(--color-white);
-    --color-action-muted: rgb(17 17 20 / 7%);
-    --color-action-muted-hover: rgb(17 17 20 / 12%);
-    --color-ambient-blue: #c6dbff;
-    --color-ambient-warm: var(--color-orange-200);
-    --color-ambient-cool: var(--color-green-200);
+    --color-action-muted: rgb(21 20 27 / 7%);
+    --color-action-muted-hover: rgb(21 20 27 / 12%);
+    --color-ambient-blue: var(--color-violet);
+    --color-ambient-warm: var(--color-pink);
+    --color-ambient-cool: var(--color-cyan);
     --shadow-card:
-      0 1px 0 rgb(255 255 255 / 90%) inset, 0 24px 70px rgb(39 42 60 / 14%);
-    --shadow-control: 0 10px 30px rgb(39 42 60 / 12%);
+      0 1px 0 rgb(255 255 255 / 80%) inset, 0 24px 70px rgb(38 34 50 / 12%);
+    --shadow-control: 0 10px 30px rgb(38 34 50 / 14%);
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-canvas: var(--color-night);
+    --color-surface: rgb(16 16 24 / 78%);
+    --color-surface-raised: rgb(24 23 34 / 92%);
+    --color-surface-solid: #101018;
+    --color-text: #f2f0f7;
+    --color-text-muted: #b6b2c0;
+    --color-text-subtle: #9691a2;
+    --color-border: #22212c;
+    --color-border-strong: #343241;
+    --color-focus: var(--color-violet-soft);
+    --color-action: #f2f0f7;
+    --color-action-text: var(--color-night);
+    --color-action-muted: rgb(242 240 247 / 9%);
+    --color-action-muted-hover: rgb(242 240 247 / 15%);
+    --shadow-card:
+      0 1px 0 rgb(255 255 255 / 7%) inset, 0 24px 70px rgb(0 0 0 / 34%);
+    --shadow-control: 0 10px 30px rgb(0 0 0 / 26%);
   }
 }

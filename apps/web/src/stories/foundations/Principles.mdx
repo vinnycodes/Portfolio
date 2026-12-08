@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  DoDont,
+  StorybookPage,
+  StorybookSection,
+} from '../components/StorybookDocs';
+
+<Meta title="Foundations/Principles" />
+
+<StorybookPage
+  eyebrow="Foundations"
+  title="Clarity earns attention."
+  introduction="The visual system is expressive where expression improves hierarchy, restrained where content needs room, and explicit about every accessibility and performance tradeoff."
+>
+  <StorybookSection title="Design principles">
+    <DoDont
+      doItems={[
+        'Lead with a clear editorial hierarchy.',
+        'Use contrast and motion to explain relationships.',
+        'Design mobile and desktop as intentional compositions.',
+        'Make enhancements disappear gracefully.',
+      ]}
+      dontItems={[
+        'Use motion to compensate for unclear structure.',
+        'Hide essential actions behind pointer-only behavior.',
+        'Create one-off tokens inside components.',
+        'Treat reduced motion as a final QA task.',
+      ]}
+    />
+  </StorybookSection>
+</StorybookPage>

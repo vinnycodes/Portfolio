@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  ComponentPreview,
+  StorybookPage,
+  StorybookSection,
+  TokenTable,
+} from '../components/StorybookDocs';
+
+<Meta title="Foundations/Radius & elevation" />
+
+<StorybookPage
+  eyebrow="Foundations"
+  title="Shape and depth remain quiet."
+  introduction="Rounded geometry softens editorial surfaces while restrained shadows distinguish interactive media without turning every card into a floating panel."
+>
+  <StorybookSection title="Shape tokens">
+    <TokenTable
+      rows={[
+        { name: '--radius-sm', value: '0.5rem', purpose: 'Compact controls.' },
+        {
+          name: '--radius-md',
+          value: '0.875rem',
+          purpose: 'Menus and small media.',
+        },
+        {
+          name: '--radius-lg',
+          value: '1.25rem',
+          purpose: 'Cards and documentation.',
+        },
+        {
+          name: '--radius-pill',
+          value: '999px',
+          purpose: 'Pills and circular controls.',
+        },
+      ]}
+    />
+  </StorybookSection>
+  <StorybookSection title="Elevation">
+    <ComponentPreview label="Raised surface">
+      <div className="sb-elevation-sample">
+        Content remains the focal point.
+      </div>
+    </ComponentPreview>
+  </StorybookSection>
+</StorybookPage>
