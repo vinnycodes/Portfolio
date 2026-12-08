@@ -21,10 +21,7 @@ pnpm-debug.log*
 !.env.example
 
 # local design references
-Vinnycodes_bento_grid_redesign/
+**/vinnycodes
 
 # macOS-specific files
 .DS_Store
-
-# jetbrains setting folder
-.idea/
