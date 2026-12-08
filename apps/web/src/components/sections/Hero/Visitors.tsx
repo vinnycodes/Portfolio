@@ -2,6 +2,7 @@
 
 import { useId, useSyncExternalStore } from 'react';
 
+import { Tag } from '@/components/ui/Tag';
 import { cn } from '@/lib/cn';
 import type { Visitor } from '@/types/content';
 
@@ -62,9 +63,9 @@ export function Visitors({ visitors }: { visitors: readonly Visitor[] }) {
               </span>
               {visitor.isCurrent ? 'You · ' : ''}
               {visitor.location}
-              <span className="ml-1.5 rounded-full border border-border px-2 py-px text-xs opacity-90">
+              <Tag size="xs" className="ml-1.5">
                 {visitor.countryCode}
-              </span>
+              </Tag>
             </span>
             <small className="text-text-muted">
               {ago(visitor.lastSeen, now)}

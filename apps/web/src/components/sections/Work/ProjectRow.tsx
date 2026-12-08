@@ -49,7 +49,10 @@ export function ProjectRow({ project }: { project: ProjectContent }) {
         {/* UI only: opening the case study arrives with card expansion
             (Phase 4). */}
         <Button variant="pill" data-particles-avoid data-particles-perch>
-          View case study <span aria-hidden="true">↗</span>
+          View case study{' '}
+          <span aria-hidden="true" className="font-symbol">
+            ↗
+          </span>
         </Button>
       </div>
 

@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 
+import { Tag as Pill } from '@/components/ui/Tag';
 import { cn } from '@/lib/cn';
 
 import styles from './Card.module.scss';
@@ -7,18 +8,33 @@ import styles from './Card.module.scss';
 interface RootProps extends ComponentProps<'article'> {
   /** `wide` spans two grid columns from the layout breakpoint up. */
   span?: 'default' | 'wide';
+  /**
+   * Lifts with a violet shadow on hover and shows `Card.Open` filled
+   * (design: .sp[data-cx]). Visual only until card expansion (Phase 4).
+   */
+  interactive?: boolean;
 }
 
 /**
- * Card surface: an `<article>` that stacks its parts.
+ * Card surface (design: .sp, .rd): bordered, 18px radius, 28px padding.
  *
- * @param span - `wide` spans two grid columns from the layout breakpoint up.
+ * @param span - `wide` spans two columns from the layout breakpoint up.
+ * @param interactive - Hover lift and shadow.
  */
-function Root({ span = 'default', className, ...props }: RootProps) {
+function Root({
+  span = 'default',
+  interactive = false,
+  className,
+  ...props
+}: RootProps) {
   return (
     <article
-      className={cn(styles.root, className)}
-      data-span={span}
+      className={cn(
+        'rounded-card border border-border bg-surface-solid p-7',
+        span === 'wide' && 'layout:col-span-2',
+        interactive && styles.interactive,
+        className
+      )}
       {...props}
     />
   );
@@ -26,28 +42,27 @@ function Root({ span = 'default', className, ...props }: RootProps) {
 Root.displayName = 'Card.Root';
 
 /**
- * Rounded, clipped slot for an image or illustration. Place first.
+ * Illustration or image slot (design: .viz): full width, up to 190px tall,
+ * 10px radius.
  */
 function Media({ className, ...props }: ComponentProps<'div'>) {
-  return <div className={cn(styles.media, className)} {...props} />;
+  return (
+    <div
+      className={cn(
+        'mb-1.5 overflow-hidden rounded-media [&>*]:block [&>*]:max-h-[11.875rem] [&>*]:w-full',
+        className
+      )}
+      {...props}
+    />
+  );
 }
 Media.displayName = 'Card.Media';
 
 /**
- * Groups the badge and title.
+ * Status pill above the title, e.g. "In progress".
  */
-function Header({ className, ...props }: ComponentProps<'div'>) {
-  return <div className={cn(styles.header, className)} {...props} />;
-}
-Header.displayName = 'Card.Header';
-
-/**
- * Outlined status pill, e.g. "Live" (`prtfo-meta`).
- */
-function Badge({ className, ...props }: ComponentProps<'span'>) {
-  return (
-    <span className={cn('prtfo-meta', styles.badge, className)} {...props} />
-  );
+function Badge(props: ComponentProps<'span'>) {
+  return <Pill size="sm" {...props} />;
 }
 Badge.displayName = 'Card.Badge';
 
@@ -56,12 +71,14 @@ interface TitleProps extends ComponentProps<'h3'> {
 }
 
 /**
- * Card heading (`prtfo-h3`).
+ * Card heading (`prtfo-h3`, 30px serif).
  *
  * @param as - Heading level. Defaults to `h3`.
  */
 function Title({ as: Heading = 'h3', className, ...props }: TitleProps) {
-  return <Heading className={cn('prtfo-h3', className)} {...props} />;
+  return (
+    <Heading className={cn('prtfo-h3 mt-2.5 mb-1.5', className)} {...props} />
+  );
 }
 Title.displayName = 'Card.Title';
 
@@ -69,7 +86,7 @@ Title.displayName = 'Card.Title';
  * Supporting copy (`prtfo-description`).
  */
 function Description({ className, ...props }: ComponentProps<'p'>) {
-  return <p className={cn('prtfo-description', className)} {...props} />;
+  return <p className={cn('prtfo-description mb-4', className)} {...props} />;
 }
 Description.displayName = 'Card.Description';
 
@@ -77,47 +94,58 @@ Description.displayName = 'Card.Description';
  * List of `Card.Tag` items. Give it an `aria-label`.
  */
 function Tags({ className, ...props }: ComponentProps<'ul'>) {
-  return <ul className={cn(styles.tags, className)} {...props} />;
+  return <ul className={cn('flex flex-wrap gap-2', className)} {...props} />;
 }
 Tags.displayName = 'Card.Tags';
 
 /**
- * Outlined pill for a technology or topic (14px, per design).
+ * Topic or technology pill.
  */
-function Tag({ className, ...props }: ComponentProps<'li'>) {
-  return <li className={cn('text-sm', styles.tag, className)} {...props} />;
+function Tag(props: ComponentProps<'li'>) {
+  return <Pill as="li" {...props} />;
 }
 Tag.displayName = 'Card.Tag';
 
 /**
- * Actions or links, pinned to the bottom of the card.
+ * "Open ↗" pill in the bottom-right corner of an `interactive` card.
+ * Decorative until card expansion (Phase 4) makes the card a control.
  */
-function Footer({ className, ...props }: ComponentProps<'div'>) {
-  return <div className={cn(styles.footer, className)} {...props} />;
+function Open({ className, ...props }: ComponentProps<'span'>) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'absolute right-4 bottom-4 rounded-full border border-border px-3 py-1.5 text-caption font-medium',
+        styles.open,
+        className
+      )}
+      {...props}
+    >
+      Open <span className="font-symbol">↗</span>
+    </span>
+  );
 }
-Footer.displayName = 'Card.Footer';
+Open.displayName = 'Card.Open';
 
 /**
  * Compound content card. Server Component; every part is optional except
  * `Root`. See docs/decisions/007-compound-components.md.
  *
  * @example
- * <Card.Root span="wide">
- *   <Card.Header>
- *     <Card.Badge>Live</Card.Badge>
- *     <Card.Title>Project</Card.Title>
- *   </Card.Header>
+ * <Card.Root interactive>
+ *   <Card.Badge>In progress</Card.Badge>
+ *   <Card.Title>Project</Card.Title>
  *   <Card.Description>Summary.</Card.Description>
+ *   <Card.Open />
  * </Card.Root>
  */
 export const Card = {
   Root,
   Media,
-  Header,
   Badge,
   Title,
   Description,
   Tags,
   Tag,
-  Footer,
+  Open,
 };

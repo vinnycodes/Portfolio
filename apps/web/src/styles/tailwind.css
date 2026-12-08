@@ -28,6 +28,9 @@
   --font-display:
     var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  /* Arrows (→ ↗). Inter Tight's latin subset lacks them, and its fallback
+     draws Arial's long arrows; the design lands on the system font's. */
+  --font-symbol: system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --leading-display: 1.03;
   --leading-heading: 1.05;
@@ -38,9 +41,12 @@
   --text-ui: 0.9375rem;
   --text-body: 1.0625rem;
   --text-body--line-height: var(--leading-body);
-  --text-heading-sm: clamp(1.75rem, 3vw, 2.125rem);
-  --text-heading-sm--line-height: var(--leading-heading);
-  --text-heading-sm--letter-spacing: var(--tracking-tight);
+  /* Card h3 (design: .sp h3, 30px). */
+  --text-heading-sm: 1.875rem;
+  --text-heading-sm--line-height: normal;
+  --text-heading-sm--letter-spacing: normal;
+  /* 13px: status pills and the card "Open" pill. */
+  --text-caption: 0.8125rem;
   /* Section h2 (design: 44px; 36px below layout, see _themes.scss). */
   --text-heading-md: 2.75rem;
   --text-heading-md--line-height: normal;
@@ -52,7 +58,10 @@
 
   /* Geometry */
   --radius-panel: 0.875rem;
-  --radius-card: 1.25rem;
+  /* Cards (design: .sp, .rd). */
+  --radius-card: 1.125rem;
+  /* Screenshots and illustrations inside panels and cards. */
+  --radius-media: 0.625rem;
   /* Pills and circles. Tailwind v4 hard-codes rounded-full without a
      variable, so SCSS modules need this token to share it. */
   --radius-full: calc(infinity * 1px);
@@ -107,4 +116,6 @@
     0 1px 0 rgb(255 255 255 / 80%) inset, 0 24px 70px rgb(38 34 50 / 12%);
   --shadow-control: 0 10px 30px rgb(38 34 50 / 14%);
   --shadow-popover: 0 20px 50px rgb(0 0 0 / 28%);
+  /* Interactive cards on hover. */
+  --shadow-lift: 0 18px 50px -22px rgb(124 92 255 / 60%);
 }

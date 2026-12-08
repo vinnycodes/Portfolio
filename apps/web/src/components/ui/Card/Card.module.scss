@@ -1,62 +1,34 @@
-// Card — surface, padding, `wide` span variant, and spacing for its parts
-// (media, header, badge, tags, footer). Text styles come from prtfo-* roles.
-
-@use 'scss' as *;
+// Card — only the hover that ties the card to its "Open" pill (ADR 008):
+// the card lifts with a violet shadow and the pill fills (design:
+// .sp[data-cx]:hover). Surface, spacing and text are utilities in index.tsx.
 
 @layer components {
-  .root {
-    display: flex;
-    flex-direction: column;
-    gap: space(4);
-    padding: space(6);
-    border: var(--border-thin) solid var(--color-border);
-    border-radius: var(--radius-card);
-    background: var(--color-surface-solid);
+  .interactive {
+    position: relative;
+    cursor: pointer;
+    transition:
+      transform 300ms,
+      box-shadow 300ms;
 
-    @include above($breakpoint-layout) {
-      padding: space(7);
-
-      &[data-span='wide'] {
-        grid-column: span 2;
-      }
+    &:hover {
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-4px);
     }
   }
 
-  .media {
-    overflow: hidden;
-    border-radius: var(--radius-panel);
-  }
+  // Resting fill lives here, not in a utility, so the hover fill can
+  // override it (utilities outrank this layer).
+  .open {
+    background: var(--color-canvas);
+    transition:
+      background 250ms,
+      color 250ms,
+      transform 250ms;
 
-  .header {
-    display: flex;
-    flex-direction: column;
-    gap: space(2);
-    align-items: flex-start;
-  }
-
-  .badge {
-    padding: space(0.5) space(2.5);
-    border: var(--border-thin) solid var(--color-border);
-    border-radius: var(--radius-full);
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: space(2);
-  }
-
-  .tag {
-    padding: space(1.25) space(3);
-    border: var(--border-thin) solid var(--color-border);
-    border-radius: var(--radius-full);
-  }
-
-  .footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: space(3);
-    align-items: center;
-    margin-top: auto;
+    .interactive:hover & {
+      background: var(--color-text);
+      color: var(--color-canvas);
+      transform: translateX(-2px);
+    }
   }
 }

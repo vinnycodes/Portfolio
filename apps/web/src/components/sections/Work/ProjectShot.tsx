@@ -38,12 +38,12 @@ export function ProjectShot({ image, wide = false }: ProjectShotProps) {
           height={image.height}
           sizes="(max-width: 51.25rem) 100vw, 40rem"
           className={cn(
-            'size-full rounded-[0.625rem] object-cover shadow-[0_10px_30px_-12px_rgb(0_0_0/40%)]',
+            'size-full rounded-media object-cover shadow-[0_10px_30px_-12px_rgb(0_0_0/40%)]',
             focal[image.focalPoint ?? 'center']
           )}
         />
       ) : (
-        <div className="grid size-full place-items-center rounded-[0.625rem] border border-dashed border-border text-sm text-text-muted">
+        <div className="grid size-full place-items-center rounded-media border border-dashed border-border text-sm text-text-muted">
           Add screenshot
         </div>
       )}
