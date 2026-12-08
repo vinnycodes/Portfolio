@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import {
   ComponentPreview,
+  DoDont,
   StorybookPage,
   StorybookSection,
   TokenTable,
@@ -10,36 +11,125 @@ import {
 
 <StorybookPage
   eyebrow="Foundations"
-  title="Editorial display meets compact interface type."
-  introduction="Instrument Serif carries narrative emphasis. Inter Tight keeps body copy, metadata, and controls direct and space-efficient. Both are optimized and self-hosted by Next.js at build time."
+  title="One name per text style, everywhere."
+  introduction="Every text style is a prtfo-* role defined once in styles/typography.css from @theme tokens. Bare elements apply the same role, so an <h1> and class='prtfo-h1' are the same rule. SCSS modules never declare text styles; a unit test enforces it."
 >
   <StorybookSection title="Families">
     <TokenTable
       rows={[
         {
-          name: '--font-family-display',
+          name: '--font-display',
           value: 'Instrument Serif',
-          purpose: 'Display headings, section titles, and narrative emphasis.',
+          purpose: 'Headings h1–h3 and narrative emphasis.',
         },
         {
-          name: '--font-family-sans',
+          name: '--font-sans',
           value: 'Inter Tight',
-          purpose: 'Body copy, controls, labels, and metadata.',
+          purpose: 'Body copy, h4, controls, labels, and metadata.',
         },
       ]}
     />
   </StorybookSection>
-  <StorybookSection title="Specimens">
-    <ComponentPreview label="Display">
-      <p className="sb-type-display">
-        Lost in the art of building thoughtful experiences.
+
+<StorybookSection
+  title="Roles"
+  description="Use the element when its default fits; use the role class when the visual style differs from the element (a card title is an h3 styled as prtfo-h3; a footer statement is an h2 styled as prtfo-h1)."
+>
+  <TokenTable
+    rows={[
+      {
+        name: 'prtfo-body',
+        value: 'body, p · 1.0625rem sans · text',
+        purpose: 'Default reading text.',
+      },
+      {
+        name: 'prtfo-h1',
+        value: 'h1 · display serif',
+        purpose: 'Hero and closing statements.',
+      },
+      {
+        name: 'prtfo-h2',
+        value: 'h2 · heading-md serif',
+        purpose: 'Section titles.',
+      },
+      {
+        name: 'prtfo-h3',
+        value: 'h3 · heading-sm serif',
+        purpose: 'Card and sub-section titles.',
+      },
+      {
+        name: 'prtfo-h4',
+        value: 'h4 · lg sans semibold',
+        purpose: 'Small headings inside content.',
+      },
+      {
+        name: 'prtfo-lead',
+        value: 'lg sans · muted',
+        purpose: 'Introductory paragraph under a title.',
+      },
+      {
+        name: 'prtfo-description',
+        value: 'body sans · muted',
+        purpose: 'Supporting copy in cards and lists.',
+      },
+      {
+        name: 'prtfo-eyebrow',
+        value: 'xs uppercase semibold · muted',
+        purpose: 'Short label above a title.',
+      },
+      {
+        name: 'prtfo-meta',
+        value: 'small · sm sans · muted',
+        purpose: 'Status, dates, locations.',
+      },
+      {
+        name: 'prtfo-label',
+        value: 'sm sans medium · inherits color',
+        purpose: 'Tags, navigation, and control text.',
+      },
+    ]}
+  />
+</StorybookSection>
+
+<StorybookSection title="Specimens">
+  <ComponentPreview label="Headings">
+    <div className="flex flex-col gap-4">
+      <p className="prtfo-eyebrow">prtfo-eyebrow</p>
+      <p className="prtfo-h1">prtfo-h1 display</p>
+      <p className="prtfo-h2">prtfo-h2 section title</p>
+      <p className="prtfo-h3">prtfo-h3 card title</p>
+      <p className="prtfo-h4">prtfo-h4 inline heading</p>
+    </div>
+  </ComponentPreview>
+  <ComponentPreview label="Text">
+    <div className="flex flex-col gap-4">
+      <p className="prtfo-lead">
+        prtfo-lead — an introductory paragraph with a comfortable measure.
       </p>
-    </ComponentPreview>
-    <ComponentPreview label="Body">
-      <p className="sb-type-body">
-        The supporting voice stays concise, readable, and comfortable across
-        narrow and wide layouts.
+      <p className="prtfo-body">
+        prtfo-body — the default for every paragraph on the site.
       </p>
-    </ComponentPreview>
+      <p className="prtfo-description">
+        prtfo-description — supporting copy inside cards and lists.
+      </p>
+      <p className="prtfo-meta">prtfo-meta — Nairobi · Available</p>
+      <p className="prtfo-label">prtfo-label — React · TypeScript</p>
+    </div>
+  </ComponentPreview>
+</StorybookSection>
+
+  <StorybookSection title="Usage">
+    <DoDont
+      doItems={[
+        "cn('prtfo-eyebrow', className) in a component part",
+        'Tailwind utilities for one-off tweaks: prtfo-h2 max-w-[12ch]',
+        'Read raw tokens in SCSS when needed: var(--text-display)',
+      ]}
+      dontItems={[
+        'font-size, font-family, or text color in a *.module.scss file',
+        'Rebuilding a role from utilities: font-display text-display font-normal',
+        'New role names outside styles/typography.css',
+      ]}
+    />
   </StorybookSection>
 </StorybookPage>

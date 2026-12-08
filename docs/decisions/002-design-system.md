@@ -14,7 +14,7 @@ Use `docs/design/v3-reference.md` as the canonical visual specification. Recreat
 Use the following design direction:
 
 - Dark, layered bento surfaces with clear visual hierarchy.
-- Figtree as the self-hosted primary typeface.
+- Instrument Serif (display) and Inter Tight (body), loaded through `next/font`.
 - Explicit tokens for color, typography, spacing, radii, shadows, and motion.
 - SCSS variables, functions, mixins, and partials for tokens, themes, responsive
   behavior, and reusable component styling.

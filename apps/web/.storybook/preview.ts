@@ -17,6 +17,8 @@ const preview: Preview = {
           'Rebuild',
           'Foundations',
           'Actions',
+          'Layout',
+          'UI',
           'Navigation',
           'Content',
           'Motion',

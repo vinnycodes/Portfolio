@@ -7,7 +7,7 @@ import { mockPortfolioContent } from '@/data/mock/portfolio';
 
 function RebuildComposition() {
   return (
-    <div className="rebuild-layout">
+    <div className="min-h-svh">
       <Header site={mockPortfolioContent.site} />
       <main>
         <Hero

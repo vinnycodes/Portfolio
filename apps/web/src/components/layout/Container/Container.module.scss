@@ -1,0 +1,8 @@
+// Container — centered content column: max width + responsive gutters.
+
+@layer components {
+  .root {
+    width: min(calc(100% - 2 * var(--layout-gutter)), var(--layout-max-width));
+    margin-inline: auto;
+  }
+}

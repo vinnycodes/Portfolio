@@ -1,0 +1,79 @@
+// Hero — minimum height, two-column grid, fact separator dots, and the
+// decorative gradient orb. Text styles come from prtfo-* roles.
+
+@use 'scss' as *;
+
+@layer components {
+  .root {
+    min-height: min(46rem, calc(100svh - var(--header-height)));
+
+    @include below($breakpoint-compact) {
+      min-height: auto;
+    }
+  }
+
+  .grid {
+    display: grid;
+    gap: clamp(2rem, 7vw, 5rem);
+    align-items: center;
+
+    @include above($breakpoint-layout) {
+      grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+    }
+  }
+
+  // Inline facts separated by a brand dot.
+  .facts > div + div::before {
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: space(2);
+    border-radius: var(--radius-full);
+    background: var(--color-violet);
+    content: '';
+  }
+
+  // Decorative orb with the monogram.
+  .orb {
+    position: relative;
+    display: grid;
+    width: min(78vw, 28rem);
+    aspect-ratio: 1;
+    place-items: center;
+    justify-self: center;
+    isolation: isolate;
+
+    &::before,
+    &::after {
+      position: absolute;
+      z-index: -1;
+      border-radius: var(--radius-full);
+      content: '';
+    }
+
+    &::before {
+      inset: 2%;
+      background: conic-gradient(
+        from 200deg,
+        var(--color-violet),
+        var(--color-pink),
+        var(--color-amber),
+        var(--color-cyan),
+        var(--color-violet)
+      );
+      filter: blur(3.5rem);
+      opacity: 0.58;
+    }
+
+    &::after {
+      inset: 15%;
+      border: var(--border-thin) solid var(--color-border-strong);
+      background: color-mix(
+        in srgb,
+        var(--color-surface-solid) 72%,
+        transparent
+      );
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(1rem);
+    }
+  }
+}

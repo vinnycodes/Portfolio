@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 import type { StorybookConfig } from '@storybook/nextjs-vite';
 
 const config: StorybookConfig = {
@@ -11,6 +13,19 @@ const config: StorybookConfig = {
   framework: { name: '@storybook/nextjs-vite', options: {} },
   core: {
     disableTelemetry: true, // 👈 Disables telemetry
+  },
+  // Mirrors `sassOptions.loadPaths` in next.config.ts so modules can
+  // `@use 'scss' as *;`.
+  viteFinal: (viteConfig) => {
+    viteConfig.css ??= {};
+    viteConfig.css.preprocessorOptions = {
+      ...viteConfig.css.preprocessorOptions,
+      scss: {
+        ...viteConfig.css.preprocessorOptions?.scss,
+        loadPaths: [fileURLToPath(new URL('../src/styles', import.meta.url))],
+      },
+    };
+    return viteConfig;
   },
 };
 

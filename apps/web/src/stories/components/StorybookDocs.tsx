@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { Container } from '@/components/layout/Container';
+
 interface StorybookPageProps {
   children: ReactNode;
   eyebrow?: string;
@@ -14,14 +16,14 @@ export function StorybookPage({
   introduction,
 }: StorybookPageProps) {
   return (
-    <main className="sb-page">
+    <Container as="main" className="sb-page">
       <StorybookHeader
         eyebrow={eyebrow}
         title={title}
         introduction={introduction}
       />
       {children}
-    </main>
+    </Container>
   );
 }
 
@@ -32,9 +34,9 @@ export function StorybookHeader({
 }: Omit<StorybookPageProps, 'children'>) {
   return (
     <header className="sb-header">
-      <p className="sb-eyebrow">{eyebrow}</p>
+      <p className="prtfo-eyebrow mb-4">{eyebrow}</p>
       <h1>{title}</h1>
-      <p>{introduction}</p>
+      <p className="prtfo-lead">{introduction}</p>
     </header>
   );
 }
@@ -51,8 +53,10 @@ export function StorybookSection({
   return (
     <section className="sb-section">
       <div className="sb-section__heading">
-        <h2>{title}</h2>
-        {description ? <p>{description}</p> : null}
+        <h2 className="prtfo-h3">{title}</h2>
+        {description ? (
+          <p className="prtfo-description">{description}</p>
+        ) : null}
       </div>
       {children}
     </section>
@@ -69,7 +73,10 @@ export interface TokenRow {
 export function TokenTable({ rows }: { rows: readonly TokenRow[] }) {
   return (
     <div className="sb-token-table" role="table" aria-label="Design tokens">
-      <div className="sb-token-table__row sb-token-table__head" role="row">
+      <div
+        className="sb-token-table__row sb-token-table__head prtfo-eyebrow"
+        role="row"
+      >
         <span role="columnheader">Token</span>
         <span role="columnheader">Value</span>
         <span role="columnheader">Purpose</span>
@@ -103,7 +110,7 @@ export function ComponentPreview({
 }) {
   return (
     <figure className="sb-preview">
-      <figcaption>{label}</figcaption>
+      <figcaption className="prtfo-meta">{label}</figcaption>
       <div>{children}</div>
     </figure>
   );
@@ -123,7 +130,7 @@ export function AccessibilityNotes({ children }: { children: ReactNode }) {
   return (
     <aside className="sb-a11y">
       <strong>Accessibility standard</strong>
-      <div>{children}</div>
+      <div className="prtfo-description">{children}</div>
     </aside>
   );
 }
@@ -159,7 +166,7 @@ export function ResponsivePreview({ children }: { children: ReactNode }) {
         ['Content width', '70rem'],
       ].map(([label, width]) => (
         <figure key={label}>
-          <figcaption>
+          <figcaption className="prtfo-meta">
             {label} · {width}
           </figcaption>
           <div style={{ maxWidth: width }}>{children}</div>

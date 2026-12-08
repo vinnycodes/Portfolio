@@ -20,7 +20,7 @@ export default async function RebuildLayout({
   const content = await getPortfolioContent();
 
   return (
-    <div className="rebuild-layout">
+    <div className="min-h-svh">
       <Header site={content.site} />
       <main>{children}</main>
       <Footer site={content.site} />

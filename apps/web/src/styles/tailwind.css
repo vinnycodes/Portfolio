@@ -1,11 +1,93 @@
-@import 'tailwindcss';
+/*
+ * Design tokens — the single source for shared values.
+ *
+ * Rule: use Tailwind's defaults (spacing, weights, tracking-tight, text-xs/sm/lg,
+ * radius-lg/full…) unless the design is custom AND repeated. Only those
+ * custom values are declared here. Tailwind exposes every token as a CSS
+ * custom property, which SCSS modules read with var().
+ * Dark-theme overrides: _themes.scss.
+ */
 
-@theme inline {
-  --color-portfolio-canvas: var(--color-canvas);
-  --color-portfolio-surface: var(--color-surface);
-  --color-portfolio-text: var(--color-text);
-  --color-portfolio-muted: var(--color-text-muted);
-  --radius-portfolio-card: var(--radius-card);
-  --font-portfolio-sans: var(--font-family-sans);
-  --font-portfolio-display: var(--font-family-display);
+/* One cascade order for Tailwind and SCSS, declared before the import. */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss';
+@import './typography.css';
+
+@theme static {
+  /* Only brand colors exist — no default palette. */
+  --color-*: initial;
+
+  /* Breakpoints — mirrored in scss/_variables.scss (sync-tested). */
+  --breakpoint-*: initial;
+  --breakpoint-compact: 32.5rem;
+  --breakpoint-layout: 51.25rem;
+
+  /* Typography — custom families and sizes. Each custom size carries its
+     own leading/tracking so `text-display` is a complete type style. */
+  --font-display:
+    var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+
+  --leading-display: 0.98;
+  --leading-heading: 1.05;
+  --leading-body: 1.55;
+  --tracking-label: 0.08em;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: var(--leading-body);
+  --text-heading-sm: clamp(1.75rem, 3vw, 2.125rem);
+  --text-heading-sm--line-height: var(--leading-heading);
+  --text-heading-sm--letter-spacing: var(--tracking-tight);
+  --text-heading-md: clamp(2.25rem, 5vw, 4.5rem);
+  --text-heading-md--line-height: var(--leading-heading);
+  --text-heading-md--letter-spacing: var(--tracking-tight);
+  --text-display: clamp(2.5rem, 6.4vw, 5rem);
+  --text-display--line-height: var(--leading-display);
+  --text-display--letter-spacing: var(--tracking-tight);
+  --text-monogram: clamp(7rem, 24vw, 14rem);
+  --text-monogram--line-height: 1;
+
+  /* Geometry */
+  --radius-panel: 0.875rem;
+  --radius-card: 1.25rem;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expansion: cubic-bezier(0.7, 0, 0.2, 1);
+
+  /* Primitive color */
+  --color-white: #ffffff;
+  --color-ink: #15141b;
+  --color-night: #08080d;
+  --color-violet: #7c5cff;
+  --color-violet-soft: #a78bfa;
+  --color-pink: #ff5fa2;
+  --color-amber: #ffb347;
+  --color-cyan: #3de0ff;
+
+  /* Semantic color (light). */
+  --color-canvas: #f5f3ef;
+  --color-surface: rgb(255 255 255 / 78%);
+  --color-surface-raised: rgb(255 255 255 / 92%);
+  --color-surface-solid: var(--color-white);
+  --color-text: var(--color-ink);
+  --color-text-muted: #514d5a;
+  --color-text-subtle: #686370;
+  --color-border: #dcd8d0;
+  --color-border-strong: #c8c2b8;
+  --color-focus: var(--color-violet);
+  --color-action: var(--color-ink);
+  --color-action-text: var(--color-white);
+  --color-action-muted: rgb(21 20 27 / 7%);
+  --color-action-muted-hover: rgb(21 20 27 / 12%);
+  --color-ambient-blue: var(--color-violet);
+  --color-ambient-warm: var(--color-pink);
+  --color-ambient-cool: var(--color-cyan);
+
+  /* Elevation */
+  --shadow-card:
+    0 1px 0 rgb(255 255 255 / 80%) inset, 0 24px 70px rgb(38 34 50 / 12%);
+  --shadow-control: 0 10px 30px rgb(38 34 50 / 14%);
 }

@@ -1,0 +1,31 @@
+// Section — page region rhythm, the `secondary` tone band, and header/title/
+// lead spacing. Layout only; text styles come from prtfo-* roles
+// (styles/typography.css).
+
+@use 'scss' as *;
+
+@layer components {
+  .root {
+    padding-block: var(--section-space);
+
+    &[data-tone='secondary'] {
+      border-block: var(--border-thin) solid var(--color-border);
+      background: var(--color-surface);
+    }
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+  }
+
+  .title {
+    max-width: 13ch;
+  }
+
+  .lead {
+    max-width: 44ch;
+    margin-top: space(2);
+  }
+}

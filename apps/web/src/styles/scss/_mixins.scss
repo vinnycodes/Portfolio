@@ -1,3 +1,7 @@
+// Sass mixins shared by every module (via `@use 'scss' as *`).
+//   above($bp) / below($bp)   min/max-width media queries
+//   reduced-motion / motion-enabled   prefers-reduced-motion queries
+
 @mixin above($breakpoint) {
   @media (min-width: $breakpoint) {
     @content;

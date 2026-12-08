@@ -1,0 +1,125 @@
+/*
+ * Typography standard — the only place text styles are defined.
+ *
+ * Each role is one Tailwind utility (`prtfo-*`) built from @theme tokens.
+ * Bare elements @apply the same utility, so <h1> and class="prtfo-h1"
+ * are the same rule. Components apply roles with cn('prtfo-eyebrow', …);
+ * SCSS modules never set font or text properties (typography.test.ts).
+ *
+ * | Role              | Element    | Size          | Family  | Weight   | Color |
+ * | ----------------- | ---------- | ------------- | ------- | -------- | ----- |
+ * | prtfo-body        | body, p    | body 1.0625   | sans    | normal   | text  |
+ * | prtfo-h1          | h1         | display       | display | normal   | text  |
+ * | prtfo-h2          | h2         | heading-md    | display | normal   | text  |
+ * | prtfo-h3          | h3         | heading-sm    | display | normal   | text  |
+ * | prtfo-h4          | h4         | lg            | sans    | semibold | text  |
+ * | prtfo-lead        | —          | lg            | sans    | normal   | muted |
+ * | prtfo-description | —          | body          | sans    | normal   | muted |
+ * | prtfo-eyebrow     | —          | xs, uppercase | sans    | semibold | muted |
+ * | prtfo-meta        | small      | sm            | sans    | normal   | muted |
+ * | prtfo-label       | —          | sm            | sans    | medium   | —     |
+ */
+
+@utility prtfo-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-text);
+}
+
+@utility prtfo-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+  text-wrap: balance;
+}
+
+@utility prtfo-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-md);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--text-heading-md--line-height);
+  letter-spacing: var(--text-heading-md--letter-spacing);
+  text-wrap: balance;
+}
+
+@utility prtfo-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--text-heading-sm--line-height);
+  letter-spacing: var(--text-heading-sm--letter-spacing);
+  text-wrap: balance;
+}
+
+@utility prtfo-h4 {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--text-lg--line-height);
+}
+
+@utility prtfo-lead {
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  color: var(--color-text-muted);
+}
+
+@utility prtfo-description {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-text-muted);
+}
+
+@utility prtfo-eyebrow {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--text-xs--line-height);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+@utility prtfo-meta {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--color-text-muted);
+}
+
+@utility prtfo-label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-sm--line-height);
+}
+
+@layer base {
+  body {
+    @apply prtfo-body;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  h1 {
+    @apply prtfo-h1;
+  }
+
+  h2 {
+    @apply prtfo-h2;
+  }
+
+  h3 {
+    @apply prtfo-h3;
+  }
+
+  h4 {
+    @apply prtfo-h4;
+  }
+
+  small {
+    @apply prtfo-meta;
+  }
+}

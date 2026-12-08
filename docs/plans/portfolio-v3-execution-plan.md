@@ -71,7 +71,7 @@ Build Portfolio v3 from a clean Next.js foundation in a pnpm and Turborepo monor
 **Status:** Complete (2026-09-30)
 
 1. Use `docs/design/v3-reference.md` as the visual source of truth.
-2. Self-host approved Figtree files and define typography, color, spacing, radius, shadow, and motion tokens.
+2. Load Instrument Serif and Inter Tight through `next/font` and define typography, color, spacing, radius, shadow, and motion tokens.
 3. Establish CSS layers for reset, tokens, global rules, components, and utilities.
 4. Build the responsive shell, navigation, ambient background, and base card primitive.
 5. Implement reduced-motion behavior alongside motion, not afterward.

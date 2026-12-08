@@ -1,0 +1,62 @@
+// Card — surface, padding, `wide` span variant, and spacing for its parts
+// (media, header, badge, tags, footer). Text styles come from prtfo-* roles.
+
+@use 'scss' as *;
+
+@layer components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+    padding: space(6);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-solid);
+
+    @include above($breakpoint-layout) {
+      padding: space(7);
+
+      &[data-span='wide'] {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  .media {
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+    align-items: flex-start;
+  }
+
+  .badge {
+    padding: space(0.5) space(2.5);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-full);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2);
+  }
+
+  .tag {
+    padding: space(1.25) space(3);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-full);
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(3);
+    align-items: center;
+    margin-top: auto;
+  }
+}

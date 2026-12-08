@@ -1,0 +1,19 @@
+@use 'sass:map';
+
+// Compile-time values only. Everything else is a runtime token in
+// tailwind.css `@theme` or _themes.scss.
+
+// Media queries cannot read custom properties, so breakpoints are mirrored
+// from tailwind.css. `breakpoints.test.ts` fails if they drift.
+$breakpoints: (
+  compact: 32.5rem,
+  layout: 51.25rem,
+);
+
+$breakpoint-compact: map.get($breakpoints, compact);
+$breakpoint-layout: map.get($breakpoints, layout);
+
+// Temporary breakpoints retained only by components in the Legacy story group.
+$breakpoint-legacy-tablet: 40rem;
+$breakpoint-legacy-header: 48rem;
+$breakpoint-legacy-desktop: 62.5rem;

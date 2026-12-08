@@ -29,14 +29,14 @@ export function ContrastSpecimen({
               <span style={{ background: pair.foreground }} />
             </div>
             <div>
-              <h3>{pair.label}</h3>
-              <p>{pair.note}</p>
+              <h3 className="prtfo-h4">{pair.label}</h3>
+              <p className="prtfo-meta">{pair.note}</p>
             </div>
             <strong
               className={
                 passes
-                  ? 'contrast-specimen__result contrast-specimen__result--pass'
-                  : 'contrast-specimen__result contrast-specimen__result--fail'
+                  ? 'prtfo-label contrast-specimen__result contrast-specimen__result--pass'
+                  : 'prtfo-label contrast-specimen__result contrast-specimen__result--fail'
               }
             >
               {ratio.toFixed(2)}:1 · {passes ? 'Pass' : 'Fail'}

@@ -19,9 +19,11 @@
   "dependencies": {
     "@prismicio/client": "latest",
     "@prismicio/next": "latest",
+    "clsx": "^2.1.1",
     "next": "latest",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "10.6.1",

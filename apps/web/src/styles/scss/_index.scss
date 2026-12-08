@@ -1,0 +1,6 @@
+// Shared SCSS helpers. Every module starts with:
+//   @use 'scss' as *;
+// (resolved through `loadPaths: ['src/styles']` in next.config and Storybook)
+@forward 'variables';
+@forward 'functions';
+@forward 'mixins';

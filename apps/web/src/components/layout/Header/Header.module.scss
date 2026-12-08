@@ -1,0 +1,65 @@
+// Header — sticky translucent bar, responsive grid (brand · nav · CTA),
+// nav link hover/current states. Text styles come from prtfo-* roles.
+
+@use 'scss' as *;
+
+@layer components {
+  .root {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    border-bottom: var(--border-thin) solid var(--color-border);
+    background: color-mix(in srgb, var(--color-canvas) 86%, transparent);
+    backdrop-filter: blur(0.45rem);
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: space(3);
+    align-items: center;
+    min-height: var(--header-height);
+
+    @include above($breakpoint-layout) {
+      grid-template-columns: 1fr auto 1fr;
+    }
+  }
+
+  .mark {
+    background: linear-gradient(135deg, var(--color-violet), var(--color-pink));
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    padding-bottom: space(2);
+    overflow-x: auto;
+
+    @include above($breakpoint-layout) {
+      grid-column: auto;
+      padding-bottom: 0;
+    }
+
+    @include below($breakpoint-compact) {
+      display: none;
+    }
+  }
+
+  .link {
+    color: var(--color-text-muted);
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+
+    &:hover,
+    &[aria-current='location'] {
+      background: var(--color-action-muted);
+      color: var(--color-text);
+    }
+  }
+
+  .cta {
+    @include above($breakpoint-layout) {
+      justify-self: end;
+    }
+  }
+}

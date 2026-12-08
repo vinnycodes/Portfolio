@@ -1,0 +1,17 @@
+// Sass functions shared by every module (via `@use 'scss' as *`).
+//   rem(24)   → 1.5rem   px-to-rem conversion
+//   space(4)  → calc(var(--spacing) * 4)   same value as Tailwind p-4/gap-4
+
+@use 'sass:math';
+
+@function rem($pixels, $base: 16) {
+  @return math.div($pixels, $base) * 1rem;
+}
+
+// Tailwind spacing step → `calc(var(--spacing) * n)`; same value as `p-n`.
+@function space($step) {
+  @if $step == 0 {
+    @return 0;
+  }
+  @return calc(var(--spacing) * #{$step});
+}

@@ -1,70 +1,27 @@
-@use 'abstracts/mixins' as mix;
+// Global stylesheet entry, imported once by app/layout.tsx and Storybook
+// preview (after tailwind.css). Holds page-level base rules: canvas, focus
+// ring, selection, and the reduced-motion override. Pulls in the theme
+// overrides and the legacy stylesheets.
+
+@use 'scss/mixins' as mix;
 @use 'actions';
-@use 'components';
-@use 'portfolio';
-@use 'tokens';
+@use 'legacy';
+@use 'themes';
 
-@layer reset, tokens, base, components, utilities;
-
-@layer reset {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
-  html {
-    min-width: 20rem;
-    min-height: 100%;
-  }
-
-  body,
-  h1,
-  h2,
-  h3,
-  p {
-    margin: 0;
-  }
-
-  button,
-  input,
-  textarea,
-  select {
-    font: inherit;
-  }
-
-  img,
-  svg {
-    display: block;
-    max-width: 100%;
-  }
-}
+// Layer order is declared once, in tailwind.css. Element resets come from
+// Tailwind preflight; text defaults from typography.css.
 
 @layer base {
   html {
+    min-width: 20rem;
+    min-height: 100%;
     background: var(--color-canvas);
-    color: var(--color-text);
-    font-family: var(--font-family-sans);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
 
   body {
     min-height: 100vh;
-    background: var(--color-canvas);
-    color: var(--color-text);
-    line-height: var(--line-height-body);
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-family-display);
-    font-weight: 400;
-  }
-
-  a {
-    color: inherit;
   }
 
   :focus-visible {
@@ -75,20 +32,6 @@
   ::selection {
     background: var(--color-focus);
     color: var(--color-ink);
-  }
-}
-
-@layer utilities {
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
   }
 }
 
