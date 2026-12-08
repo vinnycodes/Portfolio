@@ -150,9 +150,16 @@ export interface FaqEntry extends ReviewableContent {
   answer: string;
 }
 
+/** Heading copy for a page section. */
+export interface SectionCopy {
+  title: string;
+  intro?: string;
+}
+
 export interface PortfolioContent {
   site: SiteSettings;
   profile: ProfileContent;
+  work: SectionCopy;
   projects: readonly ProjectContent[];
   sideProjects: readonly SideProjectContent[];
   experience: readonly TimelineEntry[];

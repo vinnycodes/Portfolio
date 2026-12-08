@@ -29,6 +29,7 @@
 
     @include below($breakpoint-layout) {
       --section-space: 4.5rem;
+      --text-heading-md: 2.25rem;
     }
 
     /* Motion */

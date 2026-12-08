@@ -41,9 +41,10 @@
   --text-heading-sm: clamp(1.75rem, 3vw, 2.125rem);
   --text-heading-sm--line-height: var(--leading-heading);
   --text-heading-sm--letter-spacing: var(--tracking-tight);
-  --text-heading-md: clamp(2.25rem, 5vw, 4.5rem);
-  --text-heading-md--line-height: var(--leading-heading);
-  --text-heading-md--letter-spacing: var(--tracking-tight);
+  /* Section h2 (design: 44px; 36px below layout, see _themes.scss). */
+  --text-heading-md: 2.75rem;
+  --text-heading-md--line-height: normal;
+  --text-heading-md--letter-spacing: -0.01em;
   /* Hero h1 (design: clamp(40px, 5.6vw, 72px)). */
   --text-display: clamp(2.5rem, 5.6vw, 4.5rem);
   --text-display--line-height: var(--leading-display);

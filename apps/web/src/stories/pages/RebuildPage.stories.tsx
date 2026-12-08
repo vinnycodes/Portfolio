@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Hero } from '@/components/sections/Hero';
+import { Work } from '@/components/sections/Work';
 import { mockPortfolioContent } from '@/data/mock/portfolio';
 import { mockVisitors } from '@/data/mock/visitors';
 
@@ -15,6 +16,10 @@ function RebuildComposition() {
           profile={mockPortfolioContent.profile}
           site={mockPortfolioContent.site}
           visitors={mockVisitors()}
+        />
+        <Work
+          copy={mockPortfolioContent.work}
+          projects={mockPortfolioContent.projects}
         />
       </main>
       <Footer site={mockPortfolioContent.site} />

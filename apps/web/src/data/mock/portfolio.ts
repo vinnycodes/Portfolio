@@ -60,20 +60,24 @@ export const mockPortfolioContent = {
       'Today I care about the full journey: the problem, the system beneath it, and the details people ultimately see and feel.',
     ],
   },
+  work: {
+    title: 'Work',
+    intro: 'Selected projects. Each one gets its own case study.',
+  },
   projects: [
     {
       status: 'mock',
-      reviewNote: 'Add verified dates, scope, contribution, and outcomes.',
+      reviewNote: 'Add verified dates, scope, outcomes, and screenshots.',
       presentation: 'case-study',
       slug: 'meltwater',
       title: 'Meltwater',
-      tagline: 'Global marketing implementation',
+      tagline: 'Global marketing software implementation',
       summary:
-        'A placeholder case study for implementation work supporting a global marketing organization.',
+        'I led software implementation for the global marketing team. Add the outcome and numbers here.',
       meta: [
-        { label: 'Period', value: 'Dates pending' },
-        { label: 'Role', value: 'Implementation lead' },
-        { label: 'Scope', value: 'Details pending' },
+        { label: 'Years', value: 'Add dates' },
+        { label: 'Role', value: 'Software implementation lead' },
+        { label: 'Scope', value: 'Add scope' },
       ],
       images: [],
       caseStudy: [
@@ -86,19 +90,41 @@ export const mockPortfolioContent = {
     },
     {
       status: 'mock',
-      reviewNote: 'Confirm the public project name and final screenshots.',
+      reviewNote: 'Replace with screenshots of the v3 site once it ships.',
       presentation: 'case-study',
-      slug: 'portfolio-v3',
-      title: 'Portfolio v3',
-      tagline: 'An intentional rebuild',
+      slug: 'vinnycodes',
+      title: 'VinnyCodes',
+      tagline: 'My personal site',
       summary:
-        'A documented rebuild focused on editorial storytelling, expressive motion, and maintainable foundations.',
+        'My personal site, with easter eggs, my old portfolio and the things that inspire me.',
       meta: [
-        { label: 'Period', value: 'Ongoing' },
-        { label: 'Role', value: 'Design and implementation' },
-        { label: 'Scope', value: 'End to end' },
+        { label: 'Years', value: 'Ongoing' },
+        { label: 'Role', value: 'Designer and developer' },
+        { label: 'Scope', value: 'Everything' },
       ],
-      images: [],
+      images: [
+        {
+          src: '/images/work/vinnycodes.jpg',
+          alt: 'VinnyCodes site screenshot',
+          width: 1280,
+          height: 800,
+          focalPoint: 'top',
+        },
+        {
+          src: '/images/work/vinnycodes.jpg',
+          alt: 'VinnyCodes site screenshot',
+          width: 1280,
+          height: 800,
+          focalPoint: 'center',
+        },
+        {
+          src: '/images/work/vinnycodes.jpg',
+          alt: 'VinnyCodes site screenshot',
+          width: 1280,
+          height: 800,
+          focalPoint: 'bottom',
+        },
+      ],
       caseStudy: [
         {
           type: 'narrative',
@@ -111,19 +137,41 @@ export const mockPortfolioContent = {
     },
     {
       status: 'mock',
-      reviewNote:
-        'Replace the temporary title and summary with reviewed historical context.',
-      presentation: 'archived',
-      slug: 'legacy-portfolio',
-      title: 'Earlier portfolio',
-      tagline: 'A previous chapter',
-      summary:
-        'An archived project entry that preserves historical context without requiring a fabricated case study.',
+      reviewNote: 'Stand-in until a third project is chosen.',
+      presentation: 'case-study',
+      slug: 'placeholder-project',
+      title: 'Placeholder project',
+      tagline: 'Stand-in for a third project',
+      summary: 'Replace with your third project and its screenshots.',
       meta: [
-        { label: 'Period', value: 'Dates pending' },
-        { label: 'Role', value: 'Details pending' },
+        { label: 'Years', value: '2026' },
+        { label: 'Role', value: 'Frontend Engineer' },
+        { label: 'Scope', value: 'UI build' },
       ],
-      images: [],
+      images: [
+        {
+          src: '/images/work/northwind.jpg',
+          alt: 'Placeholder project screenshot',
+          width: 1280,
+          height: 800,
+          focalPoint: 'top',
+        },
+        {
+          src: '/images/work/northwind.jpg',
+          alt: 'Placeholder project screenshot',
+          width: 1280,
+          height: 800,
+          focalPoint: 'center',
+        },
+        {
+          src: '/images/work/northwind.jpg',
+          alt: 'Placeholder project screenshot',
+          width: 1280,
+          height: 800,
+          focalPoint: 'bottom',
+        },
+      ],
+      caseStudy: [],
     },
   ],
   sideProjects: [

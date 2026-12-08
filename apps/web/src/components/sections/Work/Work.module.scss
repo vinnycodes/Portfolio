@@ -1,0 +1,33 @@
+// Work — only the hover effects that tie a parent to its children (ADR 008):
+// the row's violet wash and the panel lift with its image zoom (design:
+// .wp:hover, .pn:hover). Layout and text are utilities in the components.
+
+@layer components {
+  .row {
+    transition: background 300ms;
+
+    &:hover {
+      background: linear-gradient(90deg, transparent, rgb(124 92 255 / 6%));
+    }
+  }
+
+  .shot {
+    overflow: hidden;
+    transition:
+      transform 350ms,
+      background 350ms;
+
+    img {
+      transition: transform 600ms;
+    }
+
+    &:hover {
+      background: rgb(124 92 255 / 18%);
+      transform: translateY(-4px);
+
+      img {
+        transform: scale(1.035);
+      }
+    }
+  }
+}
