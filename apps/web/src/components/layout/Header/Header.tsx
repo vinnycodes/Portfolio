@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import { Section } from '@/components/layout/Section';
 import { ContactMenu } from '@/components/ui/ContactMenu';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
@@ -19,7 +21,7 @@ export function Header({ site }: { site: SiteSettings }) {
       className={styles.root}
       wrapClassName={styles.bar}
     >
-      <a
+      <Link
         href="/"
         aria-label={`${brand.prefix}${brand.accent}, home`}
         className="flex items-center gap-2 text-xl font-semibold tracking-[-0.02em] no-underline max-compact:gap-1.5 max-compact:text-body"
@@ -35,7 +37,7 @@ export function Header({ site }: { site: SiteSettings }) {
           <span className={styles.accent}>{brand.accent}</span>
         </span>
         <span className={styles.cursor} aria-hidden="true" />
-      </a>
+      </Link>
 
       <HeaderNav
         items={site.navigation.filter(({ id }) => id !== 'contact')}

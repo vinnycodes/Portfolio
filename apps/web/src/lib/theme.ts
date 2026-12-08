@@ -5,11 +5,12 @@ export type Theme = 'light' | 'dark';
 export const THEME_STORAGE_KEY = 'prtfo-theme';
 
 /**
- * Inline script for `<head>` that sets `data-theme` before first paint, from
- * the saved choice or the OS preference, so the wrong theme never flashes.
+ * Inline script that restores a saved dark choice before first paint, so the
+ * wrong theme never flashes. Without a saved choice the site stays light
+ * (the `:root` palette), regardless of the OS preference.
  * Must stay dependency-free: it runs before React and any bundle.
  */
-export const themeInitScript = `try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}`;
+export const themeInitScript = `try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`;
 
 /** Theme currently applied to the document. */
 export function readTheme(): Theme {

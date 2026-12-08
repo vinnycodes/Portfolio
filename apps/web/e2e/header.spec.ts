@@ -20,13 +20,13 @@ test.describe('rebuild header', () => {
     await expect(html).toHaveAttribute('data-theme', next);
   });
 
-  test('theme follows the OS preference on first visit', async ({
+  test('theme stays light on first visit even with a dark OS', async ({
     browser,
   }) => {
     const context = await browser.newContext({ colorScheme: 'dark' });
     const page = await context.newPage();
     await page.goto('/rebuild');
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'dark');
     await context.close();
   });
 
