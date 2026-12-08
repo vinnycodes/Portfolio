@@ -31,11 +31,6 @@
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
   }
-
-  ::selection {
-    background: var(--color-focus);
-    color: var(--color-ink);
-  }
 }
 
 @include mix.reduced-motion {
