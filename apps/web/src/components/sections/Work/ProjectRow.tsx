@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
 import type { ProjectContent } from '@/types/content';
 
@@ -45,6 +46,11 @@ export function ProjectRow({ project }: { project: ProjectContent }) {
             </div>
           ))}
         </dl>
+        {/* UI only: opening the case study arrives with card expansion
+            (Phase 4). */}
+        <Button variant="pill" data-particles-avoid data-particles-perch>
+          View case study <span aria-hidden="true">↗</span>
+        </Button>
       </div>
 
       <div className="grid grid-cols-2 gap-3">

@@ -2,7 +2,8 @@
 //   solid   .cta      pill call to action
 //   outline #thm      round hairline icon button (34px)
 //   ghost   .drop a   square icon button (40px), tinted on hover
-// Text style: prtfo-label.
+//   pill    .cs2      outlined text pill, fills and nudges right on hover
+// Text style: prtfo-label (pill: inherits the surrounding text).
 
 @use 'scss' as *;
 
@@ -42,6 +43,23 @@
 
     &:hover {
       background: var(--color-border);
+    }
+  }
+
+  .pill {
+    display: inline-block;
+    padding: space(2) space(4);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-full);
+    opacity: 0.75;
+    transition:
+      background 250ms,
+      transform 250ms;
+
+    &:hover {
+      background: var(--color-text);
+      color: var(--color-canvas);
+      transform: translateX(3px);
     }
   }
 }

@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 
 import styles from './Button.module.scss';
 
-type Variant = 'solid' | 'outline' | 'ghost';
+type Variant = 'solid' | 'outline' | 'ghost' | 'pill';
 
 /** `outline` and `ghost` are icon buttons: give them an `aria-label`. */
 interface VariantProps {
@@ -13,7 +13,9 @@ interface VariantProps {
 
 function classes(variant: Variant, className?: string) {
   return cn(
-    'prtfo-label',
+    // Text size: the pill takes the surrounding text (the design's
+    // font: inherit); every other variant uses the 15px label.
+    variant !== 'pill' && 'prtfo-label',
     variant === 'solid' && 'max-compact:text-sm',
     styles.root,
     styles[variant],
@@ -21,7 +23,7 @@ function classes(variant: Variant, className?: string) {
   );
 }
 
-/** Button in one of the design's three styles. */
+/** Button in one of the design's four styles. */
 export function Button({
   variant = 'solid',
   type = 'button',
