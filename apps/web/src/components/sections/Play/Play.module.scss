@@ -1,0 +1,39 @@
+// Play — the reads card's hover details (ADR 008): each book gets a
+// trailing arrow that nudges right on hover (pseudo-element), and the
+// "Open all notes" line darkens while the card is hovered (parent–child
+// hover). Layout and text are utilities in the Play components.
+
+@layer components {
+  .read {
+    cursor: pointer;
+
+    &::after {
+      content: '→';
+      float: right;
+      // System font's arrow, as in the design (see --font-symbol).
+      font-family: var(--font-symbol);
+      color: var(--color-text-muted);
+      transition:
+        transform 250ms,
+        color 250ms;
+    }
+
+    &:hover {
+      text-decoration: underline;
+
+      &::after {
+        color: var(--color-text);
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  // Muted here, not as a utility, so the card hover can darken it.
+  .more {
+    color: var(--color-text-muted);
+
+    .reads:hover & {
+      color: var(--color-text);
+    }
+  }
+}

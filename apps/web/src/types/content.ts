@@ -125,6 +125,27 @@ export interface SideProjectContent extends ReviewableContent {
   summary: string;
   state: string;
   tags: readonly string[];
+  /** Pixel-art illustration shown above the title. */
+  scene: PixelScene;
+}
+
+/** The design's pixel-art illustrations (components/sections/Play/PixelArt). */
+export type PixelScene = 'peer-to-peer' | 'retrieval' | 'pipeline';
+
+/** One tappable piece of the site's build, with what it does. */
+export interface BuildNote {
+  label: string;
+  note: string;
+}
+
+/** The wide featured side project in Play, with tappable notes. */
+export interface FeaturedSideProjectContent {
+  title: string;
+  state: string;
+  /** Shown until a piece is picked. */
+  prompt: string;
+  scene: PixelScene;
+  notes: readonly BuildNote[];
 }
 
 export interface TimelineEntry extends ReviewableContent {
@@ -161,7 +182,9 @@ export interface PortfolioContent {
   profile: ProfileContent;
   work: SectionCopy;
   projects: readonly ProjectContent[];
+  play: SectionCopy;
   sideProjects: readonly SideProjectContent[];
+  featuredSideProject: FeaturedSideProjectContent;
   experience: readonly TimelineEntry[];
   awards: readonly TimelineEntry[];
   reading: readonly ReadingItem[];

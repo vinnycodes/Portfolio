@@ -1,0 +1,63 @@
+import { Card } from '@/components/ui/Card';
+import { cn } from '@/lib/cn';
+import type { InspirationGroup, ReadingItem } from '@/types/content';
+
+import styles from './Play.module.scss';
+
+interface ListsProps {
+  inspiration: readonly InspirationGroup[];
+  reading: readonly ReadingItem[];
+}
+
+const heading = 'prtfo-label mb-3.5 font-sans text-text-muted';
+const item = 'border-b border-border py-2.75 text-base';
+
+/**
+ * Link lists and the "Current reads" card under the side projects
+ * (design: .lists, .rd). The reads card lifts on hover; opening its
+ * notes waits for card expansion (Phase 4).
+ */
+export function Lists({ inspiration, reading }: ListsProps) {
+  return (
+    <div className="mt-22 grid grid-cols-[repeat(auto-fit,minmax(12.5rem,1fr))] gap-12">
+      {inspiration.map((group) => (
+        <div key={group.heading}>
+          <h3 className={heading}>{group.heading}</h3>
+          <ul>
+            {group.items.map((link) => (
+              <li key={link.href} className={item}>
+                <a
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noreferrer' : undefined}
+                  className="hover:underline"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <Card.Root interactive className={cn('px-6 py-5.5', styles.reads)}>
+        <Card.Badge className="mb-1.5 text-xs font-medium">
+          Lessons inside
+        </Card.Badge>
+        <h3 className={heading}>Current reads</h3>
+        <ul>
+          {reading.map((book) => (
+            <li key={book.title} className={cn(item, styles.read)}>
+              {book.href ? <a href={book.href}>{book.title}</a> : book.title}
+            </li>
+          ))}
+        </ul>
+        <span className={cn('mt-3.5 inline-block text-sm', styles.more)}>
+          Open all notes{' '}
+          <span aria-hidden="true" className="font-symbol">
+            ↗
+          </span>
+        </span>
+      </Card.Root>
+    </div>
+  );
+}

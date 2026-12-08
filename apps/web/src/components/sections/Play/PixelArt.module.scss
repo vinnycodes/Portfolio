@@ -1,0 +1,106 @@
+// Pixel-art scenes — sharp scaling and the stepped loops that animate
+// individual rects (design: .viz.px, .px .blk/.pk1/.mg/.tw/.coin).
+// Keyframes and per-element animation can't be expressed as utilities
+// on generated SVG children (ADR 008).
+
+@use 'scss' as *;
+
+@layer components {
+  .scene {
+    image-rendering: pixelated;
+  }
+
+  .blk {
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .blk2 {
+    animation: blink 1s steps(1) infinite 0.5s;
+  }
+
+  .pk1 {
+    animation: packet 1.6s steps(8) infinite;
+  }
+
+  .pk2 {
+    animation: packet 1.6s steps(8) infinite 0.8s;
+  }
+
+  .mg {
+    animation: magnify 2.4s steps(4) infinite;
+  }
+
+  .tw {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: type 2.4s steps(10) infinite;
+  }
+
+  .tw2 {
+    animation-delay: 0.6s;
+  }
+
+  .coin {
+    animation: coin 3s steps(24) infinite;
+  }
+
+  @include reduced-motion {
+    .blk,
+    .blk2,
+    .pk1,
+    .pk2,
+    .mg,
+    .tw,
+    .coin {
+      animation: none;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes packet {
+    to {
+      transform: translateX(30px);
+    }
+  }
+
+  @keyframes magnify {
+    50% {
+      transform: translateY(14px);
+    }
+  }
+
+  @keyframes type {
+    0% {
+      transform: scaleX(0);
+    }
+
+    60%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes coin {
+    0%,
+    100% {
+      transform: translate(6px, 0);
+    }
+
+    25% {
+      transform: translate(46px, -3px);
+    }
+
+    50% {
+      transform: translate(86px, 0);
+    }
+
+    75% {
+      transform: translate(126px, -3px);
+    }
+  }
+}

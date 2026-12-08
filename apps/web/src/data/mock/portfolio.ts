@@ -174,26 +174,59 @@ export const mockPortfolioContent = {
       caseStudy: [],
     },
   ],
+  play: {
+    title: 'Play',
+    intro: 'What I’m building on nights and weekends.',
+  },
   sideProjects: [
     {
       status: 'mock',
-      title: 'Peer-to-peer experiment',
+      title: 'P2P',
       slug: 'peer-to-peer',
-      summary:
-        'An exploration of direct browser communication and resilient interaction.',
+      summary: 'Browser-to-browser connections with no server in the middle.',
       state: 'In progress',
       tags: ['WebRTC', 'TypeScript'],
+      scene: 'peer-to-peer',
     },
     {
       status: 'mock',
-      title: 'Grounded retrieval',
+      title: 'RAG',
       slug: 'grounded-retrieval',
       summary:
-        'An experiment in asking useful questions of a reviewed personal knowledge base.',
+        'Ask questions of my own notes and writing, with answers grounded in the source.',
       state: 'In progress',
-      tags: ['Retrieval', 'Content'],
+      tags: ['Embeddings', 'Retrieval'],
+      scene: 'retrieval',
     },
   ],
+  featuredSideProject: {
+    title: 'How this site is built',
+    state: 'Ongoing',
+    prompt: 'Tap a piece to see what it does.',
+    scene: 'pipeline',
+    notes: [
+      {
+        label: 'GitHub cron jobs',
+        note: 'Scheduled GitHub Actions refresh data on a timer, like repos and activity.',
+      },
+      {
+        label: 'Webhooks',
+        note: 'Webhooks tell the site when something changes, so it updates without a manual deploy.',
+      },
+      {
+        label: 'Monorepo',
+        note: 'One repository holds the site and shared packages, so changes stay in sync.',
+      },
+      {
+        label: 'Vercel',
+        note: 'Vercel builds and deploys every push, with previews for each branch.',
+      },
+      {
+        label: 'Linear',
+        note: 'Linear issues connect to commits and deploys, so work is tracked end to end.',
+      },
+    ],
+  },
   experience: [
     {
       status: 'mock',
@@ -211,6 +244,8 @@ export const mockPortfolioContent = {
       author: 'James Clear',
       href: 'https://jamesclear.com/atomic-habits',
     },
+    { status: 'mock', title: 'Why Should White Guys Have All the Fun?' },
+    { status: 'mock', title: 'Save Nothing for the Next Life' },
   ],
   inspiration: [
     {
@@ -220,6 +255,24 @@ export const mockPortfolioContent = {
         {
           label: 'Walker Warner Architects',
           href: 'https://walkerwarner.com/',
+          external: true,
+        },
+        { label: 'Sang Han', href: 'http://sanghan.co/', external: true },
+      ],
+    },
+    {
+      status: 'mock',
+      heading: 'Developers I follow',
+      items: [
+        { label: 'Theo Brown', href: 'https://t3.gg/links', external: true },
+        {
+          label: 'Brittany Chiang',
+          href: 'https://brittanychiang.com/',
+          external: true,
+        },
+        {
+          label: 'Julia Codes',
+          href: 'https://www.juliacodes.com/',
           external: true,
         },
       ],

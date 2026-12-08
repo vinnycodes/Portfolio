@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { Hero } from '@/components/sections/Hero';
+import { Play } from '@/components/sections/Play';
 import { Work } from '@/components/sections/Work';
 import { getPortfolioContent } from '@/data/portfolio';
 import { getRecentVisitors } from '@/data/visitors';
@@ -20,6 +21,13 @@ export default async function RebuildRoute() {
     <>
       <Hero profile={content.profile} site={content.site} visitors={visitors} />
       <Work copy={content.work} projects={content.projects} />
+      <Play
+        copy={content.play}
+        sideProjects={content.sideProjects}
+        featuredSideProject={content.featuredSideProject}
+        inspiration={content.inspiration}
+        reading={content.reading}
+      />
     </>
   );
 }
