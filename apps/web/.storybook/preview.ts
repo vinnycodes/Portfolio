@@ -24,7 +24,40 @@ const preview: Preview = {
           'Pages',
           'Patterns',
           'Playground',
+          'Legacy',
         ],
+      },
+    },
+    viewport: {
+      options: {
+        mobile: {
+          name: 'Mobile · 375',
+          styles: { width: '375px', height: '812px' },
+        },
+        compactBelow: {
+          name: 'Before compact · 519',
+          styles: { width: '519px', height: '900px' },
+        },
+        compact: {
+          name: 'Compact boundary · 520',
+          styles: { width: '520px', height: '900px' },
+        },
+        layoutBelow: {
+          name: 'Before layout · 819',
+          styles: { width: '819px', height: '1024px' },
+        },
+        layout: {
+          name: 'Layout boundary · 820',
+          styles: { width: '820px', height: '1024px' },
+        },
+        content: {
+          name: 'Content width · 1120',
+          styles: { width: '1120px', height: '1000px' },
+        },
+        wide: {
+          name: 'Wide review · 1440',
+          styles: { width: '1440px', height: '1000px' },
+        },
       },
     },
   },

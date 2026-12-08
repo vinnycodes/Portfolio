@@ -1,0 +1,39 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
+import { Hero } from '@/components/sections/Hero';
+import { mockPortfolioContent } from '@/data/mock/portfolio';
+
+function RebuildComposition() {
+  return (
+    <div className="rebuild-layout">
+      <Header site={mockPortfolioContent.site} />
+      <main>
+        <Hero
+          profile={mockPortfolioContent.profile}
+          site={mockPortfolioContent.site}
+        />
+      </main>
+      <Footer site={mockPortfolioContent.site} />
+    </div>
+  );
+}
+
+const meta = {
+  title: 'Pages/Rebuild',
+  component: RebuildComposition,
+  parameters: { layout: 'fullscreen' },
+  tags: ['autodocs'],
+} satisfies Meta<typeof RebuildComposition>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const Narrow: Story = {
+  globals: {
+    viewport: { value: 'mobile', isRotated: false },
+  },
+};

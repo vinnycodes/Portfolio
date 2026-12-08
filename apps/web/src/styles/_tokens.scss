@@ -50,12 +50,12 @@
     --border-thin: 1px;
 
     /* Layout */
-    --layout-max-width: 70rem;
+    --layout-max-width: #{vars.$layout-max-width};
     --layout-gutter: clamp(1rem, 3vw, 1.5rem);
     --grid-gap: clamp(0.75rem, 2vw, 1.25rem);
     --card-min-height: #{vars.$card-min-height};
-    --breakpoint-tablet: #{vars.$breakpoint-tablet};
-    --breakpoint-desktop: #{vars.$breakpoint-desktop};
+    --breakpoint-compact: #{vars.$breakpoint-compact};
+    --breakpoint-layout: #{vars.$breakpoint-layout};
 
     /* Motion */
     --duration-instant: 100ms;

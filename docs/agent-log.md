@@ -242,3 +242,78 @@ is incompatible with the installed major.
 **Pitfalls:** Production fonts must be applied explicitly to Storybook's preview
 document so foundation specimens and application rendering use the same font
 variables.
+
+# 2026-12-07 - Header, hero, and executable contrast
+
+**What:** Extended project contracts for case-study, external, and archived
+work; built the new static Header and Hero; added responsive content-state
+stories; and introduced executable contrast documentation backed by unit tests.
+
+**Decisions:**
+
+- Historical work uses a discriminated project presentation type instead of
+  empty case-study fields or loosely related booleans.
+- Header and Hero remain Server Components until active navigation, theme
+  controls, or word swapping justify focused client boundaries.
+- Contrast history is documented with swatches and calculated ratios so known
+  failing colors are never rendered as inaccessible text.
+- Legacy stories remain temporarily available under an explicit Legacy group.
+- Unit and Storybook browser suites run together through the workspace test
+  command.
+
+**Learnings:** Accessibility tests validate documentation components too;
+visual swatches with accessible names require an appropriate semantic role.
+
+**Pitfalls:** The Node 26 baseline removed `.nvmrc`, so GitHub Actions must use
+the package engine directly rather than referencing the deleted file. Current
+Storybook tooling emits an upstream Node deprecation warning while still
+building and testing successfully.
+
+# 2026-12-07 - Unlisted rebuild integration route
+
+**What:** Added an unlisted rebuild route for live integration review, layered
+search-engine exclusions, a composed page story, and the first dedicated
+Playwright end-to-end journey.
+
+**Decisions:**
+
+- The production homepage remains unchanged while new sections compose under a
+  separate route.
+- The route is intentionally unlisted, not authenticated; knowing its URL is
+  sufficient for review.
+- Search exclusion uses route metadata, an `X-Robots-Tag` response header, and
+  `robots.txt`.
+- End-to-end tests verify direct rendering, non-linking from the homepage, and
+  every indexing protection.
+
+**Learnings:** Metadata alone is not the complete exclusion contract. Testing
+the rendered tag, HTTP response, robots policy, and absence of links makes the
+intent executable.
+
+**Pitfalls:** An unlisted route is not private. Sensitive or unpublished
+content still requires authenticated deployment or route protection.
+
+# 2026-12-07 - Rebuild layout and breakpoint alignment
+
+**What:** Simplified the rebuild route around Next.js layout ownership, added
+the initial shared Footer, and aligned Storybook review widths with the approved
+design breakpoints.
+
+**Decisions:**
+
+- The root layout owns fonts and global application foundations.
+- The nested rebuild layout owns the preview site's Header, main landmark, and
+  Footer.
+- Route files compose route-specific sections directly; a production page
+  wrapper is introduced only when multiple routes genuinely reuse it.
+- The active design uses `520px` and `820px` boundaries. Additional breakpoint
+  values are explicitly isolated to Legacy components.
+- Storybook distinguishes representative widths from exact before/after
+  breakpoint review widths.
+
+**Learnings:** Page-level Storybook compositions can remain story-only
+components, avoiding production abstractions created solely for documentation.
+
+**Pitfalls:** Shared content is read by both a nested layout and its page.
+Wrapping the CMS-neutral loader with React cache preserves clear ownership while
+deduplicating the request during one server render.

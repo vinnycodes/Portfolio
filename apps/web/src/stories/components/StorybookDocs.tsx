@@ -154,8 +154,9 @@ export function ResponsivePreview({ children }: { children: ReactNode }) {
     <div className="sb-responsive">
       {[
         ['Mobile', '23.4375rem'],
-        ['Tablet', '48rem'],
-        ['Desktop', '70rem'],
+        ['Compact boundary', '32.5rem'],
+        ['Layout boundary', '51.25rem'],
+        ['Content width', '70rem'],
       ].map(([label, width]) => (
         <figure key={label}>
           <figcaption>

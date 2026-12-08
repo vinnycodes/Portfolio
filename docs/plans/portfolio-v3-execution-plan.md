@@ -40,7 +40,7 @@ Build Portfolio v3 from a clean Next.js foundation in a pnpm and Turborepo monor
 
 1. Remove the legacy application and dependency graph.
 2. Create a fresh Next.js application under `apps/web`.
-3. Pin Node 24 and pnpm 12.6.0.
+3. Pin Node 26 and pnpm 12.6.0.
 4. Add Turborepo and root commands for development, checking, building, previewing, and formatting.
 5. Keep raw design exports private and ignored.
 6. Regenerate the lockfile from the new manifests.

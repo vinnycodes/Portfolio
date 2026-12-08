@@ -4,6 +4,12 @@
   }
 }
 
+@mixin below($breakpoint) {
+  @media (max-width: calc($breakpoint - 0.001rem)) {
+    @content;
+  }
+}
+
 @mixin reduced-motion {
   @media (prefers-reduced-motion: reduce) {
     @content;

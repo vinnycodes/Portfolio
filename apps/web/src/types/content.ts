@@ -70,16 +70,32 @@ export type CaseStudySection =
       images: readonly ProjectImage[];
     };
 
-export interface ProjectContent extends ReviewableContent {
+interface ProjectBase extends ReviewableContent {
   slug: string;
   title: string;
   tagline: string;
   summary: string;
   meta: readonly ProjectMeta[];
   images: readonly ProjectImage[];
+}
+
+export interface CaseStudyProject extends ProjectBase {
+  presentation: 'case-study';
   caseStudy: readonly CaseStudySection[];
 }
 
+export interface ExternalProject extends ProjectBase {
+  presentation: 'external';
+  href: string;
+}
+
+export interface ArchivedProject extends ProjectBase {
+  presentation: 'archived';
+  archiveHref?: string;
+}
+
+export type ProjectContent =
+  CaseStudyProject | ExternalProject | ArchivedProject;
 export interface SideProjectContent extends ReviewableContent {
   slug: string;
   title: string;

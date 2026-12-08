@@ -8,7 +8,10 @@
     "build": "next build",
     "check": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
-    "test": "vitest --config vitest.storybook.config.ts --run",
+    "test": "pnpm test:unit && pnpm test:stories",
+    "test:unit": "vitest --config vitest.unit.config.ts --run",
+    "test:stories": "vitest --config vitest.storybook.config.ts --run",
+    "test:e2e": "playwright test",
     "storybook": "storybook dev --port 6006",
     "storybook:build": "storybook build --output-dir storybook-static",
     "preview": "next start"

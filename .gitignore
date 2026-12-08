@@ -2,11 +2,14 @@
 **/dist/
 **/.next/
 **/storybook-static/
+**/playwright-report/
+**/test-results/
 .turbo/
 .vercel/
 
 # dependencies
 **/node_modules/
+**/next-env.d.ts
 *.tsbuildinfo
 
 # logs

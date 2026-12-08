@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { BentoCard } from '@/components/BentoCard';
 
 const meta = {
-  title: 'Surfaces/BentoCard',
+  title: 'Legacy/BentoCard',
   component: BentoCard,
   args: {
     eyebrow: 'Principle',

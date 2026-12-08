@@ -74,7 +74,7 @@ Private design exports remain ignored and are not production dependencies.
 
 ## Requirements
 
-- Node.js 24
+- Node.js 26
 - pnpm 12.6.0
 
 ## Workspace
@@ -96,6 +96,7 @@ Run commands from the repository root:
 | `pnpm check`           | Run workspace type and framework checks  |
 | `pnpm lint`            | Lint React, TypeScript, and stories      |
 | `pnpm test`            | Test every story in Chromium             |
+| `pnpm test:e2e`        | Test critical production journeys        |
 | `pnpm storybook`       | Start the design-system workspace        |
 | `pnpm storybook:build` | Build the static design-system site      |
 | `pnpm preview`         | Preview the production web build         |

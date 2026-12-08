@@ -48,6 +48,7 @@ export const mockPortfolioContent = {
     {
       status: 'mock',
       reviewNote: 'Add verified dates, scope, contribution, and outcomes.',
+      presentation: 'case-study',
       slug: 'meltwater',
       title: 'Meltwater',
       tagline: 'Global marketing implementation',
@@ -70,6 +71,7 @@ export const mockPortfolioContent = {
     {
       status: 'mock',
       reviewNote: 'Confirm the public project name and final screenshots.',
+      presentation: 'case-study',
       slug: 'portfolio-v3',
       title: 'Portfolio v3',
       tagline: 'An intentional rebuild',
@@ -90,6 +92,22 @@ export const mockPortfolioContent = {
           ],
         },
       ],
+    },
+    {
+      status: 'mock',
+      reviewNote:
+        'Replace the temporary title and summary with reviewed historical context.',
+      presentation: 'archived',
+      slug: 'legacy-portfolio',
+      title: 'Earlier portfolio',
+      tagline: 'A previous chapter',
+      summary:
+        'An archived project entry that preserves historical context without requiring a fabricated case study.',
+      meta: [
+        { label: 'Period', value: 'Dates pending' },
+        { label: 'Role', value: 'Details pending' },
+      ],
+      images: [],
     },
   ],
   sideProjects: [

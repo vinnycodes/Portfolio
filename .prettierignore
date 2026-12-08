@@ -6,6 +6,8 @@ pnpm-lock.yaml
 **/dist/
 **/.next/
 **/storybook-static/
+**/playwright-report/
+**/test-results/
 .turbo/
 
 # Environment files
