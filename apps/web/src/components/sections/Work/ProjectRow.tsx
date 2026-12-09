@@ -1,5 +1,7 @@
-import { Button } from '@/components/ui/Button';
+import { CaseStudyLink } from '@/components/case-study/CaseStudyLink';
+import { buttonClasses } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
+import { workHref } from '@/lib/routes';
 import type { ProjectContent } from '@/types/content';
 
 import { ProjectShot } from './ProjectShot';
@@ -11,7 +13,8 @@ const SHOTS = 3;
 /**
  * One project (design: .wp): sticky details on the left (title, tagline,
  * summary, meta list) and a screenshot grid on the right whose first panel
- * spans both columns. Stacks below the layout breakpoint.
+ * spans both columns. "View case study" opens the overlay (see
+ * {@link CaseStudyLink}). Stacks below the layout breakpoint.
  */
 export function ProjectRow({ project }: { project: ProjectContent }) {
   const shots = Array.from({ length: SHOTS }, (_, i) => project.images[i]);
@@ -19,6 +22,7 @@ export function ProjectRow({ project }: { project: ProjectContent }) {
   return (
     <article
       aria-labelledby={`${project.slug}-title`}
+      data-study-card
       className={cn(
         'grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-7 border-t border-border py-5.5 first-of-type:border-t-0 first-of-type:pt-1.5 max-layout:grid-cols-1',
         styles.row
@@ -46,14 +50,19 @@ export function ProjectRow({ project }: { project: ProjectContent }) {
             </div>
           ))}
         </dl>
-        {/* UI only: opening the case study arrives with card expansion
-            (Phase 4). */}
-        <Button variant="pill" data-particles-avoid data-particles-perch>
-          View case study{' '}
-          <span aria-hidden="true" className="font-symbol">
-            ↗
-          </span>
-        </Button>
+        {project.presentation === 'case-study' ? (
+          <CaseStudyLink
+            href={workHref(project.slug)}
+            className={buttonClasses('pill')}
+            data-particles-avoid
+            data-particles-perch
+          >
+            View case study<span className="sr-only">: {project.title}</span>{' '}
+            <span aria-hidden="true" className="font-symbol">
+              ↗
+            </span>
+          </CaseStudyLink>
+        ) : null}
       </div>
 
       <div className="grid grid-cols-2 gap-3">

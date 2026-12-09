@@ -1,5 +1,7 @@
+import { CaseStudyLink } from '@/components/case-study/CaseStudyLink';
 import { Section } from '@/components/layout/Section';
 import { Card } from '@/components/ui/Card';
+import { workHref } from '@/lib/routes';
 import type {
   FeaturedSideProjectContent,
   InspirationGroup,
@@ -23,7 +25,8 @@ interface PlayProps {
 /**
  * Side projects and influences (design: #play): project cards with
  * pixel-art scenes, the "How this site is built" card, then link lists
- * and current reads. Cards open nothing until card expansion (Phase 4).
+ * and current reads. Project cards and the reads card open a case study
+ * (see {@link CaseStudyLink}).
  */
 export function Play({
   copy,
@@ -44,11 +47,16 @@ export function Play({
       ) : null}
       <div className="mb-20 grid grid-cols-2 gap-3.5 max-layout:grid-cols-1">
         {sideProjects.map((project) => (
-          <Card.Root key={project.slug} interactive data-particles-perch>
+          <Card.Root
+            key={project.slug}
+            interactive
+            data-particles-perch
+            data-study-card
+          >
             <Card.Badge className="mb-2 compact:mb-4">
               {project.state}
             </Card.Badge>
-            <Card.Media>
+            <Card.Media data-study-media>
               <PixelArt scene={project.scene} />
             </Card.Media>
             <Card.Title data-particles-perch>{project.title}</Card.Title>
@@ -59,6 +67,11 @@ export function Play({
               ))}
             </Card.Tags>
             <Card.Open />
+            <CaseStudyLink
+              href={workHref(project.slug)}
+              aria-label={`Open ${project.title}`}
+              className="absolute inset-0 z-1 rounded-card"
+            />
           </Card.Root>
         ))}
         <FeaturedSideProject content={featuredSideProject} />

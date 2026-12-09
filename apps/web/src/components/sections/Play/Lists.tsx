@@ -1,5 +1,7 @@
+import { CaseStudyLink } from '@/components/case-study/CaseStudyLink';
 import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/cn';
+import { READING_HREF } from '@/lib/routes';
 import type { InspirationGroup, ReadingItem } from '@/types/content';
 
 import styles from './Play.module.scss';
@@ -14,8 +16,8 @@ const item = 'border-b border-border py-2.75 text-base';
 
 /**
  * Link lists and the "Current reads" card under the side projects
- * (design: .lists, .rd). The reads card lifts on hover; opening its
- * notes waits for card expansion (Phase 4).
+ * (design: .lists, .rd). The whole reads card opens the reading notes;
+ * book links sit above that link and go to the book.
  */
 export function Lists({ inspiration, reading }: ListsProps) {
   return (
@@ -39,7 +41,11 @@ export function Lists({ inspiration, reading }: ListsProps) {
           </ul>
         </div>
       ))}
-      <Card.Root interactive className={cn('px-6 py-5.5', styles.reads)}>
+      <Card.Root
+        interactive
+        data-study-card
+        className={cn('px-6 py-5.5', styles.reads)}
+      >
         <Card.Badge className="mb-1.5 text-xs font-medium">
           Lessons inside
         </Card.Badge>
@@ -50,7 +56,13 @@ export function Lists({ inspiration, reading }: ListsProps) {
               key={book.title}
               className={cn(item, 'after:font-symbol', styles.read)}
             >
-              {book.href ? <a href={book.href}>{book.title}</a> : book.title}
+              {book.href ? (
+                <a href={book.href} className="relative z-2">
+                  {book.title}
+                </a>
+              ) : (
+                book.title
+              )}
             </li>
           ))}
         </ul>
@@ -60,6 +72,11 @@ export function Lists({ inspiration, reading }: ListsProps) {
             ↗
           </span>
         </span>
+        <CaseStudyLink
+          href={READING_HREF}
+          aria-label="Open all reading notes"
+          className="absolute inset-0 z-1 rounded-card"
+        />
       </Card.Root>
     </div>
   );

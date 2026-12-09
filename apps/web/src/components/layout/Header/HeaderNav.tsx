@@ -38,6 +38,8 @@ export function HeaderNav({ items, shortcuts }: HeaderNavProps) {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
+      // An open case study covers the page: don't scroll behind it.
+      if (document.querySelector('[aria-modal="true"]')) return;
       if (
         (event.target as HTMLElement).closest(
           'input, textarea, [contenteditable]'

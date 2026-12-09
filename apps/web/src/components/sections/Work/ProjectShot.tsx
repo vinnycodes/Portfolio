@@ -5,7 +5,8 @@ import type { ProjectImage } from '@/types/content';
 
 import styles from './Work.module.scss';
 
-const focal = {
+/** Which part of a screenshot survives cropping. */
+export const focal = {
   top: 'object-top',
   center: 'object-center',
   bottom: 'object-bottom',
@@ -27,6 +28,7 @@ export function ProjectShot({ image, wide = false }: ProjectShotProps) {
         wide && 'col-span-2 aspect-[16/6.6] max-layout:aspect-video',
         styles.shot
       )}
+      data-study-media
       data-particles-avoid
       data-particles-perch
     >

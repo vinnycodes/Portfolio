@@ -10,8 +10,7 @@ interface WorkProps {
 
 /**
  * Selected projects (design: #work): section heading and intro, then one
- * row per project. Case-study buttons open nothing until card expansion
- * (Phase 4).
+ * row per project.
  */
 export function Work({ copy, projects }: WorkProps) {
   return (

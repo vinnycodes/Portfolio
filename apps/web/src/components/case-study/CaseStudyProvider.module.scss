@@ -1,0 +1,19 @@
+// CaseStudyProvider — the case study's text rising in as the overlay opens
+// (design: #cx.tx). The engine sets --r (0–1) on the panel every frame;
+// each [data-rise] block carries its place in line as --i. Tied to progress
+// rather than time, so it reverses with the transition. Needs a module
+// because the panel's state drives its descendants.
+
+@layer components {
+  .panel[data-animating] [data-rise] {
+    --t: clamp(0, var(--r, 0) * 1.7 - var(--i, 0) * 0.12, 1);
+
+    opacity: var(--t);
+    transform: translateY(calc((1 - var(--t)) * 22px));
+  }
+
+  // The Close button fades in with it.
+  .panel[data-animating] .close {
+    opacity: var(--r, 0);
+  }
+}

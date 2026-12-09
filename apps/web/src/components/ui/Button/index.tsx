@@ -11,7 +11,12 @@ interface VariantProps {
   variant?: Variant;
 }
 
-function classes(variant: Variant, className?: string) {
+/**
+ * Button look for elements that aren't a `Button`, e.g. a `next/link`.
+ *
+ * @see {@link ButtonLink} for plain links.
+ */
+export function buttonClasses(variant: Variant, className?: string) {
   return cn(
     // Text size: the pill takes the surrounding text (the design's
     // font: inherit); every other variant uses the 15px label.
@@ -31,7 +36,11 @@ export function Button({
   ...props
 }: VariantProps & ComponentProps<'button'>) {
   return (
-    <button type={type} className={classes(variant, className)} {...props} />
+    <button
+      type={type}
+      className={buttonClasses(variant, className)}
+      {...props}
+    />
   );
 }
 
@@ -41,5 +50,5 @@ export function ButtonLink({
   className,
   ...props
 }: VariantProps & ComponentProps<'a'>) {
-  return <a className={classes(variant, className)} {...props} />;
+  return <a className={buttonClasses(variant, className)} {...props} />;
 }

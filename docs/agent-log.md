@@ -4,6 +4,17 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-09 - Case-Study Overlay
+
+**What:** Case-study pages, the overlay that opens them from a card, and the design's 11 page transitions. Decision: [ADR 009](decisions/009-case-study-overlay.md).
+
+**Learnings:**
+
+- A screen reader (and Playwright's `getByRole`) can't see the overlay while its panel is `visibility: hidden`, so "dialog gone" in a test can mean "still closing".
+- Moving focus belongs to every arrival, not just the first open: turning around mid-close also arrives.
+
+**Pitfalls:** `pnpm test:e2e` runs a production build unless a server already answers on 127.0.0.1:3000. Set `PLAYWRIGHT_TEST_BASE_URL` to use the dev server.
+
 ## 2026-10-01 - Storybook CSS Isolation
 
 **What:** Corrected cross-component style collisions in Storybook and standardized light-first, deliberately framed component previews.

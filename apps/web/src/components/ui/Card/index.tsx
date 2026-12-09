@@ -10,7 +10,8 @@ interface RootProps extends ComponentProps<'article'> {
   span?: 'default' | 'wide';
   /**
    * Lifts with a violet shadow on hover and shows `Card.Open` filled
-   * (design: .sp[data-cx]). Visual only until card expansion (Phase 4).
+   * (design: .sp[data-cx]). Visual only: put a link over the card to make
+   * it open something (see components/sections/Play).
    */
   interactive?: boolean;
 }
@@ -108,7 +109,7 @@ Tag.displayName = 'Card.Tag';
 
 /**
  * "Open ↗" pill in the bottom-right corner of an `interactive` card.
- * Decorative until card expansion (Phase 4) makes the card a control.
+ * Decorative; the link covering the card is the control.
  */
 function Open({ className, ...props }: ComponentProps<'span'>) {
   return (
