@@ -17,6 +17,7 @@
  * | prtfo-description | —          | body          | sans    | normal   | muted |
  * | prtfo-eyebrow     | —          | xs, uppercase | sans    | semibold | muted |
  * | prtfo-meta        | small      | sm            | sans    | normal   | muted |
+ * | prtfo-closing     | —          | closing       | display | normal   | text  |
  * | prtfo-statement   | —          | statement     | display | normal   | text  |
  * | prtfo-label       | —          | ui (15px)     | sans    | medium   | —     |
  * | prtfo-subheading  | —          | ui (15px)     | sans    | medium   | muted |
@@ -88,6 +89,13 @@
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
   color: var(--color-text-muted);
+}
+
+/* Footer call to action, larger than h1 on wide screens (design: footer h2). */
+@utility prtfo-closing {
+  font-family: var(--font-display);
+  font-size: var(--text-closing);
+  line-height: var(--text-closing--line-height);
 }
 
 /* Large serif line that opens a section's copy (design: .story .big). */

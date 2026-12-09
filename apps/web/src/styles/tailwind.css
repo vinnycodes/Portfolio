@@ -45,6 +45,9 @@
   --text-heading-sm: 1.875rem;
   --text-heading-sm--line-height: normal;
   --text-heading-sm--letter-spacing: normal;
+  /* Footer heading (design: footer h2). */
+  --text-closing: clamp(2.375rem, 7vw, 5.25rem);
+  --text-closing--line-height: 1;
   /* About lead line (design: .story .big, 28px serif). */
   --text-statement: 1.75rem;
   --text-statement--line-height: 1.25;

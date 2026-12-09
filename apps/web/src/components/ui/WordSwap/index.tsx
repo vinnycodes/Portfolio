@@ -3,7 +3,8 @@
 import { useState } from 'react';
 
 /**
- * Italic word in the hero heading that cycles through `words` on click.
+ * Italic word in a heading (hero, footer) that cycles through `words` on
+ * click.
  * The first word renders on the server, so the heading reads fully without
  * JavaScript; the change is announced politely.
  */

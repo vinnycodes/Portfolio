@@ -32,7 +32,7 @@ export interface BrandContent {
   emoji: string;
 }
 
-export type SocialPlatform = 'linkedin' | 'github' | 'twitter';
+export type SocialPlatform = 'linkedin' | 'github';
 
 export interface SocialLink extends LinkContent {
   platform: SocialPlatform;
@@ -47,6 +47,8 @@ export interface SiteSettings extends ReviewableContent {
   /** IANA zone for the local time shown beside the location. */
   timeZone: string;
   email: string;
+  /** Footer heading, e.g. "Let’s build something great together." */
+  contactHeadline: HeadlineContent;
   navigation: readonly NavigationItem[];
   socialLinks: readonly SocialLink[];
 }
@@ -78,20 +80,20 @@ export interface ProjectImage extends ImageContent {
 
 export type CaseStudySection =
   | {
-      type: 'narrative';
-      heading: string;
-      body: readonly string[];
-    }
+    type: 'narrative';
+    heading: string;
+    body: readonly string[];
+  }
   | {
-      type: 'metrics';
-      heading: string;
-      items: readonly { label: string; value: string }[];
-    }
+    type: 'metrics';
+    heading: string;
+    items: readonly { label: string; value: string }[];
+  }
   | {
-      type: 'gallery';
-      heading: string;
-      images: readonly ProjectImage[];
-    };
+    type: 'gallery';
+    heading: string;
+    images: readonly ProjectImage[];
+  };
 
 interface ProjectBase extends ReviewableContent {
   slug: string;

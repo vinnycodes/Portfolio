@@ -1,50 +1,60 @@
 import { Section } from '@/components/layout/Section';
+import { MailIcon, socialIcons } from '@/components/ui/Icon';
+import { WordSwap } from '@/components/ui/WordSwap';
 import type { SiteSettings } from '@/types/content';
 
+/** Round outlined icon link that lifts and fills on hover (design: .ib). */
+const iconLink =
+  'inline-grid size-11.5 place-items-center rounded-full border border-border text-text transition-[transform,background-color,color] duration-250 hover:-translate-y-[3px] hover:bg-text hover:text-canvas';
+
 /**
- * Closing contact section rendered as the page `<footer>`: statement,
- * email link and social links from `SiteSettings`. It sits outside the
- * design's main column, so its rule spans the full page width.
+ * Closing contact section rendered as the page `<footer>`: a heading with
+ * a swappable word, then email and social icon links from `SiteSettings`.
+ * It sits outside the design's main column, so its rule spans the full
+ * page width.
  */
 export function Footer({ site }: { site: SiteSettings }) {
+  const { before, words, after } = site.contactHeadline;
   return (
     <Section.Root
       as="footer"
       id="contact"
-      className="border-t border-border pt-(--section-space) pb-8"
+      aria-labelledby="contact-title"
+      className="border-t border-border pt-20 pb-12"
       wrapClassName=""
     >
-      <Section.Header>
-        <Section.Eyebrow>Have something in mind?</Section.Eyebrow>
-        <Section.Title size="display" className="max-w-[12ch]">
-          Let’s build something great together.
-        </Section.Title>
-      </Section.Header>
-      <div className="mt-[clamp(2rem,6vw,4rem)] flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-border pt-6">
-        <a
-          className="font-semibold underline-offset-4"
-          href={`mailto:${site.email}`}
-        >
-          {site.email}
-        </a>
-        <ul
-          className="flex flex-wrap gap-4 text-text-muted"
-          aria-label="Social links"
-        >
-          {site.socialLinks.map((link) => (
+      <h2 id="contact-title" className="prtfo-closing mb-7">
+        {before} <WordSwap words={words} /> {after}
+      </h2>
+      <ul className="flex flex-wrap gap-3" aria-label="Contact links">
+        <li>
+          <a
+            className={iconLink}
+            href={`mailto:${site.email}`}
+            aria-label="Email"
+            title="Email"
+          >
+            <MailIcon />
+          </a>
+        </li>
+        {site.socialLinks.map((link) => {
+          const Icon = socialIcons[link.platform];
+          return (
             <li key={link.href}>
               <a
-                className="transition-colors duration-200 ease-standard hover:text-text"
+                className={iconLink}
                 href={link.href}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noreferrer' : undefined}
+                aria-label={link.label}
+                title={link.label}
               >
-                {link.label}
+                <Icon />
               </a>
             </li>
-          ))}
-        </ul>
-      </div>
+          );
+        })}
+      </ul>
     </Section.Root>
   );
 }

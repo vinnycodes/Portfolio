@@ -118,5 +118,4 @@ export const socialIcons: Record<
 > = {
   linkedin: LinkedInIcon,
   github: GitHubIcon,
-  twitter: TwitterIcon,
 };

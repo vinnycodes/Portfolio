@@ -19,6 +19,11 @@ export const mockPortfolioContent = {
       { id: 'about', label: 'About', href: '#about', shortcut: 'a' },
       { id: 'contact', label: 'Contact', href: '#contact', shortcut: 'c' },
     ],
+    contactHeadline: {
+      before: 'Let’s',
+      words: ['build', 'create', 'design', 'make'],
+      after: 'something great together.',
+    },
     socialLinks: [
       {
         label: 'LinkedIn',
@@ -31,13 +36,7 @@ export const mockPortfolioContent = {
         platform: 'github',
         href: 'https://github.com/vinnycodes',
         external: true,
-      },
-      {
-        label: 'Twitter',
-        platform: 'twitter',
-        href: 'https://twitter.com/vinny_codes',
-        external: true,
-      },
+      }
     ],
   },
   profile: {

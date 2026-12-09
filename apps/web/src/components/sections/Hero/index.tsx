@@ -1,11 +1,11 @@
 import { Section } from '@/components/layout/Section';
+import { WordSwap } from '@/components/ui/WordSwap';
 import { MapPinIcon } from '@/components/ui/Icon';
 import type { ProfileContent, SiteSettings, Visitor } from '@/types/content';
 
 import { Aura } from './Aura';
 import { LocalTime } from './LocalTime';
 import { Visitors } from './Visitors';
-import { WordSwap } from './WordSwap';
 
 interface HeroProps {
   profile: ProfileContent;
