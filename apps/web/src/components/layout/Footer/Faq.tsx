@@ -2,20 +2,15 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { useConversation } from '@/components/ask/AskProvider';
 import { Reveal } from '@/components/ui/Reveal';
 import { RevealText } from '@/components/ui/RevealText';
 import type { FaqContent } from '@/types/content';
 
-interface Answered {
-  id: number;
-  question: string;
-  answer: string;
-}
-
 /**
  * Footer FAQ (design: #faq): pick a suggested question or type one, and
- * the answer is added to the top of the log. Answers come from typed
- * content; a question that matches no entry gets the fallback reply.
+ * the answer is added to the top of the log. The conversation is the chat
+ * window's too (see {@link useConversation}).
  * The suggestions stay the same after each answer, as in the design.
  * The FAQ ends the page, so a new answer would land off screen: the log
  * keeps room for one, and scrolls it into view when that isn't enough.
@@ -24,33 +19,27 @@ interface Answered {
 export function Faq({ content }: { content: FaqContent }) {
   const titleId = useId();
   const [draft, setDraft] = useState('');
-  const [log, setLog] = useState<readonly Answered[]>([]);
+  const conversation = useConversation(content);
+  const log = conversation.log.toReversed();
   const logRef = useRef<HTMLDivElement>(null);
+  /** Asked here, not in the chat window: only then should the page move. */
+  const askedHere = useRef(false);
 
   // `nearest` does nothing when the whole answer is already visible.
   useEffect(() => {
-    if (!log.length) return;
+    if (!askedHere.current) return;
+    askedHere.current = false;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     logRef.current?.firstElementChild?.scrollIntoView({
       block: 'nearest',
       behavior: still ? 'auto' : 'smooth',
     });
-  }, [log]);
+  }, [conversation.log]);
 
-  function ask(raw: string) {
-    const question = raw.trim();
-    if (!question) return;
-    const match = content.entries.find(
-      (entry) => entry.question.toLowerCase() === question.toLowerCase()
-    );
-    setLog((previous) => [
-      {
-        id: previous.length,
-        question,
-        answer: match?.answer ?? content.fallback,
-      },
-      ...previous,
-    ]);
+  function ask(question: string) {
+    if (!question.trim()) return;
+    askedHere.current = true;
+    conversation.ask(question);
     setDraft('');
   }
 
