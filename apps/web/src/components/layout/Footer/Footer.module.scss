@@ -1,0 +1,40 @@
+// Footer — the round contact icons that lift and fill on hover (design:
+// .links .ib), and the "Copied email" tip under one of them.
+
+@use 'scss' as *;
+
+@layer components {
+  .iconLink {
+    display: inline-grid;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text);
+    transition:
+      transform 250ms,
+      background-color 250ms,
+      color 250ms;
+
+    &:hover {
+      background-color: var(--color-text);
+      color: var(--color-canvas);
+      transform: translateY(-3px);
+    }
+  }
+
+  .tooltip {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + #{space(2)});
+    left: 50%;
+    padding: space(1.25) space(2.5);
+    border-radius: var(--radius-lg);
+    background: var(--color-text);
+    color: var(--color-canvas);
+    pointer-events: none;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}

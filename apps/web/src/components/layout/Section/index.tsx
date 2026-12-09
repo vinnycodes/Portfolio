@@ -1,5 +1,7 @@
 import type { ComponentProps } from 'react';
 
+import { Reveal } from '@/components/ui/Reveal';
+import { RevealText } from '@/components/ui/RevealText';
 import { cn } from '@/lib/cn';
 
 import styles from './Section.module.scss';
@@ -52,7 +54,7 @@ function Eyebrow({ className, ...props }: ComponentProps<'p'>) {
 }
 Eyebrow.displayName = 'Section.Eyebrow';
 
-interface TitleProps extends ComponentProps<'h2'> {
+interface TitleProps extends Omit<ComponentProps<'h2'>, 'ref'> {
   as?: 'h1' | 'h2' | 'h3';
   size?: 'display' | 'heading';
 }
@@ -66,22 +68,26 @@ const titleSizes = {
 } as const;
 
 /**
- * Section heading. Visual size is independent of heading level.
+ * Section heading; its words rise in when it scrolls into view. Visual
+ * size is independent of heading level.
  *
  * @param as - Heading level. Defaults to `h2`.
  * @param size - `display` (`prtfo-h1`) or `heading` (`prtfo-h2`, default).
  */
 function Title({
-  as: Heading = 'h2',
+  as = 'h2',
   size = 'heading',
   className,
   ...props
 }: TitleProps) {
   return (
-    <Heading
-      className={cn(titleSizes[size], styles.title, className)}
-      {...props}
-    />
+    <Reveal>
+      <RevealText
+        as={as}
+        className={cn(titleSizes[size], styles.title, className)}
+        {...props}
+      />
+    </Reveal>
   );
 }
 Title.displayName = 'Section.Title';

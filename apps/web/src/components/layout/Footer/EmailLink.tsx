@@ -7,6 +7,8 @@ import { CheckIcon, MailIcon } from '@/components/ui/Icon';
 import { writeClipboard } from '@/lib/clipboard';
 import { cn } from '@/lib/cn';
 
+import styles from './Footer.module.scss';
+
 /**
  * Footer email icon that copies the address instead of opening the mail
  * app (design: `.links a.cp`). The icon turns into a check and a
@@ -55,12 +57,7 @@ export function EmailLink({
       {copied ? <CheckIcon size={18} /> : <MailIcon />}
       <span
         role="status"
-        className={cn(
-          'text-xs',
-          copied
-            ? 'pointer-events-none absolute top-[calc(100%+0.5rem)] left-1/2 z-5 -translate-x-1/2 rounded-lg bg-text px-2.5 py-1.25 whitespace-nowrap text-canvas'
-            : 'sr-only'
-        )}
+        className={cn('text-xs', copied ? styles.tooltip : 'sr-only')}
       >
         {copied ? 'Copied email' : ''}
       </span>

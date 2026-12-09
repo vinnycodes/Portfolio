@@ -1,18 +1,17 @@
 import { Section } from '@/components/layout/Section';
 import { socialIcons } from '@/components/ui/Icon';
+import { Reveal } from '@/components/ui/Reveal';
+import { RevealText } from '@/components/ui/RevealText';
 import { WordSwap } from '@/components/ui/WordSwap';
 import type { FaqContent, SiteSettings } from '@/types/content';
 
 import { EmailLink } from './EmailLink';
 import { Faq } from './Faq';
-
-/** Round outlined icon link that lifts and fills on hover (design: .ib). */
-const iconLink =
-  'inline-grid size-11.5 place-items-center rounded-full border border-border text-text transition-[transform,background-color,color] duration-250 hover:-translate-y-[3px] hover:bg-text hover:text-canvas';
+import styles from './Footer.module.scss';
 
 /**
  * Closing contact section rendered as the page `<footer>`: a heading with
- * a swappable word, email and social icon links from `SiteSettings`, then
+ * a swappable word that rises in on scroll, email and social icon links from `SiteSettings`, then
  * the FAQ.
  * It sits outside the design's main column, so its rule spans the full
  * page width.
@@ -27,19 +26,21 @@ export function Footer({ site, faq }: { site: SiteSettings; faq: FaqContent }) {
       className="border-t border-border pt-20 pb-12"
       wrapClassName=""
     >
-      <h2 id="contact-title" className="prtfo-closing mb-7">
-        {before} <WordSwap words={words} /> {after}
-      </h2>
+      <Reveal className="mb-7">
+        <RevealText as="h2" id="contact-title" className="prtfo-closing">
+          {before} <WordSwap words={words} /> {after}
+        </RevealText>
+      </Reveal>
       <ul className="flex flex-wrap gap-3" aria-label="Contact links">
         <li>
-          <EmailLink email={site.email} className={iconLink} />
+          <EmailLink email={site.email} className={styles.iconLink} />
         </li>
         {site.socialLinks.map((link) => {
           const Icon = socialIcons[link.platform];
           return (
             <li key={link.href}>
               <a
-                className={iconLink}
+                className={styles.iconLink}
                 href={link.href}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noreferrer' : undefined}

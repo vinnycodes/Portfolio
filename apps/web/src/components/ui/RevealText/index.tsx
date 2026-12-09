@@ -1,17 +1,20 @@
-import { Children, type CSSProperties, type ReactNode } from 'react';
+import {
+  Children,
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 
 type Tag = 'h1' | 'h2' | 'h3' | 'p' | 'span';
 
-interface RevealTextProps {
+interface RevealTextProps extends Omit<ComponentProps<'h2'>, 'ref'> {
   as?: Tag;
-  id?: string;
-  className?: string;
   /** Delay before the first word, in steps (design: base). */
   base?: number;
   /** Steps between words (design: step). */
   step?: number;
   /** Text, optionally mixed with inline elements such as `WordSwap`. */
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 /**
@@ -48,13 +51,14 @@ function Word({ step, children }: { step: number; children: ReactNode }) {
  * @see styles/_reveal.scss — the word transition
  */
 export function RevealText({
-  as: Element = 'span',
-  id,
-  className,
+  as = 'span',
   base = 0,
   step = 1,
   children,
+  ...props
 }: RevealTextProps) {
+  // One type for every allowed element; they share the props used here.
+  const Element = as as 'h2';
   let words = 0;
   /**
    * Delay of the next word, in steps, counted in reading order across all
@@ -64,7 +68,7 @@ export function RevealText({
   const next = () => Math.round((base + words++ * step) * 100) / 100;
 
   return (
-    <Element id={id} className={className}>
+    <Element {...props}>
       {Children.toArray(children).map((child, index) => {
         if (typeof child !== 'string' && typeof child !== 'number') {
           return (
