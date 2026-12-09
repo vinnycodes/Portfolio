@@ -27,13 +27,14 @@ const groupHeading = 'prtfo-subheading mt-12 mb-2';
 export function About({ copy, profile, experience, awards }: AboutProps) {
   return (
     <Section.Root id="about" aria-labelledby="about-title">
-      <Section.Title id="about-title" className="mb-9">
+      <Section.Title id="about-title" className="mb-11">
         {copy.title}
       </Section.Title>
       <div className="grid grid-cols-[0.8fr_1.2fr] items-start gap-18 max-layout:grid-cols-1 max-layout:gap-10">
         {profile.portrait ? (
           <div className="layout:sticky layout:top-24">
             <div
+              data-particles-avoid
               className={cn(
                 'overflow-hidden rounded-[1.375rem] border border-border px-4.5 pt-4.5',
                 styles.frame
@@ -60,15 +61,14 @@ export function About({ copy, profile, experience, awards }: AboutProps) {
             </p>
           ))}
 
-          <h3 className={groupHeading}>Experience</h3>
+          <h3 className={groupHeading} data-particles-avoid>
+            Experience
+          </h3>
           <div
             tabIndex={0}
             role="region"
             aria-label="Experience, most recent first. Scroll for earlier roles."
-            className={cn(
-              'max-h-52 overflow-y-auto rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text-muted [&_li:last-child]:border-b-0',
-              styles.scroller
-            )}
+            className={styles.scroller}
           >
             <Timeline entries={experience} />
           </div>
@@ -78,7 +78,9 @@ export function About({ copy, profile, experience, awards }: AboutProps) {
 
           {awards.length > 0 ? (
             <>
-              <h3 className={groupHeading}>Awards</h3>
+              <h3 className={groupHeading} data-particles-avoid>
+                Awards
+              </h3>
               <Timeline entries={awards} />
             </>
           ) : null}

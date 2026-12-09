@@ -28,7 +28,7 @@ export function Hero({ profile, site, visitors }: HeroProps) {
     <Section.Root
       id="home"
       aria-labelledby="hero-title"
-      className="pt-12 pb-6"
+      className="pt-16 pb-6 max-layout:pt-12"
       wrapClassName="grid grid-cols-[1.25fr_1fr] items-center gap-14 max-layout:grid-cols-1"
     >
       <Reveal trigger="load" className="relative z-1">

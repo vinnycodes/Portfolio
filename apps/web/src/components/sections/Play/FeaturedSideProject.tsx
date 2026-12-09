@@ -23,7 +23,7 @@ export function FeaturedSideProject({
   const note = picked === null ? content.prompt : content.notes[picked].note;
 
   return (
-    <Card.Root span="wide" data-particles-perch>
+    <Card.Root span="wide" data-particles-avoid data-particles-perch>
       <Card.Badge>{content.state}</Card.Badge>
       <Card.Media>
         <PixelArt scene={content.scene} />

@@ -1,9 +1,30 @@
 // About — what utilities can't say cleanly (ADR 008): the portrait frame's
 // layered glow (design: .pframe) and the experience scroller's fade-out
-// mask and thin scrollbar (design: .xs). Layout and text are utilities in
-// the About components.
+// mask and thin scrollbar (design: .xs), and the ruled rows that nudge
+// right on hover (design: .rows li). Other layout and text are utilities
+// in the About components.
+
+@use 'scss' as *;
 
 @layer components {
+  .row {
+    display: flex;
+    gap: space(5);
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: space(4);
+    border-top: var(--border-thin) solid var(--color-border);
+    transition: padding 250ms;
+
+    &:last-child {
+      border-bottom: var(--border-thin) solid var(--color-border);
+    }
+
+    &:hover {
+      padding-left: space(2);
+    }
+  }
+
   .frame {
     background:
       radial-gradient(
@@ -16,9 +37,21 @@
   }
 
   .scroller {
+    max-height: 13rem;
+    overflow-y: auto;
+    border-radius: var(--radius-sm);
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) transparent;
     mask-image: linear-gradient(#000 82%, transparent);
+
+    &:focus-visible {
+      outline: 2px solid var(--color-text-muted);
+      outline-offset: 4px;
+    }
+
+    li:last-child {
+      border-bottom: 0;
+    }
   }
 }

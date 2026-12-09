@@ -37,7 +37,7 @@ export function Play({
 }: PlayProps) {
   return (
     <Section.Root id="play" aria-labelledby="play-title">
-      <Section.Title id="play-title" className="mb-9" data-particles-perch>
+      <Section.Title id="play-title" className="mb-11" data-particles-perch>
         {copy.title}
       </Section.Title>
       {copy.intro ? (
@@ -50,6 +50,7 @@ export function Play({
           <Card.Root
             key={project.slug}
             interactive
+            data-particles-avoid
             data-particles-perch
             data-study-card
           >

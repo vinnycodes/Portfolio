@@ -1,6 +1,7 @@
 // Card — only the hover that ties the card to its "Open" pill (ADR 008):
-// the card lifts with a violet shadow and the pill fills (design:
-// .sp[data-cx]:hover). Surface, spacing and text are utilities in index.tsx.
+// the card lifts with a violet shadow and the pill fills, which keyboard
+// focus does too (design: .sp[data-cx]:hover). Surface, spacing and text
+// are utilities in index.tsx.
 
 @layer components {
   .interactive {
@@ -25,7 +26,7 @@
       color 250ms,
       transform 250ms;
 
-    .interactive:hover & {
+    .interactive:is(:hover, :has(:focus-visible)) & {
       background: var(--color-text);
       color: var(--color-canvas);
       transform: translateX(-2px);

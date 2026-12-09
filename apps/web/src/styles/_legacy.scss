@@ -8,6 +8,15 @@
 @use 'scss/variables' as vars;
 
 @layer components {
+  // Stronger than the site's muted text, to stay readable over the gradient.
+  .portfolio-shell {
+    --color-text-muted: #514d5a;
+
+    [data-theme='dark'] & {
+      --color-text-muted: #b6b2c0;
+    }
+  }
+
   .ambient-background {
     position: fixed;
     z-index: 0;

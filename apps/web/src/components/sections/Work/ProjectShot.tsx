@@ -45,7 +45,7 @@ export function ProjectShot({ image, wide = false }: ProjectShotProps) {
           )}
         />
       ) : (
-        <div className="grid size-full place-items-center rounded-media border border-dashed border-border text-sm text-text-muted">
+        <div className="grid size-full place-items-center rounded-media border border-dashed border-border text-sm">
           Add screenshot
         </div>
       )}

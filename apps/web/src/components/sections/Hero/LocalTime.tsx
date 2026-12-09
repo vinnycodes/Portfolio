@@ -24,7 +24,7 @@ export function LocalTime({ timeZone }: { timeZone: string }) {
   }, [timeZone]);
 
   return (
-    <em className="ml-1.5 not-italic opacity-70 not-empty:before:content-['·_']">
+    <em className="ml-1.5 not-italic not-empty:before:content-['·_']">
       {time}
     </em>
   );
