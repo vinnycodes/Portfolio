@@ -4,27 +4,11 @@ import { useEffect, useId, useRef, useState } from 'react';
 
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { CheckIcon, MailIcon, socialIcons } from '@/components/ui/Icon';
+import { writeClipboard } from '@/lib/clipboard';
 import { cn } from '@/lib/cn';
 import type { SocialLink } from '@/types/content';
 
 import styles from './ContactMenu.module.scss';
-
-/** Copies text; returns false when every copy method is blocked. */
-async function writeClipboard(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const field = document.createElement('textarea');
-    field.value = text;
-    field.style.cssText = 'position:fixed;opacity:0';
-    document.body.append(field);
-    field.select();
-    const ok = document.execCommand('copy');
-    field.remove();
-    return ok;
-  }
-}
 
 interface ContactMenuProps {
   email: string;

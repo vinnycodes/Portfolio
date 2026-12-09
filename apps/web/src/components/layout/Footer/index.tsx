@@ -1,8 +1,9 @@
 import { Section } from '@/components/layout/Section';
-import { MailIcon, socialIcons } from '@/components/ui/Icon';
+import { socialIcons } from '@/components/ui/Icon';
 import { WordSwap } from '@/components/ui/WordSwap';
 import type { FaqContent, SiteSettings } from '@/types/content';
 
+import { EmailLink } from './EmailLink';
 import { Faq } from './Faq';
 
 /** Round outlined icon link that lifts and fills on hover (design: .ib). */
@@ -31,14 +32,7 @@ export function Footer({ site, faq }: { site: SiteSettings; faq: FaqContent }) {
       </h2>
       <ul className="flex flex-wrap gap-3" aria-label="Contact links">
         <li>
-          <a
-            className={iconLink}
-            href={`mailto:${site.email}`}
-            aria-label="Email"
-            title="Email"
-          >
-            <MailIcon />
-          </a>
+          <EmailLink email={site.email} className={iconLink} />
         </li>
         {site.socialLinks.map((link) => {
           const Icon = socialIcons[link.platform];
