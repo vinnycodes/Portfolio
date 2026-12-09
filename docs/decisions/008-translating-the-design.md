@@ -40,6 +40,10 @@ consistently, so styles drifted between the two.
 Rule of thumb: **if it fits comfortably in one `className`, it is Tailwind.**
 A module class exists only for something Tailwind cannot say cleanly.
 
+"Comfortably" means **100 characters**. A longer list moves into a module,
+leaving only its text utilities behind; splitting it across `cn()` arguments
+doesn't count. `src/styles/classnames.test.ts` fails on longer ones.
+
 | Tailwind (in markup) | SCSS module (`@layer components`) |
 |---|---|
 | Single-purpose styles: spacing, size, position, z-index, flex/grid basics, color | Styles that only work as a unit: glows, tooltips with hover bridges, icon crossfades |
@@ -65,7 +69,7 @@ beat every layer and break that.
 ### Negative
 
 - Matching by measurement takes more browser verification than copying CSS.
-- Long `className` lists in markup; when one becomes hard to read, that is
-  the signal to move it into a module class.
+- Some styles move from markup to a module only because their list grew,
+  which splits a component's look across two files.
 
 Refines ADR 002's styling ownership boundary.

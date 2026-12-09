@@ -9,6 +9,7 @@ import { cn } from '@/lib/cn';
 import { bookHref } from '@/lib/routes';
 import type { CaseStudySection } from '@/types/content';
 
+import styles from './CaseStudy.module.scss';
 import { CaseStudyLink } from './CaseStudyLink';
 
 /**
@@ -31,12 +32,7 @@ function Media({ study }: { study: CaseStudyContent }) {
   return (
     <div
       data-study-target
-      className={cn(
-        'grid aspect-4/3 grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[1.25rem] p-4.5 max-layout:order-first max-layout:aspect-16/10',
-        media.kind === 'initial'
-          ? 'bg-[linear-gradient(135deg,var(--color-violet),var(--color-pink)_55%,var(--color-amber))] text-white'
-          : 'bg-[rgb(127_127_127/14%)] [&_svg]:w-full'
-      )}
+      className={cn(styles.media, media.kind === 'initial' && styles.initial)}
     >
       {media.kind === 'image' ? (
         <Image
@@ -216,11 +212,7 @@ export function CaseStudy({
           {...rise(3)}
         >
           {study.books.map((book) => (
-            <li
-              key={book.slug}
-              data-study-card
-              className="relative rounded-card border border-border bg-surface-solid p-5.5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_-22px_rgb(124_92_255/60%)]"
-            >
+            <li key={book.slug} data-study-card className={styles.book}>
               <Tag size="sm">Book</Tag>
               <Subheading className="mt-2 mb-1.5 font-sans text-ui leading-body font-semibold">
                 <CaseStudyLink

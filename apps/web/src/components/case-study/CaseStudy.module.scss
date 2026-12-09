@@ -1,0 +1,54 @@
+// CaseStudy — the frame around the main image (design: .cxv) and the book
+// cards that lift on hover (design: #cx .bk).
+
+@use 'scss' as *;
+
+@layer components {
+  .media {
+    display: grid;
+    // minmax(0, …) keeps a tall image from stretching the frame.
+    grid-template-rows: minmax(0, 1fr);
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: space(4.5);
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: rgb(127 127 127 / 14%);
+
+    svg {
+      width: 100%;
+    }
+
+    @include below($breakpoint-layout) {
+      order: -1;
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  // Shows the title's first letter when there's no image.
+  .initial {
+    background: linear-gradient(
+      135deg,
+      var(--color-violet),
+      var(--color-pink) 55%,
+      var(--color-amber)
+    );
+    color: var(--color-white);
+  }
+
+  .book {
+    position: relative;
+    padding: space(5.5);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-solid);
+    transition:
+      transform 300ms,
+      box-shadow 300ms;
+
+    &:hover {
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-4px);
+    }
+  }
+}

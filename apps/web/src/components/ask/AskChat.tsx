@@ -98,7 +98,7 @@ export function AskChat({ content }: { content: FaqContent }) {
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen(!open)}
         className={cn(
-          'fixed right-4.5 bottom-4.5 z-60 inline-flex cursor-pointer items-center rounded-full bg-linear-135 from-violet to-pink px-4.5 py-3 font-semibold text-white shadow-[0_10px_30px_-8px_rgb(124_92_255/70%)]',
+          'bg-linear-135 from-violet to-pink font-semibold text-white',
           !landed && 'invisible',
           styles.button
         )}

@@ -1,6 +1,5 @@
 import { CaseStudyLink } from '@/components/case-study/CaseStudyLink';
 import { buttonClasses } from '@/components/ui/Button';
-import { cn } from '@/lib/cn';
 import { workHref } from '@/lib/routes';
 import type { ProjectContent } from '@/types/content';
 
@@ -23,10 +22,7 @@ export function ProjectRow({ project }: { project: ProjectContent }) {
     <article
       aria-labelledby={`${project.slug}-title`}
       data-study-card
-      className={cn(
-        'grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-7 border-t border-border py-5.5 first-of-type:border-t-0 first-of-type:pt-1.5 max-layout:grid-cols-1',
-        styles.row
-      )}
+      className={styles.row}
     >
       <div className="sticky top-21 self-start max-layout:static">
         <h3

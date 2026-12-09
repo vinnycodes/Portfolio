@@ -1,10 +1,23 @@
-// AskChat — the button's entrance (design: #askb): it drops in from above
-// and bounces, then widens to show its label. Keyframes with an easing per
-// step can't be expressed as utilities (ADR 008).
+// AskChat — the floating button (design: #askb) and its entrance: it drops
+// in from above and bounces, then widens to show its label. Keyframes with
+// an easing per step can't be expressed as utilities (ADR 008).
 
 @use 'scss' as *;
 
 @layer components {
+  .button {
+    position: fixed;
+    z-index: 60;
+    right: space(4.5);
+    bottom: space(4.5);
+    display: inline-flex;
+    align-items: center;
+    padding: space(3) space(4.5);
+    border-radius: var(--radius-full);
+    box-shadow: 0 10px 30px -8px rgb(124 92 255 / 70%);
+    cursor: pointer;
+  }
+
   .label {
     display: inline-block;
     max-width: 10.625rem;

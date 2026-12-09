@@ -1,0 +1,14 @@
+// WordSwap — the dotted underline that darkens on hover (design: .swap).
+
+@layer components {
+  .word {
+    cursor: pointer;
+    text-decoration: underline dotted 2px var(--color-text-muted);
+    text-underline-offset: 0.14em;
+    transition: text-decoration-color 200ms;
+
+    &:hover {
+      text-decoration-color: var(--color-text);
+    }
+  }
+}

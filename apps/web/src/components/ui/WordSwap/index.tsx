@@ -2,6 +2,10 @@
 
 import { useState } from 'react';
 
+import { cn } from '@/lib/cn';
+
+import styles from './WordSwap.module.scss';
+
 /**
  * Italic word in a heading (hero, footer) that cycles through `words` on
  * click.
@@ -13,7 +17,7 @@ export function WordSwap({ words }: { words: readonly string[] }) {
   return (
     <button
       type="button"
-      className="cursor-pointer italic underline decoration-text-muted decoration-dotted decoration-2 underline-offset-[0.14em] transition-[text-decoration-color] duration-200 hover:decoration-text"
+      className={cn('italic', styles.word)}
       aria-live="polite"
       onClick={() => setIndex((index + 1) % words.length)}
     >

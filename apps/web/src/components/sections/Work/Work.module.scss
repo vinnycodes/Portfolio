@@ -1,13 +1,31 @@
-// Work — only the hover effects that tie a parent to its children (ADR 008):
-// the row's violet wash and the panel lift with its image zoom (design:
-// .wp:hover, .pn:hover). Layout and text are utilities in the components.
+// Work — the project rows' layout, and the hover effects that tie a parent
+// to its children (ADR 008): the row's violet wash and the panel lift with
+// its image zoom (design: .wp, .wp:hover, .pn:hover). Other layout and text
+// are utilities in the components.
+
+@use 'scss' as *;
 
 @layer components {
   .row {
+    display: grid;
+    // minmax(0, …) lets columns shrink, so long text can't stretch them.
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: space(7);
+    padding-block: space(5.5);
+    border-top: var(--border-thin) solid var(--color-border);
     transition: background 300ms;
 
     &:hover {
       background: linear-gradient(90deg, transparent, rgb(124 92 255 / 6%));
+    }
+
+    &:first-of-type {
+      padding-top: space(1.5);
+      border-top: 0;
+    }
+
+    @include below($breakpoint-layout) {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 

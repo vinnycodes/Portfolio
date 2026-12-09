@@ -4,6 +4,23 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-09 - Long Class Lists
+
+**What:** Class lists over 100 characters moved into SCSS modules, and `classnames.test.ts` now fails on new ones ([ADR 008](decisions/008-translating-the-design.md)).
+
+**Pitfalls:** `transition-[transform]` doesn't animate Tailwind's `translate-*`, which sets the separate `translate` property. Hover lifts written that way jumped instead of gliding; in a module, `transform` animates.
+
+## 2026-12-09 - Phone Menu, Cursor And Design Gaps
+
+**What:** A glass hamburger menu on phones, the design's custom cursor, section titles that reveal on scroll, and fixes from comparing the rebuild with the design.
+
+**Learnings:**
+
+- `backdrop-filter` inside an element that has its own sees only that element, not the page. The phone menu is a native popover because popovers draw in the top layer, outside the blurred header.
+- The design's muted grays pass contrast on the page and cards, but not at reduced opacity or on gray fills. The old homepage keeps its stronger grays (`_legacy.scss`).
+
+**Pitfalls:** An author `display` value on a popover overrides the browser rule that hides it while closed.
+
 ## 2026-12-09 - Chat Button
 
 **What:** A floating chat button that flies into the footer FAQ as it scrolls into view, and back once it's off screen. Both hold one conversation (`components/ask/`).
