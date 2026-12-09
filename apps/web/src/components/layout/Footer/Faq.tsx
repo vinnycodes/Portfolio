@@ -1,0 +1,109 @@
+'use client';
+
+import { useId, useState } from 'react';
+
+import type { FaqContent } from '@/types/content';
+
+interface Answered {
+  id: number;
+  question: string;
+  answer: string;
+}
+
+/**
+ * Footer FAQ (design: #faq): pick a suggested question or type one, and
+ * the answer is added to the top of the log. Answers come from typed
+ * content; a question that matches no entry gets the fallback reply.
+ * The suggestions stay the same after each answer, as in the design.
+ */
+export function Faq({ content }: { content: FaqContent }) {
+  const titleId = useId();
+  const [draft, setDraft] = useState('');
+  const [log, setLog] = useState<readonly Answered[]>([]);
+
+  function ask(raw: string) {
+    const question = raw.trim();
+    if (!question) return;
+    const match = content.entries.find(
+      (entry) => entry.question.toLowerCase() === question.toLowerCase()
+    );
+    setLog((previous) => [
+      {
+        id: previous.length,
+        question,
+        answer: match?.answer ?? content.fallback,
+      },
+      ...previous,
+    ]);
+    setDraft('');
+  }
+
+  return (
+    <section
+      id="faq"
+      aria-labelledby={titleId}
+      className="mt-24 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] gap-12 border-t border-border pt-14 max-layout:mt-16 max-layout:grid-cols-1 max-layout:gap-6"
+    >
+      <div>
+        <p className="prtfo-eyebrow">{content.eyebrow}</p>
+        <h3 id={titleId} className="prtfo-feature mt-2.5 mb-3">
+          {content.title}
+        </h3>
+        <p className="prtfo-description max-w-[30ch]">{content.intro}</p>
+      </div>
+      <div>
+        <form
+          className="flex gap-2 rounded-full border border-border bg-surface-solid py-1.5 pr-1.5 pl-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus"
+          onSubmit={(event) => {
+            event.preventDefault();
+            ask(draft);
+          }}
+        >
+          <input
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            placeholder="Ask anything about my work"
+            autoComplete="off"
+            aria-label="Ask a question"
+            className="min-w-0 flex-1 bg-transparent text-body outline-0"
+          />
+          <button
+            type="submit"
+            className="cursor-pointer rounded-full bg-linear-135 from-violet to-pink px-5.5 py-3 font-semibold text-white"
+          >
+            Ask
+          </button>
+        </form>
+        <ul
+          className="mt-4 mb-2 flex flex-wrap gap-2"
+          aria-label="Suggested questions"
+        >
+          {content.entries.map((entry) => (
+            <li key={entry.question}>
+              <button
+                type="button"
+                onClick={() => ask(entry.question)}
+                className="cursor-pointer rounded-full border border-border px-3.5 py-2 text-sm transition-[background-color,transform] duration-250 hover:-translate-y-0.5 hover:bg-surface-solid"
+              >
+                {entry.question}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div aria-live="polite">
+          {log.map((item) => (
+            <div
+              key={item.id}
+              className="animate-enter border-t border-border py-5.5"
+            >
+              <p className="prtfo-question mb-2">{item.question}</p>
+              <p className="leading-[1.6] whitespace-pre-wrap text-text-muted">
+                {item.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

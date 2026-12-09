@@ -15,6 +15,8 @@ const twMerge = extendTailwindMerge({
         'caption',
         'statement',
         'closing',
+        'feature',
+        'question',
       ],
       radius: ['panel', 'card', 'media'],
       leading: ['display', 'heading', 'body'],

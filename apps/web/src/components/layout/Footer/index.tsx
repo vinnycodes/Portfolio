@@ -1,7 +1,9 @@
 import { Section } from '@/components/layout/Section';
 import { MailIcon, socialIcons } from '@/components/ui/Icon';
 import { WordSwap } from '@/components/ui/WordSwap';
-import type { SiteSettings } from '@/types/content';
+import type { FaqContent, SiteSettings } from '@/types/content';
+
+import { Faq } from './Faq';
 
 /** Round outlined icon link that lifts and fills on hover (design: .ib). */
 const iconLink =
@@ -9,11 +11,12 @@ const iconLink =
 
 /**
  * Closing contact section rendered as the page `<footer>`: a heading with
- * a swappable word, then email and social icon links from `SiteSettings`.
+ * a swappable word, email and social icon links from `SiteSettings`, then
+ * the FAQ.
  * It sits outside the design's main column, so its rule spans the full
  * page width.
  */
-export function Footer({ site }: { site: SiteSettings }) {
+export function Footer({ site, faq }: { site: SiteSettings; faq: FaqContent }) {
   const { before, words, after } = site.contactHeadline;
   return (
     <Section.Root
@@ -55,6 +58,7 @@ export function Footer({ site }: { site: SiteSettings }) {
           );
         })}
       </ul>
+      <Faq content={faq} />
     </Section.Root>
   );
 }

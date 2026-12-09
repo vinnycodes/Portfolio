@@ -80,20 +80,20 @@ export interface ProjectImage extends ImageContent {
 
 export type CaseStudySection =
   | {
-    type: 'narrative';
-    heading: string;
-    body: readonly string[];
-  }
+      type: 'narrative';
+      heading: string;
+      body: readonly string[];
+    }
   | {
-    type: 'metrics';
-    heading: string;
-    items: readonly { label: string; value: string }[];
-  }
+      type: 'metrics';
+      heading: string;
+      items: readonly { label: string; value: string }[];
+    }
   | {
-    type: 'gallery';
-    heading: string;
-    images: readonly ProjectImage[];
-  };
+      type: 'gallery';
+      heading: string;
+      images: readonly ProjectImage[];
+    };
 
 interface ProjectBase extends ReviewableContent {
   slug: string;
@@ -173,6 +173,17 @@ export interface FaqEntry extends ReviewableContent {
   answer: string;
 }
 
+/** The footer FAQ: heading copy, answerable questions and a fallback. */
+export interface FaqContent {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  /** Reply to a typed question that matches no entry. */
+  fallback: string;
+  /** Answered questions; each is also offered as a suggestion. */
+  entries: readonly FaqEntry[];
+}
+
 /** Heading copy for a page section. */
 export interface SectionCopy {
   title: string;
@@ -193,7 +204,7 @@ export interface PortfolioContent {
   awards: readonly TimelineEntry[];
   reading: readonly ReadingItem[];
   inspiration: readonly InspirationGroup[];
-  faq: readonly FaqEntry[];
+  faq: FaqContent;
 }
 
 /** One visit in the last 24 hours, shown in the hero visitors widget. */

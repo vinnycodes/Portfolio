@@ -37,7 +37,7 @@ function RebuildComposition() {
           awards={mockPortfolioContent.awards}
         />
       </main>
-      <Footer site={mockPortfolioContent.site} />
+      <Footer site={mockPortfolioContent.site} faq={mockPortfolioContent.faq} />
     </div>
   );
 }

@@ -26,7 +26,7 @@ export default async function RebuildLayout({
       <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       <Header site={content.site} />
       <main>{children}</main>
-      <Footer site={content.site} />
+      <Footer site={content.site} faq={content.faq} />
     </div>
   );
 }

@@ -35,7 +35,7 @@
   --leading-display: 1.03;
   --leading-heading: 1.05;
   --leading-body: 1.55;
-  --tracking-label: 0.08em;
+  --tracking-label: 0.1em;
 
   /* 15px: nav links, buttons, menu items. */
   --text-ui: 0.9375rem;
@@ -45,6 +45,12 @@
   --text-heading-sm: 1.875rem;
   --text-heading-sm--line-height: normal;
   --text-heading-sm--letter-spacing: normal;
+  /* FAQ heading (design: #faq h3). */
+  --text-feature: clamp(2.125rem, 5vw, 3.5rem);
+  --text-feature--line-height: 1.05;
+  /* Asked question in the FAQ log (design: #faq .flog .q). */
+  --text-question: 1.5rem;
+  --text-question--line-height: 1.25;
   /* Footer heading (design: footer h2). */
   --text-closing: clamp(2.375rem, 7vw, 5.25rem);
   --text-closing--line-height: 1;
@@ -79,10 +85,19 @@
 
   /* Entrance: fade up into place (hero text and aura). */
   --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  /* New FAQ answer sliding in (design: fin). */
+  --animate-enter: enter 0.5s both;
   @keyframes rise {
     from {
       opacity: 0;
       transform: translateY(16px);
+    }
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
     }
   }
 

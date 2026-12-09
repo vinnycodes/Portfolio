@@ -15,8 +15,10 @@
  * | prtfo-h4          | h4         | lg            | sans    | semibold | text  |
  * | prtfo-lead        | —          | lg            | sans    | normal   | muted |
  * | prtfo-description | —          | body          | sans    | normal   | muted |
- * | prtfo-eyebrow     | —          | xs, uppercase | sans    | semibold | muted |
+ * | prtfo-eyebrow     | —          | xs, uppercase | sans    | medium   | muted |
  * | prtfo-meta        | small      | sm            | sans    | normal   | muted |
+ * | prtfo-feature     | —          | feature       | display | normal   | text  |
+ * | prtfo-question    | —          | question      | display | normal   | text  |
  * | prtfo-closing     | —          | closing       | display | normal   | text  |
  * | prtfo-statement   | —          | statement     | display | normal   | text  |
  * | prtfo-label       | —          | ui (15px)     | sans    | medium   | —     |
@@ -78,7 +80,7 @@
 
 @utility prtfo-eyebrow {
   font-size: var(--text-xs);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
   line-height: var(--text-xs--line-height);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
@@ -89,6 +91,20 @@
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
   color: var(--color-text-muted);
+}
+
+/* Heading of a feature block inside a section (design: #faq h3). */
+@utility prtfo-feature {
+  font-family: var(--font-display);
+  font-size: var(--text-feature);
+  line-height: var(--text-feature--line-height);
+}
+
+/* A visitor's question in the FAQ log (design: #faq .flog .q). */
+@utility prtfo-question {
+  font-family: var(--font-display);
+  font-size: var(--text-question);
+  line-height: var(--text-question--line-height);
 }
 
 /* Footer call to action, larger than h1 on wide screens (design: footer h2). */

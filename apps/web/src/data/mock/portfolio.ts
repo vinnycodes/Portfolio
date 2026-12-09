@@ -36,7 +36,7 @@ export const mockPortfolioContent = {
         platform: 'github',
         href: 'https://github.com/vinnycodes',
         external: true,
-      }
+      },
     ],
   },
   profile: {
@@ -324,18 +324,41 @@ export const mockPortfolioContent = {
       ],
     },
   ],
-  faq: [
-    {
-      status: 'mock',
-      question: 'What kind of work are you looking for?',
-      answer:
-        'Thoughtful digital work where product clarity and interaction quality matter.',
-    },
-    {
-      status: 'mock',
-      question: 'Why rebuild the portfolio?',
-      answer:
-        'To create a clearer narrative, document the decisions behind the work, and build a foundation that can grow deliberately.',
-    },
-  ],
+  faq: {
+    eyebrow: 'Infinite FAQ',
+    title: 'Ask about Vinny',
+    intro:
+      'Pick a question or ask your own. Every answer suggests the next one.',
+    fallback:
+      'I don’t have an answer for that yet. Use the contact links above to ask Vinny directly.',
+    entries: [
+      {
+        status: 'mock',
+        reviewNote: 'Replace with an approved answer.',
+        question: 'What have you built at Meltwater?',
+        answer:
+          'Vinny recently led software implementation on Meltwater’s global marketing team.',
+      },
+      {
+        status: 'mock',
+        question: 'What kind of work are you looking for?',
+        answer:
+          'Thoughtful digital work where product clarity and interaction quality matter.',
+      },
+      {
+        status: 'mock',
+        reviewNote: 'Replace with an approved answer.',
+        question: 'What are you building on the side?',
+        answer:
+          'Browser-to-browser connections with no server in the middle, and a RAG experiment that answers questions from his own notes.',
+      },
+      {
+        status: 'mock',
+        reviewNote: 'Replace with an approved answer.',
+        question: 'How is this site built?',
+        answer:
+          'A monorepo deployed on Vercel, refreshed by scheduled GitHub Actions and webhooks, with work tracked in Linear.',
+      },
+    ],
+  },
 } as const satisfies PortfolioContent;
