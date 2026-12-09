@@ -95,6 +95,31 @@ export type CaseStudySection =
       images: readonly ProjectImage[];
     };
 
+/**
+ * How a card opens its case study. Each is one animation in
+ * components/case-study/transitions.ts (design: data-tx).
+ */
+export type CaseStudyTransition =
+  | 'curtain'
+  | 'wipe'
+  | 'columns'
+  | 'slices'
+  | 'typewriter'
+  | 'circle'
+  | 'stack'
+  | 'slide-over'
+  | 'cube'
+  | 'carousel'
+  | 'peel';
+
+/** Anything with a case-study page: a project or a side project. */
+interface HasCaseStudy {
+  /** Page sections, in order. */
+  caseStudy: readonly CaseStudySection[];
+  /** Defaults to `circle`. */
+  transition?: CaseStudyTransition;
+}
+
 interface ProjectBase extends ReviewableContent {
   slug: string;
   title: string;
@@ -104,9 +129,8 @@ interface ProjectBase extends ReviewableContent {
   images: readonly ProjectImage[];
 }
 
-export interface CaseStudyProject extends ProjectBase {
+export interface CaseStudyProject extends ProjectBase, HasCaseStudy {
   presentation: 'case-study';
-  caseStudy: readonly CaseStudySection[];
 }
 
 export interface ExternalProject extends ProjectBase {
@@ -121,7 +145,8 @@ export interface ArchivedProject extends ProjectBase {
 
 export type ProjectContent =
   CaseStudyProject | ExternalProject | ArchivedProject;
-export interface SideProjectContent extends ReviewableContent {
+
+export interface SideProjectContent extends ReviewableContent, HasCaseStudy {
   slug: string;
   title: string;
   summary: string;

@@ -1,4 +1,30 @@
-import type { PortfolioContent } from '@/types/content';
+import type { CaseStudySection, PortfolioContent } from '@/types/content';
+
+/** Placeholder case-study sections, as in the design, until each is written. */
+const draftCaseStudy: readonly CaseStudySection[] = [
+  {
+    type: 'narrative',
+    heading: 'Overview',
+    body: [
+      'Add a short summary of the project, the team and what success looked like.',
+    ],
+  },
+  {
+    type: 'narrative',
+    heading: 'The problem',
+    body: ['Describe what was broken or missing, and who it affected.'],
+  },
+  {
+    type: 'narrative',
+    heading: 'Approach',
+    body: ['Walk through the decisions you made and why.'],
+  },
+  {
+    type: 'narrative',
+    heading: 'Outcome',
+    body: ['Add results, numbers and what you would do next.'],
+  },
+];
 
 export const mockPortfolioContent = {
   site: {
@@ -79,6 +105,7 @@ export const mockPortfolioContent = {
       reviewNote: 'Add verified dates, scope, outcomes, and screenshots.',
       presentation: 'case-study',
       slug: 'meltwater',
+      transition: 'curtain',
       title: 'Meltwater',
       tagline: 'Global marketing software implementation',
       summary:
@@ -89,19 +116,14 @@ export const mockPortfolioContent = {
         { label: 'Scope', value: 'Add scope' },
       ],
       images: [],
-      caseStudy: [
-        {
-          type: 'narrative',
-          heading: 'Overview',
-          body: ['Reviewed project context and outcomes will be added here.'],
-        },
-      ],
+      caseStudy: draftCaseStudy,
     },
     {
       status: 'mock',
       reviewNote: 'Replace with screenshots of the v3 site once it ships.',
       presentation: 'case-study',
       slug: 'vinnycodes',
+      transition: 'circle',
       title: 'VinnyCodes',
       tagline: 'My personal site',
       summary:
@@ -134,15 +156,7 @@ export const mockPortfolioContent = {
           focalPoint: 'bottom',
         },
       ],
-      caseStudy: [
-        {
-          type: 'narrative',
-          heading: 'Intent',
-          body: [
-            'The rebuild makes design decisions, accessibility requirements, and technical tradeoffs visible rather than treating the portfolio as a collection of screenshots.',
-          ],
-        },
-      ],
+      caseStudy: draftCaseStudy,
     },
     {
       status: 'mock',
@@ -180,7 +194,7 @@ export const mockPortfolioContent = {
           focalPoint: 'bottom',
         },
       ],
-      caseStudy: [],
+      caseStudy: draftCaseStudy,
     },
   ],
   play: {
@@ -192,6 +206,8 @@ export const mockPortfolioContent = {
       status: 'mock',
       title: 'P2P',
       slug: 'peer-to-peer',
+      transition: 'cube',
+      caseStudy: draftCaseStudy,
       summary: 'Browser-to-browser connections with no server in the middle.',
       state: 'In progress',
       tags: ['WebRTC', 'TypeScript'],
@@ -201,6 +217,8 @@ export const mockPortfolioContent = {
       status: 'mock',
       title: 'RAG',
       slug: 'grounded-retrieval',
+      transition: 'stack',
+      caseStudy: draftCaseStudy,
       summary:
         'Ask questions of my own notes and writing, with answers grounded in the source.',
       state: 'In progress',
