@@ -56,7 +56,37 @@ test.describe('rebuild header', () => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.getByRole('button', { name: /work together/i }).click();
     await page.getByRole('button', { name: /copy email/i }).click();
-    await expect(page.getByRole('status')).toHaveText('Copied email');
+    await expect(page.getByRole('banner').getByRole('status')).toHaveText(
+      'Copied email'
+    );
+  });
+
+  test('phone menu holds the links, contact and theme toggle', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const menu = page.getByRole('button', { name: 'Menu', exact: true });
+    const about = page.getByRole('link', { name: 'About', exact: true });
+    const contact = page.getByRole('button', { name: /work together/i });
+
+    await expect(contact).toBeHidden();
+    await menu.click();
+    await expect(
+      page.getByRole('button', { name: /toggle light/i })
+    ).toBeVisible();
+    await contact.click();
+    await expect(
+      page.getByRole('button', { name: /copy email/i })
+    ).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(about).toBeHidden();
+    await expect(menu).toBeFocused();
+
+    await menu.click();
+    await about.click();
+    await expect(about).toBeHidden();
+    await expect(page.locator('#about-title')).toBeInViewport();
   });
 
   test('shortcut keys scroll to sections', async ({ page }) => {

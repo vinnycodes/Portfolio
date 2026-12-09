@@ -4,16 +4,20 @@ import { Section } from '@/components/layout/Section';
 import { ContactMenu } from '@/components/ui/ContactMenu';
 import { Reveal } from '@/components/ui/Reveal';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { cn } from '@/lib/cn';
 import type { SiteSettings } from '@/types/content';
 
 import styles from './Header.module.scss';
 import { HeaderNav } from './HeaderNav';
+import { MobileMenu } from './MobileMenu';
 
 /**
  * Sticky site header: brand, section nav, theme toggle and contact menu.
  * On load the nav items drop in one after another, followed by the logo,
  * theme toggle and contact button.
- * Server Component; HeaderNav, ThemeToggle and ContactMenu are client islands.
+ * On phones, {@link MobileMenu} holds everything but the logo.
+ * Server Component; HeaderNav, MobileMenu, ThemeToggle and ContactMenu are
+ * client islands.
  */
 export function Header({ site }: { site: SiteSettings }) {
   const { brand } = site;
@@ -33,7 +37,10 @@ export function Header({ site }: { site: SiteSettings }) {
           data-reveal-block={after}
           href="/"
           aria-label={`${brand.prefix}${brand.accent}, home`}
-          className="flex items-center gap-2 text-xl font-semibold tracking-[-0.02em] no-underline max-compact:gap-1.5 max-compact:text-body"
+          className={cn(
+            'text-xl font-semibold tracking-[-0.02em] max-compact:text-body',
+            styles.brand
+          )}
         >
           <span
             className="text-[1.375rem] max-compact:text-lg"
@@ -50,11 +57,17 @@ export function Header({ site }: { site: SiteSettings }) {
 
         <HeaderNav items={navItems} shortcuts={site.navigation} />
 
-        <div data-reveal-block={after + 1} className="mr-2.5">
+        <div
+          data-reveal-block={after + 1}
+          className="mr-2.5 max-compact:hidden"
+        >
           <ThemeToggle />
         </div>
-        <div data-reveal-block={after + 2}>
+        <div data-reveal-block={after + 2} className="max-compact:hidden">
           <ContactMenu email={site.email} socialLinks={site.socialLinks} />
+        </div>
+        <div data-reveal-block={after + 1} className="compact:hidden">
+          <MobileMenu items={navItems} site={site} />
         </div>
       </Reveal>
     </Section.Root>

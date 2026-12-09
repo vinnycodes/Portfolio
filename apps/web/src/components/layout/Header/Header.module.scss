@@ -25,6 +25,16 @@
     height: var(--header-height);
   }
 
+  .brand {
+    display: flex;
+    gap: space(2);
+    align-items: center;
+
+    @include below($breakpoint-compact) {
+      gap: space(1.5);
+    }
+  }
+
   .accent {
     background: linear-gradient(
       90deg,
@@ -88,6 +98,11 @@
 
     @include below($breakpoint-layout) {
       display: none;
+    }
+
+    // Muted text is too faint on the link's highlight.
+    .link:is(:hover, [aria-current='location']) & {
+      color: var(--color-text);
     }
   }
 

@@ -13,13 +13,20 @@ import styles from './ContactMenu.module.scss';
 interface ContactMenuProps {
   email: string;
   socialLinks: readonly SocialLink[];
+  /** Opens in place instead of as a dropdown, for use inside a menu. */
+  inline?: boolean;
 }
 
 /**
  * "Let's work together" button revealing copy-email and social links.
- * Escape (returning focus to the button) or an outside click closes it.
+ * Escape (returning focus to the button) or an outside click closes it;
+ * `inline`, the menu around it handles both.
  */
-export function ContactMenu({ email, socialLinks }: ContactMenuProps) {
+export function ContactMenu({
+  email,
+  socialLinks,
+  inline = false,
+}: ContactMenuProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -28,7 +35,7 @@ export function ContactMenu({ email, socialLinks }: ContactMenuProps) {
   const panelId = useId();
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || inline) return;
     function onPointerDown(event: PointerEvent) {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     }
@@ -43,7 +50,7 @@ export function ContactMenu({ email, socialLinks }: ContactMenuProps) {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [open]);
+  }, [open, inline]);
 
   // Clear a pending reset if the menu unmounts first.
   useEffect(() => () => clearTimeout(resetTimer.current), []);
@@ -64,17 +71,22 @@ export function ContactMenu({ email, socialLinks }: ContactMenuProps) {
   }
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className={inline ? 'min-w-0 flex-1' : 'relative'}>
       <Button
         ref={triggerRef}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
+        className={cn(inline && 'h-11 w-full')}
       >
         Let’s work together
       </Button>
 
-      <div id={panelId} className={styles.panel} hidden={!open}>
+      <div
+        id={panelId}
+        className={inline ? 'mt-2 flex justify-center gap-1' : styles.panel}
+        hidden={!open}
+      >
         <div className={styles.copy}>
           <Button variant="ghost" aria-label="Copy email" onClick={copyEmail}>
             {copied ? <CheckIcon size={18} /> : <MailIcon />}

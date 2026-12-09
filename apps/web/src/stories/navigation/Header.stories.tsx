@@ -25,6 +25,29 @@ export const Narrow: Story = {
   },
 };
 
+/** The phone menu, open over a page so the glass has something behind it. */
+export const MobileMenuOpen: Story = {
+  ...Narrow,
+  decorators: [
+    (Story) => (
+      <>
+        <Story />
+        <p className="prtfo-h1 p-6">
+          <span className="text-violet">Background</span> you can still{' '}
+          <span className="text-pink">see</span>
+        </p>
+      </>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).queryByRole('button', {
+      name: 'Menu',
+    });
+    // Test runs ignore the viewport above, and wider screens have no menu.
+    if (button) await userEvent.click(button);
+  },
+};
+
 /** Opening the contact menu, then Escape closes it and restores focus. */
 export const ContactMenuOpen: Story = {
   play: async ({ canvasElement }) => {

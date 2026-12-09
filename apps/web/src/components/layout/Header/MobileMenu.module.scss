@@ -1,0 +1,98 @@
+// MobileMenu — the phone menu's frosted-glass panel, its open and close
+// animation, and the hamburger that turns into a cross (ADR 008).
+
+@use 'scss' as *;
+
+@layer components {
+  .icon {
+    display: grid;
+    gap: 5px;
+    width: 1.125rem;
+
+    span {
+      height: 2px;
+      border-radius: var(--radius-full);
+      background: currentColor;
+      transition:
+        transform 300ms var(--ease-standard),
+        opacity 200ms;
+    }
+  }
+
+  .root:has(.panel:popover-open) .icon span {
+    &:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+
+  .panel {
+    --glass-edge: rgb(255 255 255 / 55%);
+    --glass-shine: rgb(255 255 255 / 70%);
+
+    position: fixed;
+    inset: calc(
+        env(safe-area-inset-top, 0px) + var(--header-height) + #{space(2)}
+      )
+      space(3) auto;
+    width: auto;
+    margin: 0;
+    padding: space(2);
+    overflow: visible; // the "Copied email" tip hangs below the panel
+    border: var(--border-thin) solid var(--glass-edge);
+    border-radius: 1.75rem;
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--color-canvas) 52%, transparent),
+      color-mix(in srgb, var(--color-canvas) 40%, transparent)
+    );
+    // Bright top edge and a soft inner glow: light catching the glass.
+    box-shadow:
+      inset 0 1px 0 var(--glass-shine),
+      inset 0 0 1.5rem rgb(255 255 255 / 10%),
+      var(--shadow-popover);
+    color: var(--color-text);
+    backdrop-filter: blur(0.5rem) saturate(180%);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    transform-origin: top right;
+    // `allow-discrete` keeps the panel on screen until it has faded out.
+    transition:
+      opacity 250ms,
+      transform 350ms var(--ease-expressive),
+      display 350ms allow-discrete,
+      overlay 350ms allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+      transform: none;
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96);
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      background: var(--color-canvas);
+      backdrop-filter: none;
+    }
+
+    // Wider screens have the full header.
+    @include above($breakpoint-compact) {
+      display: none;
+    }
+  }
+
+  :global(:root[data-theme='dark']) .panel {
+    --glass-edge: rgb(255 255 255 / 16%);
+    --glass-shine: rgb(255 255 255 / 22%);
+  }
+}
