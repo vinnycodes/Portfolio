@@ -21,6 +21,7 @@
     "@prismicio/client": "latest",
     "@prismicio/next": "latest",
     "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
