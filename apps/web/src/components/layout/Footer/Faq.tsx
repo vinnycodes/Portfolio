@@ -46,7 +46,7 @@ export function Faq({ content }: { content: FaqContent }) {
       as="section"
       id="faq"
       aria-labelledby={titleId}
-      className="mt-24 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] gap-12 border-t border-border pt-14 max-layout:mt-16 max-layout:grid-cols-1 max-layout:gap-6"
+      className="mt-24 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] gap-12 border-t border-border pt-14 max-layout:mt-16 max-layout:grid-cols-[minmax(0,1fr)] max-layout:gap-6"
     >
       <div>
         <RevealText as="p" className="prtfo-eyebrow" base={0} step={1}>
@@ -73,7 +73,7 @@ export function Faq({ content }: { content: FaqContent }) {
       <div>
         <form
           data-reveal-block="3"
-          className="flex gap-2 rounded-full border border-border bg-surface-solid py-1.5 pr-1.5 pl-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus"
+          className="flex min-w-0 gap-2 rounded-full border border-border bg-surface-solid py-1.5 pr-1.5 pl-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus"
           onSubmit={(event) => {
             event.preventDefault();
             ask(draft);
