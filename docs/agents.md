@@ -75,6 +75,17 @@ Add tests with the first behavior that benefits from automated coverage. Next.js
 
 All new code must be typed. No `any` unless explicitly justified in a comment. Web types live in `apps/web/src/types/`; generated Prismic types live with the application that generates them unless they become genuinely shared.
 
+### Documentation comments
+
+Document new and changed code with JSDoc as you write it:
+
+- **Components, functions, hooks and exported constants** get a `/** … */` block saying what they do and why, with `@param` for props or arguments that aren't self-explanatory.
+- **Non-obvious internals** (helpers inside an effect, async ordering, cleanup flags, regexes, accessibility tricks such as `sr-only` + `aria-hidden` copies) get a JSDoc or block comment explaining the reason, not a restatement of the code.
+- **Props and type fields** get a one-line `/** … */` when their meaning or unit isn't obvious from the name.
+- **Link what the code depends on.** Use `{@link Name}` for components, functions and types in scope, and `@see path/from/src` for styles, scripts and other files (e.g. `@see styles/_reveal.scss`), so a reader can jump to the other half of the behavior.
+
+Write comments for a reader who hasn't seen the conversation that produced the code.
+
 ---
 
 ## Project Conventions
