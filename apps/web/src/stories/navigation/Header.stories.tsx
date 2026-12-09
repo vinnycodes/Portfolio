@@ -33,9 +33,9 @@ export const MobileMenuOpen: Story = {
       <>
         <Story />
         <p className="prtfo-h1 p-6">
-          <span className="text-violet">Background</span> you can still{' '}
-          <span className="text-pink">see</span>
+          <span className="text-violet">Background</span> you can still see
         </p>
+        <div aria-hidden="true" className="mx-6 h-24 bg-pink" />
       </>
     ),
   ],

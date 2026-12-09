@@ -107,6 +107,8 @@
   --color-night: #08080d;
   --color-violet: #7c5cff;
   --color-violet-soft: #a78bfa;
+  /* Dark enough for white text, which is too faint on violet. */
+  --color-violet-strong: #7050f0;
   --color-pink: #ff5fa2;
   --color-amber: #ffb347;
   --color-cyan: #3de0ff;

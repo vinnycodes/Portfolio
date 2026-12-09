@@ -116,7 +116,7 @@ export function AskPanel({
         />
         <button
           type="submit"
-          className="cursor-pointer rounded-media bg-violet px-3.5 text-white"
+          className="cursor-pointer rounded-media bg-violet-strong px-3.5 text-white"
         >
           Ask
         </button>
