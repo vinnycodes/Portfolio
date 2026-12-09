@@ -1,5 +1,7 @@
 // ThemeToggle — sun/moon cross-fade (design: #thm .ic). The icon shown
 // follows <html data-theme>, so the server render is already correct.
+// Also the particle canvas drawn by drizzle.ts, which fades in while the
+// toggle is hovered or focused.
 
 @use 'scss' as *;
 
@@ -11,6 +13,29 @@
       opacity 300ms;
 
     @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  // Above the sticky header and menus (design: z-index 55) so the burst
+  // isn't hidden behind them.
+  .drizzle {
+    position: fixed;
+    z-index: 55;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 500ms;
+
+    &[data-on] {
+      opacity: 1;
+    }
+
+    // A click burst shows at once; fading in would hide most of it.
+    &[data-burst] {
+      opacity: 1;
       transition: none;
     }
   }

@@ -59,3 +59,9 @@
   animation: none;
   mix-blend-mode: normal;
 }
+
+// Switching back to light, the old (dark) page shrinks into the toggle
+// instead, so it has to sit above the new one.
+:root[data-theme-transition='contract']::view-transition-old(root) {
+  z-index: 1;
+}
