@@ -214,11 +214,13 @@ export interface FaqEntry extends ReviewableContent {
   answer: string;
 }
 
-/** The footer FAQ: heading copy, answerable questions and a fallback. */
+/** The footer FAQ and chat window: heading copy, answerable questions and a fallback. */
 export interface FaqContent {
   eyebrow: string;
   title: string;
   intro: string;
+  /** The chat window's opening line. */
+  greeting: string;
   /** Reply to a typed question that matches no entry. */
   fallback: string;
   /** Answered questions; each is also offered as a suggestion. */

@@ -101,6 +101,15 @@ export function CheckIcon(props: IconProps) {
   );
 }
 
+/** Two sparkles, on the chat button. */
+export function SparkIcon(props: IconProps) {
+  return (
+    <Svg fill="currentColor" {...props}>
+      <path d="M12 2l2.2 6.3L20.5 10l-6.3 1.7L12 18l-2.2-6.3L3.5 10l6.3-1.7zM19 15l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1z" />
+    </Svg>
+  );
+}
+
 /** Map pin, before a location. */
 export function MapPinIcon(props: IconProps) {
   return (

@@ -4,6 +4,18 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-09 - Chat Button
+
+**What:** A floating chat button that flies into the footer FAQ as it scrolls into view, and back once it's off screen. Both hold one conversation (`components/ask/`).
+
+**Learnings:**
+
+- Fixed-position elements go in `CaseStudyProvider`'s `floating` prop, not in the page. Case-study transitions transform the page, and a transform carries its fixed descendants along.
+- The button returns only once the FAQ is fully off screen. The design returns it sooner, which wipes color over an answer someone may be reading.
+- The FAQ and chat window show the same answers, so only the FAQ is a live region; otherwise screen readers hear each one twice.
+
+**Pitfalls:** Playwright's `getByRole` finds elements inside `inert`. To test that something is out of reach, check that it can't take focus.
+
 ## 2026-12-09 - Case-Study Overlay
 
 **What:** Case-study pages, the overlay that opens them from a card, and the design's 11 page transitions. Decision: [ADR 009](decisions/009-case-study-overlay.md).

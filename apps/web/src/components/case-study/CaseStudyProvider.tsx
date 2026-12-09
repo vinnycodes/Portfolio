@@ -38,14 +38,18 @@ function lockScroll() {
  * Back all go back one, which plays the top transition in reverse.
  * Pressing Back or Forward mid-way turns the animation around.
  *
+ * @param floating - Fixed-position extras. They're kept out of the page,
+ *   which transitions move: a transform would carry fixed elements along.
  * @see {@link CaseStudyLink} for the links that open it.
  * @see {@link CaseStudyLayer} for each one on screen.
  */
 export function CaseStudyProvider({
   entries,
+  floating,
   children,
 }: {
   entries: readonly CaseStudyEntry[];
+  floating?: ReactNode;
   children: ReactNode;
 }) {
   /** Open case studies, bottom to top. */
@@ -164,6 +168,8 @@ export function CaseStudyProvider({
           onClosed={onClosed}
         />
       ))}
+      {/* Last, so it doesn't come between a layer and what it covers. */}
+      <div inert={isOpen}>{floating}</div>
     </CaseStudyContext>
   );
 }

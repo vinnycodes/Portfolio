@@ -1,0 +1,62 @@
+// AskChat — the button's entrance (design: #askb): it drops in from above
+// and bounces, then widens to show its label. Keyframes with an easing per
+// step can't be expressed as utilities (ADR 008).
+
+@use 'scss' as *;
+
+@layer components {
+  .label {
+    display: inline-block;
+    max-width: 10.625rem;
+    margin-left: 8px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  @include motion-enabled {
+    .button {
+      animation: ask-drop 1.1s cubic-bezier(0.45, 0, 0.9, 0.6) 0.5s both;
+    }
+
+    .label {
+      animation: ask-widen 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.75s backwards;
+    }
+  }
+
+  @keyframes ask-drop {
+    0% {
+      transform: translateY(-110vh);
+    }
+
+    52% {
+      transform: none;
+      animation-timing-function: ease-out;
+    }
+
+    66% {
+      transform: translateY(-34px);
+      animation-timing-function: ease-in;
+    }
+
+    78% {
+      transform: none;
+      animation-timing-function: ease-out;
+    }
+
+    87% {
+      transform: translateY(-10px);
+      animation-timing-function: ease-in;
+    }
+
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes ask-widen {
+    from {
+      max-width: 0;
+      margin-left: 0;
+    }
+  }
+}

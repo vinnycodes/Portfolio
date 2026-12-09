@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { AskChat } from '@/components/ask/AskChat';
+import { AskProvider } from '@/components/ask/AskProvider';
 import { CaseStudy } from '@/components/case-study/CaseStudy';
 import { CaseStudyProvider } from '@/components/case-study/CaseStudyProvider';
 import { Footer } from '@/components/layout/Footer';
@@ -8,8 +10,8 @@ import { getCaseStudies } from '@/data/case-studies';
 import { getPortfolioContent } from '@/data/portfolio';
 
 /**
- * The portfolio page's frame: header, footer, and the overlay its cards
- * open. Case studies render on the server and are handed to
+ * The portfolio page's frame: header, footer, the chat button, and the
+ * overlay its cards open. Case studies render on the server and are handed to
  * {@link CaseStudyProvider}, which shows one when its card is clicked.
  */
 export default async function SiteLayout({
@@ -21,20 +23,23 @@ export default async function SiteLayout({
   ]);
 
   return (
-    <CaseStudyProvider
-      entries={studies.map((study) => ({
-        href: study.href,
-        title: study.title,
-        transition: study.transition,
-        closeLabel: study.closeLabel,
-        content: <CaseStudy study={study} />,
-      }))}
-    >
-      <div className="min-h-svh">
-        <Header site={content.site} />
-        <main>{children}</main>
-        <Footer site={content.site} faq={content.faq} />
-      </div>
-    </CaseStudyProvider>
+    <AskProvider content={content.faq}>
+      <CaseStudyProvider
+        floating={<AskChat content={content.faq} />}
+        entries={studies.map((study) => ({
+          href: study.href,
+          title: study.title,
+          transition: study.transition,
+          closeLabel: study.closeLabel,
+          content: <CaseStudy study={study} />,
+        }))}
+      >
+        <div className="min-h-svh">
+          <Header site={content.site} />
+          <main>{children}</main>
+          <Footer site={content.site} faq={content.faq} />
+        </div>
+      </CaseStudyProvider>
+    </AskProvider>
   );
 }

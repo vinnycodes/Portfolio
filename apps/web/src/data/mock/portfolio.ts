@@ -365,8 +365,9 @@ export const mockPortfolioContent = {
     title: 'Ask about Vinny',
     intro:
       'Pick a question or ask your own. Every answer suggests the next one.',
+    greeting: 'Hi, I can answer questions about Vinny’s work and background.',
     fallback:
-      'I don’t have an answer for that yet. Use the contact links above to ask Vinny directly.',
+      'I don’t have an answer for that yet. Use the contact links to ask Vinny directly.',
     entries: [
       {
         status: 'mock',
