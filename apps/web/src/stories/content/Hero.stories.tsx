@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 
 import { Hero } from '@/components/sections/Hero';
 import { mockPortfolioContent } from '@/data/mock/portfolio';
@@ -32,18 +32,29 @@ export const WordSwap: Story = {
   },
 };
 
-/** Focusing the visitor count reveals the location list. */
+/**
+ * Opening the live row shows the rest of the viewers; each avatar is
+ * labelled with who is visiting, and sample viewers say they aren't real.
+ */
 export const VisitorsOpen: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const count = await canvas.findByText(/here today/i);
-    count.parentElement?.focus();
-    // The tooltip fades in (180ms), as in the design.
-    await waitFor(() => expect(canvas.getByRole('tooltip')).toBeVisible());
+    const avatars = () =>
+      canvas.getAllByRole('img', { name: /visiting from/i });
+    const toggle = await canvas.findByRole('button', {
+      name: /show more viewers/i,
+    });
+    await expect(avatars()).toHaveLength(5);
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(avatars()).toHaveLength(10);
+    await expect(
+      canvas.getByRole('img', { name: /meta ai bot.*not real traffic/i })
+    ).toBeInTheDocument();
   },
 };
 
-/** No recent visitors: the widget is omitted. */
+/** No viewers: the row is omitted. */
 export const NoVisitors: Story = { args: { visitors: [] } };
 
 export const LongContent: Story = {

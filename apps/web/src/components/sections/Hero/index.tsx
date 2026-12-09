@@ -19,7 +19,7 @@ interface HeroProps {
 /**
  * Opening section (design: .hero): `h1` with a swappable word, lede,
  * revealed on load (h1 word by word, then the rest),
- * location with local time, recent visitors, and the particle aura.
+ * location with local time, the live viewers row, and the particle aura.
  */
 export function Hero({ profile, site, visitors }: HeroProps) {
   const { headline } = profile;

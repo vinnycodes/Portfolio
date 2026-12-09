@@ -1,25 +1,52 @@
 import type { Visitor } from '@/types/content';
 
-const HOUR = 60 * 60 * 1000;
+type Sample = Omit<Visitor, 'id' | 'isExample'>;
+
+/** Sample viewers (design: EX, six picked from the example pool). */
+const samples: Sample[] = [
+  { kind: 'bot', source: 'facebook', countryCode: 'US', avatarSeed: 12_877 },
+  { kind: 'bot', source: 'meta', countryCode: 'US', avatarSeed: 90_455 },
+  { kind: 'person', source: 'chatgpt', countryCode: 'US', avatarSeed: 3_302 },
+  { kind: 'person', source: 'claude', countryCode: 'GB', avatarSeed: 66_019 },
+  { kind: 'person', countryCode: 'JP', avatarSeed: 24_571 },
+  { kind: 'person', countryCode: 'BR', avatarSeed: 81_946 },
+];
 
 /**
- * Stand-in for the visitor service: recent visits relative to `now`, the
- * first being the current viewer.
+ * Stand-in for the live viewer service: the current viewer and a few
+ * stand-ins for other live viewers, then sample viewers that pad the row.
+ * Samples are labelled as not real traffic and left out of the count.
+ *
+ * @see data/visitors.ts — the boundary the live service will replace
  */
-export function mockVisitors(now = Date.now()): Visitor[] {
-  const at = (hoursAgo: number) =>
-    new Date(now - hoursAgo * HOUR).toISOString();
+export function mockVisitors(): Visitor[] {
   return [
     {
-      id: 'v1',
-      location: 'Los Angeles, CA',
+      id: 'you',
+      kind: 'person',
       countryCode: 'US',
-      lastSeen: at(0),
+      avatarSeed: 41_207,
       isCurrent: true,
     },
-    { id: 'v2', location: 'London', countryCode: 'GB', lastSeen: at(0.4) },
-    { id: 'v3', location: 'Nairobi', countryCode: 'KE', lastSeen: at(3) },
-    { id: 'v4', location: 'Toronto, ON', countryCode: 'CA', lastSeen: at(9) },
-    { id: 'v5', location: 'Berlin', countryCode: 'DE', lastSeen: at(20) },
+    {
+      id: 'live-1',
+      kind: 'person',
+      source: 'linkedin',
+      countryCode: 'KE',
+      avatarSeed: 7_310,
+    },
+    { id: 'live-2', kind: 'person', countryCode: 'IT', avatarSeed: 58_114 },
+    {
+      id: 'live-3',
+      kind: 'bot',
+      source: 'google',
+      countryCode: 'US',
+      avatarSeed: 0,
+    },
+    ...samples.map((sample, index) => ({
+      ...sample,
+      id: `example-${index + 1}`,
+      isExample: true,
+    })),
   ];
 }

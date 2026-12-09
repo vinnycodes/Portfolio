@@ -207,15 +207,43 @@ export interface PortfolioContent {
   faq: FaqContent;
 }
 
-/** One visit in the last 24 hours, shown in the hero visitors widget. */
+/**
+ * Where a viewer came from: the crawler for bots, the referring app or
+ * site for people. Shown as that service's mark and name.
+ */
+export type VisitorSource =
+  | 'chatgpt'
+  | 'claude'
+  | 'facebook'
+  | 'google'
+  | 'grok'
+  | 'hn'
+  | 'linkedin'
+  | 'meta'
+  | 'slack'
+  | 'x';
+
+/**
+ * One viewer, shown as an avatar in the hero's live row.
+ * Deliberately coarse so live data can be shown without identifying
+ * anyone: country only, no city, time, IP or name for people.
+ */
 export interface Visitor {
+  /** Opaque id, stable for the visit; not derived from the visitor. */
   id: string;
-  /** City-level location, e.g. "Los Angeles, CA". */
-  location: string;
-  /** ISO 3166-1 alpha-2 code, e.g. "US". */
-  countryCode: string;
-  /** ISO timestamp of the most recent visit. */
-  lastSeen: string;
+  /** People get a face avatar; crawlers a bot avatar. */
+  kind: 'person' | 'bot';
+  /** Crawler or referrer; replaces the face with its mark when set. */
+  source?: VisitorSource;
+  /** ISO 3166-1 alpha-2 code, e.g. "US"; shown as a name and flag. */
+  countryCode?: string;
+  /** Random number picking the face drawing and tint; not an identifier. */
+  avatarSeed: number;
   /** The person viewing the page right now. */
   isCurrent?: boolean;
+  /**
+   * Sample viewer that pads a quiet row. Labelled as not real traffic
+   * and left out of the count.
+   */
+  isExample?: boolean;
 }

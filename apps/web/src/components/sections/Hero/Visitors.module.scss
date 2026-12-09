@@ -1,0 +1,182 @@
+// Live viewers row in the hero — only what Tailwind cannot say cleanly
+// (ADR 008): overlapping avatars, the wave and pulse keyframes, and the
+// hover card positioned from script (design: .vis, .vt, .vav, .vcard).
+
+@use 'scss' as *;
+
+@layer components {
+  // Live viewers row (design: .vis). Takes its own line in the meta row.
+  .visitors {
+    position: relative;
+    z-index: 16;
+    display: inline-flex;
+    flex: 0 0 100%;
+    order: 5;
+    align-items: center;
+    max-width: 100%;
+    height: 2.75rem;
+    margin-top: space(-1);
+    cursor: pointer;
+  }
+  // Expand/collapse button holding the live dot (design: .vt).
+  .toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.875rem;
+    height: 2.25rem;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline-width: 2px;
+      outline-offset: 2px;
+    }
+  }
+  .pulse {
+    display: block;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--radius-full);
+    background: var(--color-live);
+    box-shadow: 0 0 0 0 rgb(61 220 132 / 60%);
+    animation: pulse 2s infinite;
+  }
+  // Overlapping avatars (design: .vst, .vav).
+  .stack {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    height: 2.75rem;
+    padding-left: space(3);
+
+    li + li {
+      margin-left: -0.5625rem;
+    }
+  }
+  .avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.375rem;
+    height: 2.375rem;
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-canvas);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    svg {
+      display: block;
+      width: 1.875rem;
+      height: 1.875rem;
+      border-radius: var(--radius-full);
+    }
+
+    &:hover,
+    &:focus-visible {
+      z-index: 3;
+      outline: 0;
+      transform: translateY(-3px);
+    }
+  }
+  // Sample viewers get a dashed ring (design: .vav.ex).
+  .example {
+    border-style: dashed;
+  }
+  // The current viewer (design: .vav.me).
+  .me {
+    box-shadow: 0 0 0 2px rgb(124 92 255 / 50%);
+  }
+  // Extra avatars wave in/out one after another; --d is set per avatar
+  // (design: .vav.wv-in, .vav.wv-out).
+  .waveIn {
+    animation: wave-in 0.5s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
+    animation-delay: var(--d);
+  }
+  // The first avatars bob while the rest wave (design: .vav.wv).
+  .wave {
+    animation: wave 0.5s ease-in-out backwards;
+    animation-delay: var(--d);
+  }
+  .waveOut {
+    animation: wave-out 0.4s ease-in both;
+    animation-delay: var(--d);
+  }
+  // Who's behind the hovered avatar (design: .vcard); left set inline.
+  .card {
+    position: absolute;
+    z-index: 30;
+    bottom: calc(100% + #{space(3)});
+    width: max-content;
+    max-width: min(17.5rem, 80vw);
+    padding: space(3.5) space(4.5);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-canvas);
+    box-shadow: 0 18px 40px -16px rgb(0 0 0 / 35%);
+    color: var(--color-text);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+  }
+  .cardOn {
+    opacity: 1;
+    transform: none;
+  }
+  @keyframes wave-in {
+    0% {
+      opacity: 0;
+      transform: translateY(10px) scale(0.4);
+    }
+
+    55% {
+      opacity: 1;
+      transform: translateY(-10px) scale(1.08);
+    }
+
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes wave-out {
+    0% {
+      opacity: 1;
+      transform: none;
+    }
+
+    40% {
+      opacity: 1;
+      transform: translateY(-9px);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(8px) scale(0.4);
+    }
+  }
+  @keyframes wave {
+    0%,
+    100% {
+      transform: none;
+    }
+
+    45% {
+      transform: translateY(-9px);
+    }
+  }
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 7px rgb(61 220 132 / 0%);
+    }
+
+    100% {
+      box-shadow: 0 0 0 0 rgb(61 220 132 / 0%);
+    }
+  }
+}
