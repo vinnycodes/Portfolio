@@ -25,6 +25,8 @@ export interface CaseStudyEntry {
 
 /** One open case study. */
 export interface Layer {
+  /** Its own every time it opens, so reopening starts afresh. */
+  id: number;
   entry: CaseStudyEntry;
   /** Link that opened it, which gets focus back. */
   link: HTMLElement | null;
@@ -54,13 +56,13 @@ function elementBelow(panel: HTMLElement) {
  * @param onClosed - The closing animation has ended.
  */
 export function CaseStudyLayer({
-  layer: { entry, link, engine, closing },
+  layer: { id, entry, link, engine, closing },
   onClose,
   onClosed,
 }: {
   layer: Layer;
   onClose: () => void;
-  onClosed: (href: string) => void;
+  onClosed: (id: number) => void;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const coverRef = useRef<HTMLDivElement>(null);
@@ -97,14 +99,14 @@ export function CaseStudyLayer({
   useLayoutEffect(() => {
     if (closing) {
       void transition.current?.close().then((arrived) => {
-        if (arrived) onClosed(entry.href);
+        if (arrived) onClosed(id);
       });
     } else {
       void transition.current?.open().then((arrived) => {
         if (arrived) closeRef.current?.focus({ preventScroll: true });
       });
     }
-  }, [closing, engine, entry, link, onClosed]);
+  }, [closing, engine, entry, id, link, onClosed]);
 
   return (
     <>

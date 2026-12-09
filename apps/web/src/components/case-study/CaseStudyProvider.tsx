@@ -54,6 +54,17 @@ export function CaseStudyProvider({
 }) {
   /** Open case studies, bottom to top. */
   const [layers, setLayers] = useState<readonly Layer[]>([]);
+  /**
+   * The same list, without waiting for React to render it. Back, Forward
+   * and the end of an animation can land within one frame, and each must
+   * see what the last one did.
+   */
+  const latest = useRef<readonly Layer[]>([]);
+  const update = useCallback((next: readonly Layer[]) => {
+    latest.current = next;
+    setLayers(next);
+  }, []);
+  const nextId = useRef(0);
   /** Going back already; a second Escape must not go back twice. */
   const leaving = useRef(false);
 
@@ -70,12 +81,12 @@ export function CaseStudyProvider({
       }
       // Back may have been pressed while loading.
       if (location.pathname !== entry.href) return;
-      setLayers((previous) => [
-        ...previous.filter((layer) => layer.entry.href !== entry.href),
-        { entry, link, engine, closing: false },
+      update([
+        ...latest.current.filter((layer) => layer.entry.href !== entry.href),
+        { id: nextId.current++, entry, link, engine, closing: false },
       ]);
     },
-    []
+    [update]
   );
 
   const open = useCallback(
@@ -95,11 +106,15 @@ export function CaseStudyProvider({
     history.back();
   }, [layers]);
 
-  const onClosed = useCallback((href: string) => {
-    setLayers((previous) =>
-      previous.filter((layer) => layer.entry.href !== href)
-    );
-  }, []);
+  const onClosed = useCallback(
+    (id: number) => {
+      // Not if Forward has reopened it since.
+      update(
+        latest.current.filter((layer) => layer.id !== id || !layer.closing)
+      );
+    },
+    [update]
+  );
 
   const actions = useMemo(
     () => ({
@@ -118,7 +133,9 @@ export function CaseStudyProvider({
       leaving.current = false;
       const path = location.pathname;
       const entry = entries.find(({ href }) => href === path);
-      const index = layers.findIndex((layer) => layer.entry.href === path);
+      const index = latest.current.findIndex(
+        (layer) => layer.entry.href === path
+      );
       if (entry && index < 0) {
         const link = [
           ...document.querySelectorAll<HTMLElement>(
@@ -128,13 +145,13 @@ export function CaseStudyProvider({
         void show(entry, link ?? null);
         return;
       }
-      setLayers((previous) =>
-        previous.map((layer, i) => ({ ...layer, closing: i > index }))
+      update(
+        latest.current.map((layer, i) => ({ ...layer, closing: i > index }))
       );
     }
     addEventListener('popstate', onPopState);
     return () => removeEventListener('popstate', onPopState);
-  }, [entries, layers, show]);
+  }, [entries, show, update]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -162,7 +179,7 @@ export function CaseStudyProvider({
       <div>{children}</div>
       {layers.map((layer) => (
         <CaseStudyLayer
-          key={layer.entry.href}
+          key={layer.id}
           layer={layer}
           onClose={requestClose}
           onClosed={onClosed}

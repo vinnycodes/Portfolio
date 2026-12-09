@@ -168,11 +168,14 @@ export function createTransition({
   let from = new DOMRect();
   let to = new DOMRect();
   let tween: gsap.core.Tween | null = null;
+  /** The pieces are in place: after `setUp()`, until `clear()`. */
+  let drawn = false;
   /** Reports the current play's outcome; called once. */
   let finish: ((arrived: boolean) => void) | null = null;
 
   /** Removes everything the transition drew. */
   function clear() {
+    drawn = false;
     for (const element of [page, panel, cover]) {
       for (const style of STYLES) element.style[style] = '';
       element.style.backgroundColor = '';
@@ -188,6 +191,7 @@ export function createTransition({
 
   /** Measures both ends and builds the pieces. Nothing may be moved yet. */
   function setUp() {
+    drawn = true;
     // Without a card (Forward button, or it's gone) grow from the middle.
     from =
       start?.getBoundingClientRect() ??
@@ -274,7 +278,15 @@ export function createTransition({
   draw();
 
   return {
-    open: () => play(1, name === 'expand' ? EXPAND_SECONDS : OPEN_SECONDS),
+    open() {
+      // Reopened just as it finished closing, which hid it.
+      if (!drawn && state.progress === 0) {
+        panel.style.visibility = '';
+        setUp();
+        draw();
+      }
+      return play(1, name === 'expand' ? EXPAND_SECONDS : OPEN_SECONDS);
+    },
     close() {
       // Cleared on arrival, and the visitor may have scrolled or resized.
       if (!tween && state.progress === 1) {
