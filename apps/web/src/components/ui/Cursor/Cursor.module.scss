@@ -1,0 +1,53 @@
+// Cursor — the dot and the ring (design: .dot, .ring), shown only while
+// the script has set `data-cursor` on <html>.
+
+@use 'scss' as *;
+
+@layer components {
+  .cursor {
+    position: fixed;
+    z-index: 200; // above everything, case-study transitions included
+    top: 0;
+    left: 0;
+    display: none;
+    border-radius: var(--radius-full);
+    pointer-events: none;
+    // Centers it on the mouse; the script moves it with `transform`.
+    translate: -50% -50%;
+
+    :global([data-cursor]) & {
+      display: block;
+    }
+  }
+
+  // Inverts what's under it, so it shows on any color.
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-white);
+    mix-blend-mode: difference;
+
+    &[data-emoji] {
+      width: auto;
+      height: auto;
+      background: none;
+      mix-blend-mode: normal;
+    }
+  }
+
+  .ring {
+    width: 2.375rem;
+    height: 2.375rem;
+    border: 1.5px solid var(--color-violet-soft);
+    transition:
+      width 250ms,
+      height 250ms,
+      background-color 250ms;
+
+    &[data-link] {
+      width: 3.5rem;
+      height: 3.5rem;
+      background-color: rgb(167 139 250 / 18%);
+    }
+  }
+}

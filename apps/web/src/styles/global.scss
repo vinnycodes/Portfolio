@@ -35,6 +35,12 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  // The custom cursor is showing (components/ui/Cursor).
+  [data-cursor],
+  [data-cursor] * {
+    cursor: none !important;
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;

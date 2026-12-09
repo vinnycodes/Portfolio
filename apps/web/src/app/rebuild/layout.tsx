@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
+import { Cursor } from '@/components/ui/Cursor';
 import { InlineScript } from '@/components/ui/InlineScript';
 import { revealInitScript } from '@/lib/reveal';
 import { themeInitScript } from '@/lib/theme';
@@ -27,6 +28,7 @@ export default function RebuildLayout({
           and reveal targets start hidden instead of jumping. */}
       <InlineScript html={themeInitScript + revealInitScript} />
       {children}
+      <Cursor />
     </>
   );
 }
