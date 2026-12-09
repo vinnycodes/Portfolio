@@ -1,8 +1,10 @@
 // Pixel-art scenes from the design (.viz.px), converted from its inline
 // SVGs. Decorative: each renders aria-hidden. Animation lives in
-// PixelArt.module.scss and stops under reduced motion.
+// PixelArt.module.scss and stops under reduced motion. Each scene also
+// holds hover extras (design: .eg) that play while its card is hovered
+// or has focus inside it.
 
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 import type { PixelScene } from '@/types/content';
 
@@ -183,6 +185,54 @@ export function PeerToPeerScene() {
         height="2"
         fill="#ef7d57"
       />
+      {/* Hover: each browser says hi (design: .eg .bub). */}
+      <g className={styles.extra}>
+        <g className={styles.pop} style={{ '--d': '0s' } as CSSProperties}>
+          <rect x="13" y="16" width="16" height="9" fill="#f4f4f4" />
+          <rect x="20" y="25" width="2" height="2" fill="#f4f4f4" />
+          <text
+            x="21"
+            y="22.5"
+            fontFamily="Courier New,monospace"
+            fontWeight="700"
+            fontSize="5"
+            fill="#1a1c2c"
+            textAnchor="middle"
+          >
+            HI
+          </text>
+        </g>
+        <g className={styles.pop} style={{ '--d': '0.25s' } as CSSProperties}>
+          <rect x="72" y="16" width="16" height="9" fill="#f4f4f4" />
+          <rect x="79" y="25" width="2" height="2" fill="#f4f4f4" />
+          <text
+            x="80"
+            y="22.5"
+            fontFamily="Courier New,monospace"
+            fontWeight="700"
+            fontSize="5"
+            fill="#1a1c2c"
+            textAnchor="middle"
+          >
+            HI
+          </text>
+        </g>
+        <g className={styles.pop} style={{ '--d': '0.5s' } as CSSProperties}>
+          <rect x="131" y="16" width="16" height="9" fill="#f4f4f4" />
+          <rect x="138" y="25" width="2" height="2" fill="#f4f4f4" />
+          <text
+            x="139"
+            y="22.5"
+            fontFamily="Courier New,monospace"
+            fontWeight="700"
+            fontSize="5"
+            fill="#1a1c2c"
+            textAnchor="middle"
+          >
+            HI
+          </text>
+        </g>
+      </g>
       <text
         x="80"
         y="12"
@@ -357,6 +407,31 @@ export function RetrievalScene() {
         height="3"
         fill="#ffcd75"
       />
+      {/* Hover: the note is checked and the answer cited (design: .eg). */}
+      <g className={styles.extra}>
+        <g className={styles.pop} style={{ '--d': '0s' } as CSSProperties}>
+          <rect x="27" y="47" width="9" height="9" fill="#38b764" />
+          <rect x="27" y="47" width="9" height="1" fill="#a7f070" />
+          <rect x="29" y="52" width="1" height="1" fill="#f4f4f4" />
+          <rect x="30" y="53" width="1" height="1" fill="#f4f4f4" />
+          <rect x="31" y="52" width="1" height="1" fill="#f4f4f4" />
+          <rect x="32" y="51" width="1" height="1" fill="#f4f4f4" />
+          <rect x="33" y="50" width="1" height="1" fill="#f4f4f4" />
+        </g>
+        <g className={styles.pop} style={{ '--d': '0.3s' } as CSSProperties}>
+          <text
+            x="148"
+            y="31"
+            fontFamily="Courier New,monospace"
+            fontWeight="700"
+            fontSize="5"
+            fill="#ffcd75"
+            textAnchor="end"
+          >
+            [1] CITED
+          </text>
+        </g>
+      </g>
       <text
         x="80"
         y="12"
@@ -454,78 +529,145 @@ export function PipelineScene() {
       <rect x="144" y="70" width="8" height="1" fill="#3e2731" />
       <rect x="148" y="74" width="8" height="1" fill="#3e2731" />
       <rect x="0" y="66" width="160" height="1" fill="#ef7d57" />
-      <rect x="6" y="26" width="30" height="26" fill="#29366f" />
-      <rect x="6" y="26" width="30" height="24" fill="#3b5dc9" />
-      <rect x="6" y="26" width="30" height="2" fill="#73eff7" />
-      <rect x="6" y="26" width="2" height="24" fill="#73eff7" />
-      <rect x="34" y="28" width="2" height="22" fill="#29366f" />
-      <rect x="6" y="50" width="30" height="2" fill="#1a1c2c" />
-      <text
-        x="21"
-        y="42"
-        fontFamily="Courier New,monospace"
-        fontSize="6"
-        fontWeight="700"
-        fill="#f4f4f4"
-        textAnchor="middle"
-      >
-        CRON
-      </text>
-      <rect x="46" y="26" width="30" height="26" fill="#5d275d" />
-      <rect x="46" y="26" width="30" height="24" fill="#b13e53" />
-      <rect x="46" y="26" width="30" height="2" fill="#ef7d57" />
-      <rect x="46" y="26" width="2" height="24" fill="#ef7d57" />
-      <rect x="74" y="28" width="2" height="22" fill="#5d275d" />
-      <rect x="46" y="50" width="30" height="2" fill="#1a1c2c" />
-      <text
-        x="61"
-        y="42"
-        fontFamily="Courier New,monospace"
-        fontSize="6"
-        fontWeight="700"
-        fill="#f4f4f4"
-        textAnchor="middle"
-      >
-        HOOK
-      </text>
-      <rect x="86" y="26" width="30" height="26" fill="#b13e53" />
-      <rect x="86" y="26" width="30" height="24" fill="#ef7d57" />
-      <rect x="86" y="26" width="30" height="2" fill="#ffcd75" />
-      <rect x="86" y="26" width="2" height="24" fill="#ffcd75" />
-      <rect x="114" y="28" width="2" height="22" fill="#b13e53" />
-      <rect x="86" y="50" width="30" height="2" fill="#1a1c2c" />
-      <text
-        x="101"
-        y="42"
-        fontFamily="Courier New,monospace"
-        fontSize="6"
-        fontWeight="700"
-        fill="#f4f4f4"
-        textAnchor="middle"
-      >
-        BUILD
-      </text>
-      <rect x="126" y="26" width="30" height="26" fill="#3e2731" />
-      <rect x="126" y="26" width="30" height="24" fill="#38b764" />
-      <rect x="126" y="26" width="30" height="2" fill="#a7f070" />
-      <rect x="126" y="26" width="2" height="24" fill="#a7f070" />
-      <rect x="154" y="28" width="2" height="22" fill="#3e2731" />
-      <rect x="126" y="50" width="30" height="2" fill="#1a1c2c" />
-      <text
-        x="141"
-        y="42"
-        fontFamily="Courier New,monospace"
-        fontSize="6"
-        fontWeight="700"
-        fill="#f4f4f4"
-        textAnchor="middle"
-      >
-        LIVE
-      </text>
+      <g className={styles.hop} style={{ '--d': '0s' } as CSSProperties}>
+        <rect x="6" y="26" width="30" height="26" fill="#29366f" />
+        <rect x="6" y="26" width="30" height="24" fill="#3b5dc9" />
+        <rect x="6" y="26" width="30" height="2" fill="#73eff7" />
+        <rect x="6" y="26" width="2" height="24" fill="#73eff7" />
+        <rect x="34" y="28" width="2" height="22" fill="#29366f" />
+        <rect x="6" y="50" width="30" height="2" fill="#1a1c2c" />
+        <text
+          x="21"
+          y="42"
+          fontFamily="Courier New,monospace"
+          fontSize="6"
+          fontWeight="700"
+          fill="#f4f4f4"
+          textAnchor="middle"
+        >
+          CRON
+        </text>
+      </g>
+      <g className={styles.hop} style={{ '--d': '0.2s' } as CSSProperties}>
+        <rect x="46" y="26" width="30" height="26" fill="#5d275d" />
+        <rect x="46" y="26" width="30" height="24" fill="#b13e53" />
+        <rect x="46" y="26" width="30" height="2" fill="#ef7d57" />
+        <rect x="46" y="26" width="2" height="24" fill="#ef7d57" />
+        <rect x="74" y="28" width="2" height="22" fill="#5d275d" />
+        <rect x="46" y="50" width="30" height="2" fill="#1a1c2c" />
+        <text
+          x="61"
+          y="42"
+          fontFamily="Courier New,monospace"
+          fontSize="6"
+          fontWeight="700"
+          fill="#f4f4f4"
+          textAnchor="middle"
+        >
+          HOOK
+        </text>
+      </g>
+      <g className={styles.hop} style={{ '--d': '0.4s' } as CSSProperties}>
+        <rect x="86" y="26" width="30" height="26" fill="#b13e53" />
+        <rect x="86" y="26" width="30" height="24" fill="#ef7d57" />
+        <rect x="86" y="26" width="30" height="2" fill="#ffcd75" />
+        <rect x="86" y="26" width="2" height="24" fill="#ffcd75" />
+        <rect x="114" y="28" width="2" height="22" fill="#b13e53" />
+        <rect x="86" y="50" width="30" height="2" fill="#1a1c2c" />
+        <text
+          x="101"
+          y="42"
+          fontFamily="Courier New,monospace"
+          fontSize="6"
+          fontWeight="700"
+          fill="#f4f4f4"
+          textAnchor="middle"
+        >
+          BUILD
+        </text>
+      </g>
+      <g className={styles.hop} style={{ '--d': '0.6s' } as CSSProperties}>
+        <rect x="126" y="26" width="30" height="26" fill="#3e2731" />
+        <rect x="126" y="26" width="30" height="24" fill="#38b764" />
+        <rect x="126" y="26" width="30" height="2" fill="#a7f070" />
+        <rect x="126" y="26" width="2" height="24" fill="#a7f070" />
+        <rect x="154" y="28" width="2" height="22" fill="#3e2731" />
+        <rect x="126" y="50" width="30" height="2" fill="#1a1c2c" />
+        <text
+          x="141"
+          y="42"
+          fontFamily="Courier New,monospace"
+          fontSize="6"
+          fontWeight="700"
+          fill="#f4f4f4"
+          textAnchor="middle"
+        >
+          LIVE
+        </text>
+      </g>
       <g className={styles.coin}>
         <rect x="0" y="12" width="6" height="6" fill="#ffcd75" />
         <rect x="1" y="13" width="4" height="4" fill="#ef7d57" />
         <rect x="2" y="14" width="2" height="2" fill="#ffcd75" />
+        {/* Hover: a sparkle trail behind the coin (design: .sk). */}
+        <rect
+          className={styles.spark}
+          style={{ '--d': '0s' } as CSSProperties}
+          x="-3"
+          y="14"
+          width="1"
+          height="1"
+          fill="#f4f4f4"
+        />
+        <rect
+          className={styles.spark}
+          style={{ '--d': '0.15s' } as CSSProperties}
+          x="-6"
+          y="12"
+          width="2"
+          height="2"
+          fill="#ffcd75"
+        />
+        <rect
+          className={styles.spark}
+          style={{ '--d': '0.3s' } as CSSProperties}
+          x="-5"
+          y="17"
+          width="1"
+          height="1"
+          fill="#73eff7"
+        />
+        <rect
+          className={styles.spark}
+          style={{ '--d': '0.45s' } as CSSProperties}
+          x="-9"
+          y="15"
+          width="2"
+          height="2"
+          fill="#ffcd75"
+        />
+        <rect
+          className={styles.spark}
+          style={{ '--d': '0.6s' } as CSSProperties}
+          x="-12"
+          y="13"
+          width="1"
+          height="1"
+          fill="#f4f4f4"
+        />
+        <rect
+          className={styles.spark}
+          style={{ '--d': '0.75s' } as CSSProperties}
+          x="-13"
+          y="17"
+          width="1"
+          height="1"
+          fill="#73eff7"
+        />
+        <g className={styles.spark} style={{ '--d': '0.2s' } as CSSProperties}>
+          <rect x="-8" y="10" width="1" height="3" fill="#f4f4f4" />
+          <rect x="-9" y="11" width="3" height="1" fill="#f4f4f4" />
+        </g>
       </g>
       <text
         x="80"
@@ -538,6 +680,149 @@ export function PipelineScene() {
       >
         PUSH TO PROD 1UP
       </text>
+      {/* Hover: LIVE flashes and pops confetti and a 1UP (design: .eg). */}
+      <g className={styles.extra}>
+        <rect
+          className={styles.flash}
+          x="126"
+          y="26"
+          width="30"
+          height="24"
+          fill="#f4f4f4"
+        />
+        <rect
+          className={styles.confetti}
+          style={
+            {
+              '--x': '-16px',
+              '--y': '-18px',
+              animationDelay: '0s',
+            } as CSSProperties
+          }
+          x="140"
+          y="28"
+          width="2"
+          height="2"
+          fill="#ffcd75"
+        />
+        <rect
+          className={styles.confetti}
+          style={
+            {
+              '--x': '-8px',
+              '--y': '-24px',
+              animationDelay: '0.05s',
+            } as CSSProperties
+          }
+          x="140"
+          y="28"
+          width="2"
+          height="2"
+          fill="#ef7d57"
+        />
+        <rect
+          className={styles.confetti}
+          style={
+            {
+              '--x': '0px',
+              '--y': '-26px',
+              animationDelay: '0.1s',
+            } as CSSProperties
+          }
+          x="140"
+          y="28"
+          width="2"
+          height="2"
+          fill="#73eff7"
+        />
+        <rect
+          className={styles.confetti}
+          style={
+            {
+              '--x': '8px',
+              '--y': '-24px',
+              animationDelay: '0.15s',
+            } as CSSProperties
+          }
+          x="140"
+          y="28"
+          width="2"
+          height="2"
+          fill="#a7f070"
+        />
+        <rect
+          className={styles.confetti}
+          style={
+            {
+              '--x': '16px',
+              '--y': '-18px',
+              animationDelay: '0.2s',
+            } as CSSProperties
+          }
+          x="140"
+          y="28"
+          width="2"
+          height="2"
+          fill="#f4f4f4"
+        />
+        <rect
+          className={styles.confetti}
+          style={
+            {
+              '--x': '-22px',
+              '--y': '-8px',
+              animationDelay: '0.25s',
+            } as CSSProperties
+          }
+          x="140"
+          y="28"
+          width="2"
+          height="2"
+          fill="#ff5fa2"
+        />
+        <rect
+          className={styles.confetti}
+          style={
+            {
+              '--x': '22px',
+              '--y': '-8px',
+              animationDelay: '0.3s',
+            } as CSSProperties
+          }
+          x="140"
+          y="28"
+          width="2"
+          height="2"
+          fill="#41a6f6"
+        />
+        <rect
+          className={styles.confetti}
+          style={
+            {
+              '--x': '4px',
+              '--y': '-14px',
+              animationDelay: '0.35s',
+            } as CSSProperties
+          }
+          x="140"
+          y="28"
+          width="2"
+          height="2"
+          fill="#ffcd75"
+        />
+        <text
+          className={styles.up}
+          x="141"
+          y="25"
+          fontFamily="Courier New,monospace"
+          fontWeight="700"
+          fontSize="5"
+          fill="#a7f070"
+          textAnchor="middle"
+        >
+          +1UP
+        </text>
+      </g>
     </Frame>
   );
 }
