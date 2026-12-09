@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import { Reveal } from '@/components/ui/Reveal';
 import { RevealText } from '@/components/ui/RevealText';
@@ -17,12 +17,25 @@ interface Answered {
  * the answer is added to the top of the log. Answers come from typed
  * content; a question that matches no entry gets the fallback reply.
  * The suggestions stay the same after each answer, as in the design.
+ * The FAQ ends the page, so a new answer would land off screen: the log
+ * keeps room for one, and scrolls it into view when that isn't enough.
  * The block reveals when it scrolls into view (design: #faq .si/.rv).
  */
 export function Faq({ content }: { content: FaqContent }) {
   const titleId = useId();
   const [draft, setDraft] = useState('');
   const [log, setLog] = useState<readonly Answered[]>([]);
+  const logRef = useRef<HTMLDivElement>(null);
+
+  // `nearest` does nothing when the whole answer is already visible.
+  useEffect(() => {
+    if (!log.length) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    logRef.current?.firstElementChild?.scrollIntoView({
+      block: 'nearest',
+      behavior: still ? 'auto' : 'smooth',
+    });
+  }, [log]);
 
   function ask(raw: string) {
     const question = raw.trim();
@@ -111,11 +124,16 @@ export function Faq({ content }: { content: FaqContent }) {
             </li>
           ))}
         </ul>
-        <div data-reveal-block="7" aria-live="polite">
+        <div
+          ref={logRef}
+          data-reveal-block="7"
+          aria-live="polite"
+          className="min-h-38"
+        >
           {log.map((item) => (
             <div
               key={item.id}
-              className="animate-enter border-t border-border py-5.5"
+              className="animate-enter scroll-mb-6 border-t border-border py-5.5"
             >
               <p className="prtfo-question mb-2">{item.question}</p>
               <p className="leading-[1.6] whitespace-pre-wrap text-text-muted">

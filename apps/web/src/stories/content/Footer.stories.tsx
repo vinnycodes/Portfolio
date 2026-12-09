@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Footer } from '@/components/layout/Footer';
 import { mockPortfolioContent } from '@/data/mock/portfolio';
@@ -26,7 +26,9 @@ export const SuggestionAnswered: Story = {
     await userEvent.click(
       canvas.getByRole('button', { name: entries[0].question })
     );
-    await expect(await canvas.findByText(entries[0].answer)).toBeVisible();
+    // Answers fade in.
+    const answer = await canvas.findByText(entries[0].answer);
+    await waitFor(() => expect(answer).toBeVisible());
   },
 };
 
@@ -38,7 +40,8 @@ export const TypedQuestion: Story = {
     await userEvent.type(input, entries[1].question.toUpperCase());
     await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await userEvent.type(input, 'Do you like coffee?{Enter}');
-    await expect(await canvas.findByText(fallback)).toBeVisible();
+    const answer = await canvas.findByText(fallback);
+    await waitFor(() => expect(answer).toBeVisible());
     await expect(canvas.getByText(entries[1].answer)).toBeVisible();
     await expect(input).toHaveValue('');
   },
