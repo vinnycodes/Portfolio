@@ -19,6 +19,13 @@
     background: var(--color-canvas);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
+    // Nav links glide to their section (keyboard shortcuts already do) and
+    // stop below the sticky header (design: html, 76px). Reduced motion
+    // turns the glide off below.
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(
+      env(safe-area-inset-top, 0px) + var(--header-height) + 0.75rem
+    );
   }
 
   body {
