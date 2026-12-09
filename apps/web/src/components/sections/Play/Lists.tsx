@@ -1,7 +1,7 @@
 import { CaseStudyLink } from '@/components/case-study/CaseStudyLink';
 import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/cn';
-import { READING_HREF } from '@/lib/routes';
+import { READING_HREF, bookHref } from '@/lib/routes';
 import type { InspirationGroup, ReadingItem } from '@/types/content';
 
 import styles from './Play.module.scss';
@@ -17,7 +17,7 @@ const item = 'border-b border-border py-2.75 text-base';
 /**
  * Link lists and the "Current reads" card under the side projects
  * (design: .lists, .rd). The whole reads card opens the reading notes;
- * book links sit above that link and go to the book.
+ * each book sits above that link and opens its own.
  */
 export function Lists({ inspiration, reading }: ListsProps) {
   return (
@@ -54,15 +54,19 @@ export function Lists({ inspiration, reading }: ListsProps) {
           {reading.map((book) => (
             <li
               key={book.title}
-              className={cn(item, 'after:font-symbol', styles.read)}
-            >
-              {book.href ? (
-                <a href={book.href} className="relative z-2">
-                  {book.title}
-                </a>
-              ) : (
-                book.title
+              data-study-card
+              className={cn(
+                item,
+                'relative z-2 after:font-symbol',
+                styles.read
               )}
+            >
+              <CaseStudyLink
+                href={bookHref(book.slug)}
+                className="before:absolute before:inset-0"
+              >
+                {book.title}
+              </CaseStudyLink>
             </li>
           ))}
         </ul>

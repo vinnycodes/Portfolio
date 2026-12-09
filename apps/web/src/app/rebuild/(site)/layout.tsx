@@ -26,6 +26,7 @@ export default async function SiteLayout({
         href: study.href,
         title: study.title,
         transition: study.transition,
+        closeLabel: study.closeLabel,
         content: <CaseStudy study={study} />,
       }))}
     >

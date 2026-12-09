@@ -10,29 +10,13 @@ import {
 } from 'react';
 import type { ReactNode } from 'react';
 
-import { buttonClasses } from '@/components/ui/Button';
-import { cn } from '@/lib/cn';
-import type { CaseStudyTransition } from '@/types/content';
-
+import { CaseStudyLayer } from './CaseStudyLayer';
+import type { CaseStudyEntry, Layer } from './CaseStudyLayer';
 import { CaseStudyContext } from './CaseStudyLink';
-import styles from './CaseStudyProvider.module.scss';
-import type { Transition } from './engine';
 
-type Engine = typeof import('./engine');
-
-/** A case study the overlay can show. */
-export interface CaseStudyEntry {
-  href: string;
-  title: string;
-  transition: CaseStudyTransition;
-  /** Rendered on the server; only mounted while open. */
-  content: ReactNode;
-}
-
-interface Active {
-  entry: CaseStudyEntry;
-  /** Link that opened it, which gets focus back. */
-  link: HTMLElement | null;
+/** Loads the animation code. The browser keeps it after the first time. */
+function loadEngine() {
+  return import('./engine');
 }
 
 /** Stops the page scrolling, without it shifting as the scrollbar goes. */
@@ -48,16 +32,14 @@ function lockScroll() {
 }
 
 /**
- * Opens case studies over the page (design: #cx). The address bar is the
+ * Opens case studies over the page (design: #cx, #cb). They stack, so a
+ * book's notes can open over the reading list. The address bar is the
  * source of truth: opening adds a history entry, and Close, Escape and
- * Back all go back one, which plays the transition in reverse. Pressing
- * Back or Forward mid-way turns the animation around.
- *
- * While open, the page behind is inert (so Tab stays in the case study)
- * and doesn't scroll; closing returns focus to the link.
+ * Back all go back one, which plays the top transition in reverse.
+ * Pressing Back or Forward mid-way turns the animation around.
  *
  * @see {@link CaseStudyLink} for the links that open it.
- * @see components/case-study/engine.ts for the animation.
+ * @see {@link CaseStudyLayer} for each one on screen.
  */
 export function CaseStudyProvider({
   entries,
@@ -66,31 +48,17 @@ export function CaseStudyProvider({
   entries: readonly CaseStudyEntry[];
   children: ReactNode;
 }) {
-  const [active, setActive] = useState<Active | null>(null);
-  const pageRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const coverRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const engine = useRef<Engine | null>(null);
-  const transition = useRef<Transition | null>(null);
+  /** Open case studies, bottom to top. */
+  const [layers, setLayers] = useState<readonly Layer[]>([]);
   /** Going back already; a second Escape must not go back twice. */
   const leaving = useRef(false);
 
-  const load = useCallback(async () => {
-    engine.current ??= await import('./engine');
-  }, []);
-
-  /** Plays the transition open, then moves focus into the case study. */
-  const playOpen = useCallback(async () => {
-    const arrived = await transition.current?.open();
-    if (arrived) closeRef.current?.focus({ preventScroll: true });
-  }, []);
-
-  /** Shows the case study at the current address, or none. */
+  /** Adds the case study at the current address on top. */
   const show = useCallback(
     async (entry: CaseStudyEntry, link: HTMLElement | null) => {
+      let engine;
       try {
-        await load();
+        engine = await loadEngine();
       } catch {
         // Couldn't load the animation: go to the page itself.
         location.assign(entry.href);
@@ -98,10 +66,12 @@ export function CaseStudyProvider({
       }
       // Back may have been pressed while loading.
       if (location.pathname !== entry.href) return;
-      leaving.current = false;
-      setActive({ entry, link });
+      setLayers((previous) => [
+        ...previous.filter((layer) => layer.entry.href !== entry.href),
+        { entry, link, engine, closing: false },
+      ]);
     },
-    [load]
+    []
   );
 
   const open = useCallback(
@@ -116,9 +86,15 @@ export function CaseStudyProvider({
   );
 
   const requestClose = useCallback(() => {
-    if (leaving.current) return;
+    if (leaving.current || !layers.length || layers.at(-1)?.closing) return;
     leaving.current = true;
     history.back();
+  }, [layers]);
+
+  const onClosed = useCallback((href: string) => {
+    setLayers((previous) =>
+      previous.filter((layer) => layer.entry.href !== href)
+    );
   }, []);
 
   const actions = useMemo(
@@ -126,113 +102,68 @@ export function CaseStudyProvider({
       open,
       preload() {
         // A failure here is retried, and handled, on click.
-        load().catch(() => {});
+        loadEngine().catch(() => {});
       },
     }),
-    [open, load]
+    [open]
   );
 
-  // Back and Forward.
+  // Back and Forward: keep what's open up to the current address.
   useEffect(() => {
-    async function onPopState() {
-      const entry = entries.find(({ href }) => href === location.pathname);
-      if (entry && entry.href === active?.entry.href) {
-        leaving.current = false;
-        void playOpen();
-      } else if (entry) {
-        const link = document.querySelector<HTMLElement>(
-          `[data-study-href="${entry.href}"]`
-        );
-        void show(entry, link);
-      } else if (active) {
-        leaving.current = true;
-        const closed = await transition.current?.close();
-        if (closed !== false) setActive(null);
+    function onPopState() {
+      leaving.current = false;
+      const path = location.pathname;
+      const entry = entries.find(({ href }) => href === path);
+      const index = layers.findIndex((layer) => layer.entry.href === path);
+      if (entry && index < 0) {
+        const link = [
+          ...document.querySelectorAll<HTMLElement>(
+            `[data-study-href="${path}"]`
+          ),
+        ].at(-1);
+        void show(entry, link ?? null);
+        return;
       }
+      setLayers((previous) =>
+        previous.map((layer, i) => ({ ...layer, closing: i > index }))
+      );
     }
     addEventListener('popstate', onPopState);
     return () => removeEventListener('popstate', onPopState);
-  }, [active, entries, show, playOpen]);
+  }, [entries, layers, show]);
 
   useEffect(() => {
-    if (!active) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') requestClose();
     }
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [active, requestClose]);
+  }, [requestClose]);
 
-  // Layout effect: the panel must be placed before it's first painted.
-  useLayoutEffect(() => {
-    const page = pageRef.current;
-    const panel = panelRef.current;
-    const cover = coverRef.current;
-    if (!active || !engine.current || !page || !panel || !cover) return;
+  const isOpen = layers.length > 0;
+  useLayoutEffect(() => (isOpen ? lockScroll() : undefined), [isOpen]);
 
-    const { entry, link } = active;
-    const pageTitle = document.title;
-    document.title = `${entry.title} · Vinny Nyamu`;
-    page.inert = true;
-    const unlockScroll = lockScroll();
-    const current = engine.current.createTransition({
-      page,
-      panel,
-      cover,
-      card: link?.closest<HTMLElement>('[data-study-card]') ?? null,
-      name: entry.transition,
-      title: entry.title,
-    });
-    transition.current = current;
-    void playOpen();
-
+  const title = layers.findLast((layer) => !layer.closing)?.entry.title;
+  useEffect(() => {
+    if (!title) return;
+    const previous = document.title;
+    document.title = `${title} · Vinny Nyamu`;
     return () => {
-      current.destroy();
-      transition.current = null;
-      leaving.current = false;
-      unlockScroll();
-      page.inert = false;
-      document.title = pageTitle;
-      link?.focus({ preventScroll: true });
+      document.title = previous;
     };
-  }, [active, playOpen]);
+  }, [title]);
 
   return (
     <CaseStudyContext value={actions}>
-      <div ref={pageRef}>{children}</div>
-      {active ? (
-        <>
-          <div
-            key={active.entry.href}
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={active.entry.title}
-            className={cn('fixed inset-0 z-90 bg-canvas', styles.panel)}
-          >
-            <div className="absolute inset-0 overflow-auto overscroll-contain">
-              {active.entry.content}
-            </div>
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={requestClose}
-              className={cn(
-                buttonClasses('pill'),
-                'absolute top-4.5 right-5.5 z-3 bg-canvas',
-                styles.close
-              )}
-            >
-              Close
-            </button>
-          </div>
-          <div
-            ref={coverRef}
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-110 overflow-hidden"
-          />
-        </>
-      ) : null}
+      <div>{children}</div>
+      {layers.map((layer) => (
+        <CaseStudyLayer
+          key={layer.entry.href}
+          layer={layer}
+          onClose={requestClose}
+          onClosed={onClosed}
+        />
+      ))}
     </CaseStudyContext>
   );
 }

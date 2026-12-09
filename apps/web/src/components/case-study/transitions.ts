@@ -14,7 +14,7 @@ import type { CaseStudyTransition } from '@/types/content';
 
 /** The pieces a transition moves. */
 export interface Stage {
-  /** The portfolio page. */
+  /** What it opens over: the portfolio page, or another case study. */
   page: HTMLElement;
   /** The case study, filling the viewport above the page. */
   panel: HTMLElement;
@@ -22,6 +22,8 @@ export interface Stage {
   cover: HTMLElement;
   /** Center of the flying image, in viewport px; updated every frame. */
   origin: { x: number; y: number };
+  /** Where it opens from: the card or its image, in viewport px. */
+  from: DOMRect;
   title: string;
 }
 
@@ -91,6 +93,31 @@ export const transitions: Record<
   CaseStudyTransition,
   (stage: Stage) => Render
 > = {
+  /** The card itself grows to fill the screen (design: #cb). */
+  expand({ panel, cover, from }) {
+    // The case study is the page's color, so it needs an edge to be seen.
+    // Drawn separately, since clipping the panel would clip its border.
+    const edge = document.createElement('div');
+    edge.className = 'absolute border border-border';
+    cover.append(edge);
+    return (p) => {
+      const remaining = 1 - ease(p);
+      const inset = [
+        from.top,
+        innerWidth - from.right,
+        innerHeight - from.bottom,
+        from.left,
+      ]
+        .map((side) => `${side * remaining}px`)
+        .join(' ');
+      const radius = `${18 * remaining}px`;
+      panel.style.clipPath = `inset(${inset} round ${radius})`;
+      edge.style.inset = inset;
+      edge.style.borderRadius = radius;
+      showOnceStarted(panel, p);
+    };
+  },
+
   /** A gradient panel rises over the page, then lifts off. */
   curtain({ panel, cover }) {
     const [strip] = addStrips(cover, 1, 'y');

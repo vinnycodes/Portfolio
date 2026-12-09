@@ -6,6 +6,12 @@ const dialog = (page: Page, name: string) =>
 const vinnyCodes = (page: Page) =>
   page.getByRole('link', { name: /View case study.*VinnyCodes/ });
 
+/** Clicks the reads card's corner: its middle is covered by the books. */
+const openReads = (page: Page) =>
+  page
+    .getByRole('link', { name: 'Open all reading notes' })
+    .click({ position: { x: 12, y: 12 } });
+
 /** The overlay has finished opening: focus lands on its Close button. */
 async function expectOpen(page: Page, name: string) {
   await expect(dialog(page, name)).toBeVisible();
@@ -94,7 +100,7 @@ test.describe('case studies', () => {
   });
 
   test('survives a resize', async ({ page }) => {
-    await page.getByRole('link', { name: 'Open all reading notes' }).click();
+    await openReads(page);
     await expectOpen(page, 'Current reads');
     await page.setViewportSize({ width: 500, height: 800 });
     const box = await dialog(page, 'Current reads').boundingBox();
@@ -102,6 +108,63 @@ test.describe('case studies', () => {
     await page.keyboard.press('Escape');
     await expect(dialog(page, 'Current reads')).toHaveCount(0);
   });
+});
+
+test('book notes open over the reads, and Escape closes one at a time', async ({
+  page,
+}) => {
+  await page.goto('/rebuild');
+  await page.waitForLoadState('networkidle');
+  await openReads(page);
+  await expectOpen(page, 'Current reads');
+
+  const book = dialog(page, 'Current reads').getByRole('link', {
+    name: 'Atomic Habits',
+  });
+  await book.click();
+  const notes = dialog(page, 'Atomic Habits');
+  await expect(notes.getByRole('button', { name: 'Back' })).toBeFocused();
+  await expect(page).toHaveURL('/rebuild/reading/atomic-habits');
+
+  // The second press lands while it's still closing.
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await expect(book).toBeFocused();
+  await expect(page).toHaveURL('/rebuild/reading');
+
+  await page.keyboard.press('Escape');
+  await expect(dialog(page, 'Current reads')).toHaveCount(0);
+  await expect(page).toHaveURL('/rebuild');
+  expect(
+    await page.evaluate(() => ({
+      overflow: document.documentElement.style.overflow,
+      inert: document.querySelectorAll('[inert]').length,
+    }))
+  ).toEqual({ overflow: '', inert: 0 });
+});
+
+test('a book in the list opens its notes and Back returns to it', async ({
+  page,
+}) => {
+  await page.goto('/rebuild');
+  await page.waitForLoadState('networkidle');
+  const book = page.getByRole('link', { name: 'Atomic Habits' });
+  await book.click();
+  await dialog(page, 'Atomic Habits')
+    .getByRole('button', { name: 'Back' })
+    .click();
+  await expect(book).toBeFocused();
+  await expect(page).toHaveURL('/rebuild');
+});
+
+test('a new FAQ answer is on screen', async ({ page }) => {
+  await page.goto('/rebuild');
+  await page.waitForLoadState('networkidle');
+  const answer = page.locator('#faq [aria-live] > div').first();
+  for (const question of await page.locator('#faq ul button').all()) {
+    await question.click();
+    await expect(answer).toBeInViewport({ ratio: 1 });
+  }
 });
 
 test('a case study has its own page, kept out of search', async ({ page }) => {

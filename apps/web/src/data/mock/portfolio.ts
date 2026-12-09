@@ -26,6 +26,15 @@ const draftCaseStudy: readonly CaseStudySection[] = [
   },
 ];
 
+/** Placeholder book notes, as in the design, until each is written. */
+const draftBookNotes = {
+  status: 'mock',
+  note: 'What it is about, in a sentence.',
+  why: 'Add what drew you to it and where you were in life.',
+  lessons: ['First lesson', 'Second lesson', 'Third lesson'],
+  applying: 'Add one concrete thing you changed.',
+} as const;
+
 export const mockPortfolioContent = {
   site: {
     status: 'mock',
@@ -303,13 +312,22 @@ export const mockPortfolioContent = {
   ],
   reading: [
     {
-      status: 'mock',
+      ...draftBookNotes,
+      slug: 'atomic-habits',
       title: 'Atomic Habits',
       author: 'James Clear',
       href: 'https://jamesclear.com/atomic-habits',
     },
-    { status: 'mock', title: 'Why Should White Guys Have All the Fun?' },
-    { status: 'mock', title: 'Save Nothing for the Next Life' },
+    {
+      ...draftBookNotes,
+      slug: 'why-should-white-guys-have-all-the-fun',
+      title: 'Why Should White Guys Have All the Fun?',
+    },
+    {
+      ...draftBookNotes,
+      slug: 'save-nothing-for-the-next-life',
+      title: 'Save Nothing for the Next Life',
+    },
   ],
   inspiration: [
     {

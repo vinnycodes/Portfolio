@@ -1,6 +1,6 @@
 import { cache } from 'react';
 
-import { READING_HREF, workHref } from '@/lib/routes';
+import { READING_HREF, bookHref, workHref } from '@/lib/routes';
 import type {
   CaseStudySection,
   CaseStudyTransition,
@@ -14,8 +14,8 @@ import type {
 import { getPortfolioContent } from './portfolio';
 
 /**
- * One case study, whatever it came from (project, side project or the
- * reading list), ready for components/case-study/CaseStudy.tsx.
+ * One case study, whatever it came from (project, side project, book or
+ * the reading list), ready for components/case-study/CaseStudy.tsx.
  */
 export interface CaseStudyContent {
   /** Its own page, and the address shown while the overlay is open. */
@@ -36,6 +36,10 @@ export interface CaseStudyContent {
   gallery: readonly ProjectImage[];
   /** Books with notes; the reading list only. */
   books?: readonly ReadingItem[];
+  /** Somewhere to read more, after the intro; books only. */
+  moreHref?: string;
+  /** The overlay's close button. Defaults to "Close". */
+  closeLabel?: string;
 }
 
 /** Used by cards that don't choose one (design: DEF). */
@@ -76,9 +80,34 @@ export function toCaseStudies(content: PortfolioContent): CaseStudyContent[] {
     })
   );
 
+  const books = content.reading.map((book): CaseStudyContent => ({
+    href: bookHref(book.slug),
+    transition: 'expand',
+    eyebrow: 'Book notes',
+    title: book.title,
+    intro: book.author ? `By ${book.author}. ${book.note}` : book.note,
+    moreHref: book.href,
+    sections: [
+      {
+        type: 'narrative',
+        heading: 'Why I picked it up',
+        body: [book.why],
+      },
+      { type: 'list', heading: 'Key lessons', items: book.lessons },
+      {
+        type: 'narrative',
+        heading: 'How I am applying it',
+        body: [book.applying],
+      },
+    ],
+    gallery: [],
+    closeLabel: 'Back',
+  }));
+
   return [
     ...projects,
     ...sideProjects,
+    ...books,
     {
       href: READING_HREF,
       transition: 'slide-over',

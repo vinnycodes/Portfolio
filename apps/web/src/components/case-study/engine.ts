@@ -16,6 +16,8 @@ import type { Render } from './transitions';
 /** Seconds for the whole way there and back (design: 1600 and 1300ms). */
 const OPEN_SECONDS = 1.6;
 const CLOSE_SECONDS = 1.3;
+/** The design opens book notes faster than it turns pages. */
+const EXPAND_SECONDS = 0.6;
 /** Either way, under reduced motion. */
 const FADE_SECONDS = 0.2;
 /** Progress at which the text starts to rise. */
@@ -199,6 +201,7 @@ export function createTransition({
       panel,
       cover,
       origin,
+      from,
       title,
     });
     if (target && media) {
@@ -271,14 +274,14 @@ export function createTransition({
   draw();
 
   return {
-    open: () => play(1, OPEN_SECONDS),
+    open: () => play(1, name === 'expand' ? EXPAND_SECONDS : OPEN_SECONDS),
     close() {
       // Cleared on arrival, and the visitor may have scrolled or resized.
       if (!tween && state.progress === 1) {
         setUp();
         draw();
       }
-      return play(0, CLOSE_SECONDS);
+      return play(0, name === 'expand' ? EXPAND_SECONDS : CLOSE_SECONDS);
     },
     destroy() {
       tween?.kill();

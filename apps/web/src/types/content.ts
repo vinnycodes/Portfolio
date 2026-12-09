@@ -85,6 +85,11 @@ export type CaseStudySection =
       body: readonly string[];
     }
   | {
+      type: 'list';
+      heading: string;
+      items: readonly string[];
+    }
+  | {
       type: 'metrics';
       heading: string;
       items: readonly { label: string; value: string }[];
@@ -97,7 +102,8 @@ export type CaseStudySection =
 
 /**
  * How a card opens its case study. Each is one animation in
- * components/case-study/transitions.ts (design: data-tx).
+ * components/case-study/transitions.ts (design: data-tx). `expand` is the
+ * one book notes use.
  */
 export type CaseStudyTransition =
   | 'curtain'
@@ -110,7 +116,8 @@ export type CaseStudyTransition =
   | 'slide-over'
   | 'cube'
   | 'carousel'
-  | 'peel';
+  | 'peel'
+  | 'expand';
 
 /** Anything with a case-study page: a project or a side project. */
 interface HasCaseStudy {
@@ -181,11 +188,20 @@ export interface TimelineEntry extends ReviewableContent {
   period: string;
 }
 
+/** A book being read. Its notes get a page of their own. */
 export interface ReadingItem extends ReviewableContent {
+  slug: string;
   title: string;
   author?: string;
+  /** Where to read more about the book. */
   href?: string;
-  note?: string;
+  /** What it is about, in a sentence. */
+  note: string;
+  /** Why it was picked up. */
+  why: string;
+  lessons: readonly string[];
+  /** How the lessons are being applied. */
+  applying: string;
 }
 
 export interface InspirationGroup extends ReviewableContent {

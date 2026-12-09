@@ -6,7 +6,10 @@ import { ProjectShot, focal } from '@/components/sections/Work/ProjectShot';
 import { Tag } from '@/components/ui/Tag';
 import type { CaseStudyContent } from '@/data/case-studies';
 import { cn } from '@/lib/cn';
+import { bookHref } from '@/lib/routes';
 import type { CaseStudySection } from '@/types/content';
+
+import { CaseStudyLink } from './CaseStudyLink';
 
 /**
  * Marks a block that rises in as the overlay opens, `order` steps after
@@ -72,6 +75,15 @@ function SectionBody({ section }: { section: CaseStudySection }) {
       </p>
     ));
   }
+  if (section.type === 'list') {
+    return (
+      <ul className="my-1.5 list-disc pl-5 leading-[1.65]">
+        {section.items.map((text) => (
+          <li key={text}>{text}</li>
+        ))}
+      </ul>
+    );
+  }
   if (section.type === 'metrics') {
     return (
       <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5">
@@ -100,7 +112,8 @@ function Gallery({ images }: { images: CaseStudyContent['gallery'] }) {
 
 /**
  * A case study's content (design: .cxw): title and details beside its
- * media, then sections, screenshots, or book notes. The same markup fills
+ * media, then sections, screenshots, or books. With neither media nor
+ * books (a book's notes) it is a narrower single column (design: #cb). The same markup fills
  * the overlay and the standalone page.
  *
  * @param as - Title level: `h1` on its own page, `h2` in the overlay.
@@ -115,9 +128,22 @@ export function CaseStudy({
   // One level below the title, so no page skips a heading level.
   const Subheading = Heading === 'h1' ? 'h2' : 'h3';
 
+  const narrow = !study.media && !study.books;
+
   return (
-    <div className="mx-auto max-w-245 px-6 pt-22.5 pb-20">
-      <header className="mb-2.5 grid grid-cols-[1.1fr_1fr] items-center gap-10 max-layout:grid-cols-1 max-layout:gap-5">
+    <div
+      className={cn(
+        'mx-auto px-6 pt-22.5 pb-20',
+        narrow ? 'max-w-205' : 'max-w-245'
+      )}
+    >
+      <header
+        className={cn(
+          'mb-2.5',
+          !narrow &&
+            'grid grid-cols-[1.1fr_1fr] items-center gap-10 max-layout:grid-cols-1 max-layout:gap-5'
+        )}
+      >
         <div>
           <p className="prtfo-eyebrow" {...rise(0)}>
             {study.eyebrow}
@@ -131,6 +157,20 @@ export function CaseStudy({
           <p className="prtfo-lead mb-7" {...rise(2)}>
             {study.intro}
           </p>
+          {study.moreHref ? (
+            <a
+              href={study.moreHref}
+              target="_blank"
+              rel="noreferrer"
+              className="underline"
+              {...rise(3)}
+            >
+              Read more{' '}
+              <span aria-hidden="true" className="font-symbol">
+                ↗
+              </span>
+            </a>
+          ) : null}
           {study.meta ? (
             <dl
               className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-ui"
@@ -177,24 +217,30 @@ export function CaseStudy({
         >
           {study.books.map((book) => (
             <li
-              key={book.title}
-              className="rounded-card border border-border bg-surface-solid p-5.5"
+              key={book.slug}
+              data-study-card
+              className="relative rounded-card border border-border bg-surface-solid p-5.5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_-22px_rgb(124_92_255/60%)]"
             >
               <Tag size="sm">Book</Tag>
               <Subheading className="mt-2 mb-1.5 font-sans text-ui leading-body font-semibold">
-                {book.href ? (
-                  <a href={book.href} className="hover:underline">
-                    {book.title}
-                  </a>
-                ) : (
-                  book.title
-                )}
+                <CaseStudyLink
+                  href={bookHref(book.slug)}
+                  className="before:absolute before:inset-0 before:rounded-card"
+                >
+                  {book.title}
+                </CaseStudyLink>
               </Subheading>
               {book.author ? (
                 <p className="text-ui text-text-muted">{book.author}</p>
               ) : null}
-              <p className="mt-1.5 text-ui">
-                {book.note ?? 'What it is about, in a sentence.'}
+              <p className="mt-1.5 text-ui">{book.note}</p>
+              <ul className="mt-1.5 list-disc pl-5 text-ui">
+                {book.lessons.slice(0, 2).map((lesson) => (
+                  <li key={lesson}>{lesson}</li>
+                ))}
+              </ul>
+              <p aria-hidden="true" className="mt-3.5 text-sm text-text-muted">
+                Open page <span className="font-symbol">↗</span>
               </p>
             </li>
           ))}

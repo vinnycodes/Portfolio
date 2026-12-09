@@ -23,6 +23,7 @@ const transitions: CaseStudyTransition[] = [
   'cube',
   'carousel',
   'peel',
+  'expand',
 ];
 
 interface DemoProps {
@@ -47,6 +48,7 @@ function Demo({ transition }: DemoProps) {
         href: study.href,
         title: study.title,
         transition: transition ?? study.transition,
+        closeLabel: study.closeLabel,
         content: <CaseStudy study={study} />,
       }))}
     >
