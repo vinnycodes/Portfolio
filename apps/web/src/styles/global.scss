@@ -6,6 +6,7 @@
 @use 'scss/mixins' as mix;
 @use 'actions';
 @use 'legacy';
+@use 'reveal';
 @use 'themes';
 
 // Layer order is declared once, in tailwind.css. Element resets come from
