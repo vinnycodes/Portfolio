@@ -19,36 +19,46 @@ interface ProjectShotProps {
   wide?: boolean;
 }
 
-/** Screenshot panel in a project row (design: .pn). */
+/**
+ * Screenshot panel (design: .pn). In a project row the screenshot rises out
+ * of the panel on hover; in a case study's gallery it only lifts.
+ *
+ * The screen inside is what flies into the case study, so it leaves from
+ * wherever the hover has put it.
+ *
+ * @see components/sections/Work/Work.module.scss
+ */
 export function ProjectShot({ image, wide = false }: ProjectShotProps) {
   return (
     <div
       className={cn(
-        'aspect-video rounded-2xl bg-[rgb(127_127_127/14%)] p-3',
+        'aspect-video',
         wide && 'col-span-2 aspect-[16/6.6] max-layout:aspect-video',
         styles.shot
       )}
-      data-study-media
       data-particles-avoid
       data-particles-perch
     >
-      {image ? (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          sizes="(max-width: 51.25rem) 100vw, 40rem"
-          className={cn(
-            'size-full rounded-media object-cover shadow-[0_10px_30px_-12px_rgb(0_0_0/40%)]',
-            focal[image.focalPoint ?? 'center']
-          )}
-        />
-      ) : (
-        <div className="grid size-full place-items-center rounded-media border border-dashed border-border text-sm">
-          Add screenshot
-        </div>
-      )}
+      <div
+        className={cn('text-sm', styles.screen, !image && styles.empty)}
+        data-study-media
+      >
+        {image ? (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes="(max-width: 51.25rem) 100vw, 40rem"
+            className={cn(
+              'size-full rounded-media object-cover shadow-[0_10px_30px_-12px_rgb(0_0_0/40%)]',
+              focal[image.focalPoint ?? 'center']
+            )}
+          />
+        ) : (
+          'Add screenshot'
+        )}
+      </div>
     </div>
   );
 }

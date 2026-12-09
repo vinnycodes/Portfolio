@@ -109,9 +109,10 @@ function createFlyer(media: HTMLElement, target: HTMLElement): Flyer {
   const frame = getComputedStyle(media);
   const padding = parseFloat(frame.paddingTop) || 0;
 
-  // Frames are see-through. A card that has one keeps it solid in flight, or
-  // the page and cover show through it.
-  if (padding) {
+  // Frames are see-through. Screenshots get a solid one in flight, or the
+  // page and cover show through it. Scenes don't: theirs would be seen at
+  // once, as a box over the card.
+  if (!media.querySelector('svg')) {
     const { backgroundColor, backgroundImage } = getComputedStyle(target);
     const tint =
       backgroundImage === 'none'

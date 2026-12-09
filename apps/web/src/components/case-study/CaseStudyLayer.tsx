@@ -77,11 +77,14 @@ export function CaseStudyLayer({
     if (!panel || !cover || !below) return;
 
     below.inert = true;
+    const card = link?.closest<HTMLElement>('[data-study-card]') ?? null;
+    // Holds the card's hover effect, so the image flies back to where it left.
+    card?.setAttribute('data-study-open', '');
     const current = engine.createTransition({
       page: below,
       panel,
       cover,
-      card: link?.closest<HTMLElement>('[data-study-card]') ?? null,
+      card,
       name: entry.transition,
       title: entry.title,
     });
@@ -92,6 +95,7 @@ export function CaseStudyLayer({
       transition.current = null;
       // First, because nothing inside an inert element can take focus.
       below.inert = false;
+      card?.removeAttribute('data-study-open');
       link?.focus({ preventScroll: true });
     };
   }, [engine, entry, link]);
