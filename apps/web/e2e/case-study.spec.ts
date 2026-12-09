@@ -161,8 +161,11 @@ test('a new FAQ answer is on screen', async ({ page }) => {
   await page.goto('/rebuild');
   await page.waitForLoadState('networkidle');
   const answer = page.locator('#faq [aria-live] > div').first();
-  for (const question of await page.locator('#faq ul button').all()) {
-    await question.click();
+  // Each question goes away once asked.
+  const questions = page.locator('#faq ul button');
+  for (let left = await questions.count(); left > 0; left--) {
+    await questions.first().click();
+    await expect(questions).toHaveCount(left - 1);
     await expect(answer).toBeInViewport({ ratio: 1 });
   }
 });

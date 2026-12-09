@@ -1,0 +1,54 @@
+// Faq — the two-column layout that stacks on small screens, the pill-shaped
+// text box with its focus ring, and the suggested-question pills (design:
+// #faq, #faq form, #faq .fsg button).
+
+@use 'scss' as *;
+
+@layer components {
+  .root {
+    display: grid;
+    // minmax(0, …) lets columns shrink, so long text can't stretch them.
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: space(12);
+    margin-top: space(24);
+    padding-top: space(14);
+    border-top: var(--border-thin) solid var(--color-border);
+
+    @include below($breakpoint-layout) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: space(6);
+      margin-top: space(16);
+    }
+  }
+
+  .form {
+    display: flex;
+    gap: space(2);
+    min-width: 0;
+    padding: space(1.5) space(1.5) space(1.5) space(5);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-surface-solid);
+
+    // Around the whole pill, in place of the text box's own.
+    &:focus-within {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .suggestion {
+    padding: space(2) space(3.5);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition:
+      background-color 250ms,
+      transform 250ms;
+
+    &:hover {
+      background-color: var(--color-surface-solid);
+      transform: translateY(-2px);
+    }
+  }
+}

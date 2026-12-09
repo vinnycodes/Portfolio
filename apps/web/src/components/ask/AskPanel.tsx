@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import { cn } from '@/lib/cn';
 import type { FaqContent } from '@/types/content';
 
+import styles from './AskPanel.module.scss';
 import type { Conversation } from './AskProvider';
+import { SuggestedQuestions } from './SuggestedQuestions';
 
 /**
  * The chat window (design: #ask): a greeting, the conversation, suggested
@@ -16,7 +19,7 @@ import type { Conversation } from './AskProvider';
 export function AskPanel({
   id,
   content,
-  conversation: { log, ask },
+  conversation: { log, suggestions, ask },
   onClose,
 }: {
   id: string;
@@ -54,7 +57,7 @@ export function AskPanel({
         event.stopPropagation();
         onClose();
       }}
-      className="fixed right-4.5 bottom-18 z-61 flex max-h-[min(35rem,calc(100dvh-6.25rem))] w-[min(23.75rem,calc(100vw-2.25rem))] animate-enter flex-col overflow-hidden rounded-card border border-border bg-canvas shadow-[0_30px_80px_-20px_rgb(0_0_0/60%)] outline-0 motion-reduce:animate-none"
+      className={styles.panel}
     >
       <div className="flex items-center justify-between border-b border-border py-2 pr-2 pl-4">
         <p className="font-semibold">{content.title}</p>
@@ -85,22 +88,13 @@ export function AskPanel({
         ))}
       </div>
 
-      <ul
+      <SuggestedQuestions
+        questions={suggestions}
+        onAsk={ask}
+        inputRef={inputRef}
         className="flex flex-col gap-1.5 px-4 pb-2.5"
-        aria-label="Suggested questions"
-      >
-        {content.entries.map(({ question }) => (
-          <li key={question}>
-            <button
-              type="button"
-              onClick={() => ask(question)}
-              className="w-full cursor-pointer rounded-panel border border-border px-3 py-2 text-left text-sm hover:bg-violet/15"
-            >
-              {question}
-            </button>
-          </li>
-        ))}
-      </ul>
+        buttonClassName={cn('text-sm', styles.suggestion)}
+      />
 
       <form
         className="flex gap-2 border-t border-border px-4 pt-2.5 pb-3.5"

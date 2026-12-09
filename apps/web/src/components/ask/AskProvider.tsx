@@ -15,6 +15,8 @@ export interface Answered {
 export interface Conversation {
   /** Oldest first. */
   log: readonly Answered[];
+  /** Questions on offer that haven't been asked yet. */
+  suggestions: readonly string[];
   /** Answers a question and adds it to the log. Blank ones are ignored. */
   ask(question: string): void;
 }
@@ -28,8 +30,12 @@ const AskContext = createContext<Conversation | null>(null);
  */
 function useLocalConversation(content: FaqContent): Conversation {
   const [log, setLog] = useState<readonly Answered[]>([]);
+  const asked = new Set(log.map(({ question }) => question.toLowerCase()));
   return {
     log,
+    suggestions: content.entries
+      .map(({ question }) => question)
+      .filter((question) => !asked.has(question.toLowerCase())),
     ask(raw) {
       const question = raw.trim();
       if (!question) return;

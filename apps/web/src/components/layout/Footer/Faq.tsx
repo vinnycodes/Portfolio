@@ -3,15 +3,19 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { useConversation } from '@/components/ask/AskProvider';
+import { SuggestedQuestions } from '@/components/ask/SuggestedQuestions';
 import { Reveal } from '@/components/ui/Reveal';
 import { RevealText } from '@/components/ui/RevealText';
+import { cn } from '@/lib/cn';
 import type { FaqContent } from '@/types/content';
+
+import styles from './Faq.module.scss';
 
 /**
  * Footer FAQ (design: #faq): pick a suggested question or type one, and
  * the answer is added to the top of the log. The conversation is the chat
  * window's too (see {@link useConversation}).
- * The suggestions stay the same after each answer, as in the design.
+ * A suggested question goes away once asked (the design keeps them all).
  * The FAQ ends the page, so a new answer would land off screen: the log
  * keeps room for one, and scrolls it into view when that isn't enough.
  * The block reveals when it scrolls into view (design: #faq .si/.rv).
@@ -22,6 +26,7 @@ export function Faq({ content }: { content: FaqContent }) {
   const conversation = useConversation(content);
   const log = conversation.log.toReversed();
   const logRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   /** Asked here, not in the chat window: only then should the page move. */
   const askedHere = useRef(false);
 
@@ -48,7 +53,7 @@ export function Faq({ content }: { content: FaqContent }) {
       as="section"
       id="faq"
       aria-labelledby={titleId}
-      className="mt-24 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] gap-12 border-t border-border pt-14 max-layout:mt-16 max-layout:grid-cols-[minmax(0,1fr)] max-layout:gap-6"
+      className={styles.root}
     >
       <div>
         <RevealText as="p" className="prtfo-eyebrow" base={0} step={1}>
@@ -75,13 +80,14 @@ export function Faq({ content }: { content: FaqContent }) {
       <div>
         <form
           data-reveal-block="3"
-          className="flex min-w-0 gap-2 rounded-full border border-border bg-surface-solid py-1.5 pr-1.5 pl-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus"
+          className={styles.form}
           onSubmit={(event) => {
             event.preventDefault();
             ask(draft);
           }}
         >
           <input
+            ref={inputRef}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             placeholder="Ask anything about my work"
@@ -96,23 +102,14 @@ export function Faq({ content }: { content: FaqContent }) {
             Ask
           </button>
         </form>
-        <ul
+        <SuggestedQuestions
+          questions={conversation.suggestions}
+          onAsk={ask}
+          inputRef={inputRef}
           data-reveal-block="5"
           className="mt-4 mb-2 flex flex-wrap gap-2"
-          aria-label="Suggested questions"
-        >
-          {content.entries.map((entry) => (
-            <li key={entry.question}>
-              <button
-                type="button"
-                onClick={() => ask(entry.question)}
-                className="cursor-pointer rounded-full border border-border px-3.5 py-2 text-sm transition-[background-color,transform] duration-250 hover:-translate-y-0.5 hover:bg-surface-solid"
-              >
-                {entry.question}
-              </button>
-            </li>
-          ))}
-        </ul>
+          buttonClassName={cn('text-sm', styles.suggestion)}
+        />
         <div
           ref={logRef}
           data-reveal-block="7"

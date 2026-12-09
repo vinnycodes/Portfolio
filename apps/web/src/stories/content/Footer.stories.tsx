@@ -19,7 +19,7 @@ export const Default: Story = {};
 
 const { entries, fallback } = mockPortfolioContent.faq;
 
-/** A suggested question adds its answer to the log. */
+/** A suggested question adds its answer to the log and goes away. */
 export const SuggestionAnswered: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -29,6 +29,10 @@ export const SuggestionAnswered: Story = {
     // Answers fade in.
     const answer = await canvas.findByText(entries[0].answer);
     await waitFor(() => expect(answer).toBeVisible());
+    // It's answered, so it's no longer on offer.
+    await expect(
+      canvas.queryByRole('button', { name: entries[0].question })
+    ).not.toBeInTheDocument();
   },
 };
 
