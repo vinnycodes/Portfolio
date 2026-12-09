@@ -12,6 +12,9 @@
     border-bottom: var(--border-thin) solid var(--color-border);
     background: color-mix(in srgb, var(--color-canvas) 82%, transparent);
     backdrop-filter: blur(0.875rem);
+    // Header items drop in from just above instead of rising (_reveal.scss).
+    // Custom properties inherit, so every reveal block in the header gets it.
+    --reveal-y: -8px;
   }
 
   .bar {

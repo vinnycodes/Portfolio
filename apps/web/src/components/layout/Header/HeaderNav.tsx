@@ -15,7 +15,8 @@ interface HeaderNavProps {
 }
 
 /**
- * Section nav. Marks the section in the middle of the viewport as current
+ * Section nav; items drop in one after another on load (the Header plays
+ * the reveal). Marks the section in the middle of the viewport as current
  * and lets single keys (h, w, p, a, c) jump to sections.
  */
 export function HeaderNav({ items, shortcuts }: HeaderNavProps) {
@@ -57,8 +58,8 @@ export function HeaderNav({ items, shortcuts }: HeaderNavProps) {
   return (
     <nav className={styles.nav} aria-label="Primary">
       <ul className="flex gap-0.5">
-        {items.map((item) => (
-          <li key={item.id}>
+        {items.map((item, index) => (
+          <li key={item.id} data-reveal-block={index}>
             <a
               className={cn('text-ui', styles.link)}
               href={item.href}

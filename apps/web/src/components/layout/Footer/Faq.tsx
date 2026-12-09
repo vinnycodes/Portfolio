@@ -2,6 +2,8 @@
 
 import { useId, useState } from 'react';
 
+import { Reveal } from '@/components/ui/Reveal';
+import { RevealText } from '@/components/ui/RevealText';
 import type { FaqContent } from '@/types/content';
 
 interface Answered {
@@ -15,6 +17,7 @@ interface Answered {
  * the answer is added to the top of the log. Answers come from typed
  * content; a question that matches no entry gets the fallback reply.
  * The suggestions stay the same after each answer, as in the design.
+ * The block reveals when it scrolls into view (design: #faq .si/.rv).
  */
 export function Faq({ content }: { content: FaqContent }) {
   const titleId = useId();
@@ -39,20 +42,37 @@ export function Faq({ content }: { content: FaqContent }) {
   }
 
   return (
-    <section
+    <Reveal
+      as="section"
       id="faq"
       aria-labelledby={titleId}
       className="mt-24 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] gap-12 border-t border-border pt-14 max-layout:mt-16 max-layout:grid-cols-1 max-layout:gap-6"
     >
       <div>
-        <p className="prtfo-eyebrow">{content.eyebrow}</p>
-        <h3 id={titleId} className="prtfo-feature mt-2.5 mb-3">
+        <RevealText as="p" className="prtfo-eyebrow" base={0} step={1}>
+          {content.eyebrow}
+        </RevealText>
+        <RevealText
+          as="h3"
+          id={titleId}
+          className="prtfo-feature mt-2.5 mb-3"
+          base={1}
+          step={1.2}
+        >
           {content.title}
-        </h3>
-        <p className="prtfo-description max-w-[30ch]">{content.intro}</p>
+        </RevealText>
+        <RevealText
+          as="p"
+          className="prtfo-description max-w-[30ch]"
+          base={4}
+          step={0.35}
+        >
+          {content.intro}
+        </RevealText>
       </div>
       <div>
         <form
+          data-reveal-block="3"
           className="flex gap-2 rounded-full border border-border bg-surface-solid py-1.5 pr-1.5 pl-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus"
           onSubmit={(event) => {
             event.preventDefault();
@@ -75,6 +95,7 @@ export function Faq({ content }: { content: FaqContent }) {
           </button>
         </form>
         <ul
+          data-reveal-block="5"
           className="mt-4 mb-2 flex flex-wrap gap-2"
           aria-label="Suggested questions"
         >
@@ -90,7 +111,7 @@ export function Faq({ content }: { content: FaqContent }) {
             </li>
           ))}
         </ul>
-        <div aria-live="polite">
+        <div data-reveal-block="7" aria-live="polite">
           {log.map((item) => (
             <div
               key={item.id}
@@ -104,6 +125,6 @@ export function Faq({ content }: { content: FaqContent }) {
           ))}
         </div>
       </div>
-    </section>
+    </Reveal>
   );
 }
