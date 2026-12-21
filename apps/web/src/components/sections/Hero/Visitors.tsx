@@ -214,7 +214,7 @@ export function Visitors({ visitors }: { visitors: readonly Visitor[] }) {
       </button>
       <b className="font-semibold text-text">
         {live}
-        <span className="sr-only">live viewers</span>
+        <span className="sr-only"> live viewers</span>
       </b>
       <ul className={styles.stack}>
         {shown.map((visitor, index) => {

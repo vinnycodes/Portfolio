@@ -40,10 +40,10 @@ function Word({ step, children }: { step: number; children: ReactNode }) {
 
 /**
  * Text that rises in word by word from behind a mask (design: #faq .sw/.si).
- * Renders on the server fully readable. Screen readers get each string
- * once from a visually hidden copy; the word spans are aria-hidden. Inline
- * elements (e.g. a `WordSwap` button) stay in the accessible tree and
- * reveal as one word. A `Reveal` ancestor plays the animation.
+ * Renders on the server fully readable, and the text is in the page once,
+ * with its spaces, so screen readers and search engines read it as normal.
+ * Inline elements (e.g. a `WordSwap` button) reveal as one word. A `Reveal`
+ * ancestor plays the animation.
  *
  * @param base - Steps before the first word.
  * @param step - Steps between words.
@@ -77,34 +77,24 @@ export function RevealText({
             </Word>
           );
         }
-        const text = String(child);
         /*
-         * Screen readers get the string once, whole, from the `sr-only`
-         * copy (Tailwind: visually hidden, still announced). The word spans
-         * are `aria-hidden`, otherwise they could be read as fragments.
-         *
          * `split(/(\s+)/)` splits on runs of whitespace; the capturing group
          * keeps the separators, so 'a  b' gives ['a', '  ', 'b']. Words become
          * masked `Word`s and the whitespace goes back in as plain text
          * between them, so the line still wraps normally (a space inside an
          * inline-block word would not break the line).
          */
-        return (
-          <span key={index}>
-            <span className="sr-only">{text}</span>
-            <span aria-hidden="true">
-              {text.split(/(\s+)/).map((part, i) =>
-                part.trim() ? (
-                  <Word key={i} step={next()}>
-                    {part}
-                  </Word>
-                ) : (
-                  part
-                )
-              )}
-            </span>
-          </span>
-        );
+        return String(child)
+          .split(/(\s+)/)
+          .map((part, i) =>
+            part.trim() ? (
+              <Word key={`${index}-${i}`} step={next()}>
+                {part}
+              </Word>
+            ) : (
+              part
+            )
+          );
       })}
     </Element>
   );

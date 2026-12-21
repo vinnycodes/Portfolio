@@ -29,14 +29,14 @@ type Story = StoryObj<typeof meta>;
 
 /**
  * Static fallback: without the init flag (reduced motion, no JavaScript)
- * the text simply shows. Screen readers read the hidden copy once.
+ * the text simply shows. It's in the page once, not split up or repeated.
  */
 export const Static: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
       canvas.getByRole('heading', { name: 'Ask about Vinny' })
-    ).toBeVisible();
+    ).toHaveTextContent(/^Ask about Vinny$/);
   },
 };
 
