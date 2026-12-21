@@ -89,6 +89,54 @@ test.describe('rebuild header', () => {
     await expect(page.locator('#about-title')).toBeInViewport();
   });
 
+  test('the first Tab can skip the header', async ({ page }) => {
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Skip to content' });
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('main button').first()).toBeFocused();
+  });
+
+  test('shortcut keys can be turned off, and stay off', async ({ page }) => {
+    await page.getByRole('button', { name: 'Turn off keyboard' }).click();
+    await page.reload();
+    await expect(
+      page.getByRole('button', { name: 'Turn on keyboard' })
+    ).toBeVisible();
+    await expect(page.locator('header kbd').first()).toBeHidden();
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.keyboard.press('w');
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  });
+
+  test('shortcut keys jump without gliding under reduced motion', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForLoadState('networkidle');
+    await page.keyboard.press('a');
+    const after = await page.evaluate(() => scrollY);
+    expect(after).toBeGreaterThan(1000);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => scrollY)).toBe(after);
+  });
+
+  test('fits at every width', async ({ page }) => {
+    for (const width of [320, 390, 519, 520, 600, 768, 819, 820, 1024]) {
+      await page.setViewportSize({ width, height: 800 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - innerWidth
+      );
+      expect(overflow, `${width}px wide`).toBeLessThanOrEqual(0);
+      await expect(
+        page.getByRole('button', { name: 'Menu', exact: true })
+      ).toBeVisible({ visible: width < 820 });
+    }
+  });
+
   test('shortcut keys scroll to sections', async ({ page }) => {
     // Retry until the nav has hydrated and attached its key listener.
     await expect(async () => {

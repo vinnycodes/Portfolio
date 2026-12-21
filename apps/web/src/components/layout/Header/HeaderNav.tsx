@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { cn } from '@/lib/cn';
+import { shortcutsEnabled } from '@/lib/shortcuts';
 import type { NavigationItem } from '@/types/content';
 
 import styles from './Header.module.scss';
@@ -18,14 +19,19 @@ interface HeaderNavProps {
 /**
  * Section nav; items drop in one after another on load (the Header plays
  * the reveal). Marks the section in the middle of the viewport as current
- * and lets single keys (h, w, p, a, c) jump to sections.
+ * and lets single keys (h, w, p, a, c) jump to sections, unless the nav is
+ * hidden (small screens) or the visitor has turned them off.
+ *
+ * @see components/layout/Footer/ShortcutsToggle.tsx for the off switch.
  */
 export function HeaderNav({ items, shortcuts }: HeaderNavProps) {
   const activeId = useActiveSection(items);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (!shortcutsEnabled() || !navRef.current?.checkVisibility()) return;
       // An open case study covers the page: don't scroll behind it.
       if (document.querySelector('[aria-modal="true"]')) return;
       if (
@@ -37,16 +43,15 @@ export function HeaderNav({ items, shortcuts }: HeaderNavProps) {
       const item = shortcuts.find(
         (s) => s.shortcut === event.key.toLowerCase()
       );
-      document
-        .getElementById(item?.id ?? '')
-        ?.scrollIntoView({ behavior: 'smooth' });
+      // Glides or jumps by the page's scroll-behavior (styles/global.scss).
+      document.getElementById(item?.id ?? '')?.scrollIntoView();
     }
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [shortcuts]);
 
   return (
-    <nav className={styles.nav} aria-label="Primary">
+    <nav ref={navRef} className={styles.nav} aria-label="Primary">
       <ul className="flex gap-0.5">
         {items.map((item, index) => (
           <li key={item.id} data-reveal-block={index}>

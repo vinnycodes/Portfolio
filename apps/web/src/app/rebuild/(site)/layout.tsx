@@ -10,7 +10,7 @@ import { getCaseStudies } from '@/data/case-studies';
 import { getPortfolioContent } from '@/data/portfolio';
 
 /**
- * The portfolio page's frame: header, footer, the chat button, and the
+ * The portfolio page's frame: skip link, header, footer, the chat button, and the
  * overlay its cards open. Case studies render on the server and are handed to
  * {@link CaseStudyProvider}, which shows one when its card is clicked.
  */
@@ -35,8 +35,17 @@ export default async function SiteLayout({
         }))}
       >
         <div className="min-h-svh">
+          {/* Off screen until it's focused with Tab. */}
+          <a
+            href="#main"
+            className="fixed top-2 left-2 z-30 -translate-y-20 rounded-lg bg-text p-3 text-canvas focus:translate-y-0"
+          >
+            Skip to content
+          </a>
           <Header site={content.site} />
-          <main>{children}</main>
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
           <Footer site={content.site} faq={content.faq} />
         </div>
       </CaseStudyProvider>

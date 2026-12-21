@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Cursor } from '@/components/ui/Cursor';
 import { InlineScript } from '@/components/ui/InlineScript';
 import { revealInitScript } from '@/lib/reveal';
+import { shortcutsInitScript } from '@/lib/shortcuts';
 import { themeInitScript } from '@/lib/theme';
 
 export const metadata: Metadata = {
@@ -26,7 +27,9 @@ export default function RebuildLayout({
     <>
       {/* Runs before the page paints so the saved theme never flashes
           and reveal targets start hidden instead of jumping. */}
-      <InlineScript html={themeInitScript + revealInitScript} />
+      <InlineScript
+        html={themeInitScript + revealInitScript + shortcutsInitScript}
+      />
       {children}
       <Cursor />
     </>
