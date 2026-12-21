@@ -4,6 +4,17 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - Review Fixes
+
+**What:** Tablets get the hamburger menu; a skip link and a switch for the single-key shortcuts; the particles rest behind case studies and hold still under reduced motion; package versions are pinned.
+
+**Learnings:**
+
+- `scrollIntoView({ behavior: 'smooth' })` ignores the page's reduced-motion override. Leave `behavior` out and it follows the CSS `scroll-behavior`.
+- `RevealText` no longer keeps a hidden copy for screen readers. Words split into inline-block spans read as one string as long as real spaces sit between them.
+
+**Pitfalls:** The CSS compiler drops `translate` when `transform: none` follows it in the same rule.
+
 ## 2026-12-09 - Long Class Lists
 
 **What:** Class lists over 100 characters moved into SCSS modules, and `classnames.test.ts` now fails on new ones ([ADR 008](decisions/008-translating-the-design.md)).

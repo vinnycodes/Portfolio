@@ -7,35 +7,43 @@ the same React components and design tokens.
 ## Architecture
 
 - **Application:** Next.js App Router with React Server Components by default.
-- **Content:** Prismic, with models and generated types managed from
-  `apps/web`.
+- **Content:** Typed placeholder content for now
+  (`apps/web/src/data/mock/`). Prismic replaces it, behind the same types.
 - **Rendering:** Static generation and cached server rendering by default;
   request-time rendering only when a route requires it.
 - **Backend:** Next.js Route Handlers for bounded work such as Prismic
   revalidation webhooks and future Vercel Cron endpoints.
-- **Styling:** SCSS for the design system and reusable visual behavior; Tailwind
-  CSS for localized utility adjustments.
+- **Styling:** Tailwind CSS for simple styles, SCSS modules for complex ones.
 - **Delivery:** Vercel previews, production deployments, functions, and cache
   revalidation.
 - **Quality:** TypeScript, ESLint, Prettier, Storybook, Vitest, Playwright, and
   automated accessibility checks.
 
-## Styling boundary
+## Status
 
-SCSS is the source for design tokens, themes, functions, mixins, breakpoints,
-global rules, and complex component styling. Tailwind is a separate CSS pipeline
-used for small, local layout and spacing adjustments. Both systems consume the
-same runtime CSS custom properties; Tailwind must not introduce a competing set
-of brand tokens.
+The new design lives at `/rebuild`, hidden from search engines, until its
+content is real. The old homepage stays at `/` until then. Remaining work is in
+the [execution plan](docs/plans/portfolio-v3-execution-plan.md).
+
+## Styling
+
+Tailwind handles simple, single-purpose styles in the markup. SCSS modules
+handle what it can't say cleanly, or any class list over 100 characters. Text
+styles come from the `prtfo-*` roles. The full rules are in
+[ADR 008](docs/decisions/008-translating-the-design.md).
 
 ```text
 apps/web/src/styles/
-├── abstracts/       # Sass variables, functions, and mixins
-├── _actions.scss    # Shared action controls
-├── _components.scss # Composed component styling
-├── _tokens.scss     # Runtime design tokens and themes
-├── global.scss      # Sass entry point
-└── tailwind.css     # Tailwind entry point and token bridge
+├── tailwind.css    # Design tokens (@theme) and cascade layers
+├── typography.css  # prtfo-* text roles
+├── global.scss     # Base rules; imports the partials below
+├── _themes.scss    # Dark theme and responsive token values
+├── _reveal.scss    # Text and block reveal animations
+├── _actions.scss   # Old homepage's buttons and links
+├── _legacy.scss    # Old homepage's styles, removed at launch
+├── scss/           # Breakpoints, functions, and mixins (@use 'scss' as *)
+├── fonts.ts        # Web fonts
+└── *.test.ts       # Fail when the styling rules are broken
 ```
 
 ## Branch and production flow
@@ -60,9 +68,8 @@ v3 / approved integration branch
 - A failed Vercel deployment does not replace the last healthy production
   deployment.
 
-The workflow in `.github/workflows/branch-protection.yml` validates merge
-direction. Repository rulesets must separately require that check, CI, and the
-Vercel deployment check on `master` and `prod`.
+Nothing in the repository enforces the merge direction. Repository rulesets
+must require CI and the Vercel deployment check on `master` and `prod`.
 
 ## Design reference
 
@@ -81,7 +88,7 @@ Private design exports remain ignored and are not production dependencies.
 
 ```text
 apps/
-└── web/    # Next.js application and Prismic models
+└── web/    # Next.js application
 ```
 
 ## Commands
@@ -95,7 +102,7 @@ Run commands from the repository root:
 | `pnpm build`           | Build all applications                   |
 | `pnpm check`           | Run workspace type and framework checks  |
 | `pnpm lint`            | Lint React, TypeScript, and stories      |
-| `pnpm test`            | Test every story in Chromium             |
+| `pnpm test`            | Run unit tests, then stories in Chromium |
 | `pnpm test:e2e`        | Test critical production journeys        |
 | `pnpm storybook`       | Start the design-system workspace        |
 | `pnpm storybook:build` | Build the static design-system site      |

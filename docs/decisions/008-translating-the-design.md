@@ -44,13 +44,13 @@ A module class exists only for something Tailwind cannot say cleanly.
 leaving only its text utilities behind; splitting it across `cn()` arguments
 doesn't count. `src/styles/classnames.test.ts` fails on longer ones.
 
-| Tailwind (in markup) | SCSS module (`@layer components`) |
-|---|---|
-| Single-purpose styles: spacing, size, position, z-index, flex/grid basics, color | Styles that only work as a unit: glows, tooltips with hover bridges, icon crossfades |
-| Text: `prtfo-*` roles and text utilities (never text properties in modules) | Pseudo-elements, child/sibling selectors, `@keyframes`, `@supports` |
-| State and JS-driven changes: `hover:`, `aria-expanded:`, `data-[…]:`, classes toggled with `cn()` | Responsive changes that restructure several properties at once |
-| Simple responsive changes: `max-layout:grid-cols-1` | |
-| Tokens through their Tailwind names (`text-display`, `rounded-card`) | Tokens through `var()`; the same names, never raw values |
+| Tailwind (in markup)                                                                              | SCSS module (`@layer components`)                                                    |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Single-purpose styles: spacing, size, position, z-index, flex/grid basics, color                  | Styles that only work as a unit: glows, tooltips with hover bridges, icon crossfades |
+| Text: `prtfo-*` roles and text utilities (never text properties in modules)                       | Pseudo-elements, child/sibling selectors, `@keyframes`, `@supports`                  |
+| State and JS-driven changes: `hover:`, `aria-expanded:`, `data-[…]:`, classes toggled with `cn()` | Responsive changes that restructure several properties at once                       |
+| Simple responsive changes: `max-layout:grid-cols-1`                                               |                                                                                      |
+| Tokens through their Tailwind names (`text-display`, `rounded-card`)                              | Tokens through `var()`; the same names, never raw values                             |
 
 Every module wraps its rules in `@layer components`. The site declares
 `@layer theme, base, components, utilities;` once, so Tailwind utilities
