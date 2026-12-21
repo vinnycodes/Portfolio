@@ -1,0 +1,166 @@
+// NotFound — the 404 page's motion and the ball (design: #nf). The ball
+// stands in for the 0: it drops in, bounces, then rocks gently. The
+// lines rise in after it. Leaving (ExitLink), the text sinks away and the
+// ball rolls off. Reduced motion settles everything at once
+// (styles/global.scss). The same ball is the tab icon (app/icon.svg).
+
+@use 'scss' as *;
+
+@layer components {
+  .root {
+    position: relative;
+    display: grid;
+    min-height: 100svh;
+    overflow: hidden;
+    place-items: center;
+    text-align: center;
+
+    // Soft violet glow behind the number.
+    &::before {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        60% 50% at 50% 38%,
+        color-mix(in srgb, var(--color-violet) 16%, transparent),
+        transparent 70%
+      );
+      content: '';
+    }
+  }
+
+  .rise {
+    animation: rise 0.8s both;
+  }
+
+  .digit {
+    display: block;
+    animation: rise 0.9s 0.1s var(--ease-expressive) both;
+
+    &:last-child {
+      animation-delay: 0.2s;
+    }
+  }
+
+  .ball {
+    display: block;
+    width: 0.56em;
+    height: 0.56em;
+    margin: 0 0.04em 0.02em;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 30%, #fff7, transparent 40%),
+      linear-gradient(
+        135deg,
+        var(--color-violet),
+        var(--color-pink) 60%,
+        var(--color-amber)
+      );
+    box-shadow: 0 0.08em 0.14em -0.04em
+      color-mix(in srgb, var(--color-violet) 55%, transparent);
+    animation:
+      drop 1.5s 0.3s cubic-bezier(0.5, 0, 0.75, 1) both,
+      rock 5s 2s ease-in-out infinite;
+  }
+
+  // Each line after the number, in turn.
+  .tagline {
+    animation-delay: 0.5s;
+  }
+
+  .text {
+    animation-delay: 0.6s;
+  }
+
+  .links {
+    animation-delay: 0.7s;
+  }
+
+  .link {
+    padding: space(2.5) space(4.5);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    transition:
+      background 250ms,
+      color 250ms,
+      transform 250ms;
+
+    &:hover {
+      background: var(--color-text);
+      color: var(--color-canvas);
+      transform: translateY(-2px);
+    }
+  }
+
+  .primary {
+    background: var(--color-text);
+    color: var(--color-canvas);
+  }
+
+  // Leaving: set by ExitLink, which navigates once this has played.
+  .root[data-leaving] {
+    .rise,
+    .digit {
+      animation: leave 400ms var(--ease-standard) both;
+    }
+
+    .digit:last-child {
+      animation-delay: 60ms;
+    }
+
+    .ball {
+      animation: roll-away 1000ms cubic-bezier(0.45, 0, 0.7, 0.2) both;
+    }
+  }
+
+  @keyframes leave {
+    to {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+  }
+
+  @keyframes roll-away {
+    to {
+      transform: translateX(60vw) rotate(540deg);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  @keyframes drop {
+    0% {
+      opacity: 0;
+      transform: translateY(-70vh);
+    }
+
+    15% {
+      opacity: 1;
+    }
+
+    62%,
+    86%,
+    100% {
+      transform: translateY(0);
+    }
+
+    74% {
+      transform: translateY(-0.2em);
+    }
+
+    93% {
+      transform: translateY(-0.06em);
+    }
+  }
+
+  @keyframes rock {
+    50% {
+      transform: translateX(0.12em);
+    }
+  }
+}

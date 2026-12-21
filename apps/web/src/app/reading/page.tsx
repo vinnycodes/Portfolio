@@ -5,7 +5,7 @@ import { CaseStudyPage } from '@/components/case-study/CaseStudyPage';
 import { getCaseStudy } from '@/data/case-studies';
 import { READING_HREF } from '@/lib/routes';
 
-export const metadata: Metadata = { title: 'Current reads · Vinny Nyamu' };
+export const metadata: Metadata = { title: 'Current reads' };
 
 /** Reading notes. */
 export default async function ReadingRoute() {

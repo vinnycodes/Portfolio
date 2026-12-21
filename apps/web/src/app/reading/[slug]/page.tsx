@@ -17,9 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const study = await getCaseStudy(bookHref((await params).slug));
-  return study
-    ? { title: `${study.title} · Vinny Nyamu`, description: study.intro }
-    : {};
+  return study ? { title: study.title, description: study.intro } : {};
 }
 
 /** Notes on one book. */

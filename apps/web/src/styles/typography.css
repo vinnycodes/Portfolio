@@ -23,6 +23,7 @@
  * | prtfo-statement   | —          | statement     | display | normal   | text  |
  * | prtfo-label       | —          | ui (15px)     | sans    | medium   | —     |
  * | prtfo-subheading  | —          | ui (15px)     | sans    | medium   | muted |
+ * | prtfo-error       | —          | error         | display | normal   | text  |
  */
 
 @utility prtfo-body {
@@ -126,6 +127,14 @@
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
   line-height: normal;
+}
+
+/* The 404 page's number (design: .nfh). */
+@utility prtfo-error {
+  font-family: var(--font-display);
+  font-size: var(--text-error);
+  line-height: var(--text-error--line-height);
+  letter-spacing: var(--text-error--letter-spacing);
 }
 
 /* Small muted heading over a list (design: .lists h3, .gh). */

@@ -4,6 +4,18 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - New Site Becomes the Homepage
+
+**What:** The portfolio moved from `/rebuild` to `/`, with case studies at `/work/…` and reading notes at `/reading/…`. `/rebuild` links redirect there. The old homepage, its components, stories, stylesheets and tokens are gone. The site is "Vinny Builds", with the design's ball as its tab icon and its 404 page. The whole site stays noindex until the content is real.
+
+**Learnings:** `robots.txt` must not disallow pages that rely on a noindex tag: a crawler that can't fetch a page never sees the tag, and may still list the URL.
+
+**Pitfalls:**
+
+- In the root layout, import `tailwind.css` before any component. The first stylesheet to name a cascade layer fixes the order, so a component module loaded first put `components` below Tailwind's reset, and every module rule lost to it.
+- Next loads the next page in full when you leave its root 404, so a client-side transition can't carry over. The 404's links play an exit first instead.
+- `routes.ts` is the one place that knows the paths; tests still spell them out.
+
 ## 2026-12-21 - Review Fixes
 
 **What:** Tablets get the hamburger menu; a skip link and a switch for the single-key shortcuts; the particles rest behind case studies and hold still under reduced motion; package versions are pinned.
