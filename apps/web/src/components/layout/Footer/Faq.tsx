@@ -34,11 +34,7 @@ export function Faq({ content }: { content: FaqContent }) {
   useEffect(() => {
     if (!askedHere.current) return;
     askedHere.current = false;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    logRef.current?.firstElementChild?.scrollIntoView({
-      block: 'nearest',
-      behavior: still ? 'auto' : 'smooth',
-    });
+    logRef.current?.firstElementChild?.scrollIntoView({ block: 'nearest' });
   }, [conversation.log]);
 
   function ask(question: string) {

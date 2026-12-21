@@ -6,8 +6,9 @@
  * page. Particles orbit the aura element as a glowing orb, drift to the
  * right edge as the visitor scrolls, push away from the pointer, bounce off
  * elements marked `data-particles-avoid`, and now and then gather on an
- * element marked `data-particles-perch`. With reduced motion they are drawn
- * in place without physics.
+ * element marked `data-particles-perch`. They rest while an open case study
+ * covers them. With reduced motion the orb is a still picture that scrolls
+ * away with the hero, redrawn only when something about it changes.
  *
  * @returns A cleanup function that stops the loop and removes the canvases.
  */
@@ -120,10 +121,13 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
   let t0 = performance.now();
   let last = t0;
   let raf = 0;
+  /** What the still picture was last drawn for. */
+  let drawnFor = '';
 
   const ease = (x: number) => x * x * (3 - 2 * x);
 
   function layout() {
+    drawnFor = ''; // resizing a canvas clears it
     D = Math.min(devicePixelRatio || 1, 1.6);
     W = innerWidth;
     H = innerHeight;
@@ -179,17 +183,30 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
   function frame(now: number) {
     raf = requestAnimationFrame(frame);
     if (document.hidden || !xb || !xf) return;
+    // Covered by a case study, once it has finished opening.
+    if (document.querySelector('[aria-modal="true"]:not([data-animating])')) {
+      last = now;
+      return;
+    }
+    const dark = document.documentElement.dataset.theme === 'dark';
+    if (still) {
+      const picture = [scrollY, W, H, bx, by, dark].join();
+      if (picture === drawnFor) return;
+      drawnFor = picture;
+    }
     const dt = Math.min(2, (now - last) / 16.67);
     last = now;
-    const t = (now - t0) / 1000;
+    const t = still ? 0 : (now - t0) / 1000;
 
     const sy = scrollY;
     ss += (sy - ss) * Math.min(1, 0.045 * dt);
-    const e = ease(Math.max(0, Math.min(1, ss / (H * 0.6))));
+    const e = still ? 0 : ease(Math.max(0, Math.min(1, ss / (H * 0.6))));
     const mob = W < 820;
     const hxp = mob ? W * 0.9 : W * 0.86;
     const hvt =
-      mx > -999 ? Math.max(0, 1 - Math.abs(mx - hxp) / (mob ? 120 : 300)) : 0;
+      !still && mx > -999
+        ? Math.max(0, 1 - Math.abs(mx - hxp) / (mob ? 120 : 300))
+        : 0;
     hvs += (hvt - hvs) * 0.08 * dt;
     const cx = bx;
     const cy = by - sy;
@@ -229,7 +246,6 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
       }
     }
 
-    const dark = document.documentElement.dataset.theme === 'dark';
     const op: GlobalCompositeOperation = dark ? 'lighter' : 'source-over';
     for (const x of [xb, xf]) {
       x.setTransform(D, 0, 0, D, 0, 0);
