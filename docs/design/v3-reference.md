@@ -14,6 +14,8 @@ into production.
 - Local implementation study: `vinnycodes/` (ignored)
 - Card-expansion direction:
   [Codrops SVG clip-path expansion](https://tympanus.net/codrops/2015/06/18/card-expansion-effect-svg-clippath/)
+- Page Transition direction:
+  [Interlude Astro Page Transitions](https://tympanus.net/codrops/2026/10/07/interlude-astro-page-transitions/)
 - Text-reveal direction:
   [Codrops staggered text reveals](https://tympanus.net/codrops/2020/06/17/making-stagger-reveal-animations-for-text/)
 
