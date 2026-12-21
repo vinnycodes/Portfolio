@@ -1,4 +1,4 @@
-// MobileMenu — the phone menu's frosted-glass panel, its open and close
+// MobileMenu — the phone and tablet menu's frosted-glass panel, its open and close
 // animation, and the hamburger that turns into a cross (ADR 008).
 
 @use 'scss' as *;
@@ -41,8 +41,8 @@
     inset: calc(
         env(safe-area-inset-top, 0px) + var(--header-height) + #{space(2)}
       )
-      space(3) auto;
-    width: auto;
+      space(3) auto auto;
+    width: min(100vw - #{space(6)}, 24rem);
     margin: 0;
     padding: space(2);
     overflow: visible; // the "Copied email" tip hangs below the panel
@@ -86,8 +86,16 @@
     }
 
     // Wider screens have the full header.
-    @include above($breakpoint-compact) {
+    @include above($breakpoint-layout) {
       display: none;
+    }
+  }
+
+  // Two columns on a phone held sideways, so the panel fits its height.
+  .links {
+    @media (max-height: 30rem) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
     }
   }
 

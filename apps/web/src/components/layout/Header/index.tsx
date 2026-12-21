@@ -15,7 +15,8 @@ import { MobileMenu } from './MobileMenu';
  * Sticky site header: brand, section nav, theme toggle and contact menu.
  * On load the nav items drop in one after another, followed by the logo,
  * theme toggle and contact button.
- * On phones, {@link MobileMenu} holds everything but the logo.
+ * Below the layout breakpoint there's no room for all of it, so
+ * {@link MobileMenu} holds everything but the logo.
  * Server Component; HeaderNav, MobileMenu, ThemeToggle and ContactMenu are
  * client islands.
  */
@@ -57,16 +58,13 @@ export function Header({ site }: { site: SiteSettings }) {
 
         <HeaderNav items={navItems} shortcuts={site.navigation} />
 
-        <div
-          data-reveal-block={after + 1}
-          className="mr-2.5 max-compact:hidden"
-        >
+        <div data-reveal-block={after + 1} className="mr-2.5 max-layout:hidden">
           <ThemeToggle />
         </div>
-        <div data-reveal-block={after + 2} className="max-compact:hidden">
+        <div data-reveal-block={after + 2} className="max-layout:hidden">
           <ContactMenu email={site.email} socialLinks={site.socialLinks} />
         </div>
-        <div data-reveal-block={after + 1} className="compact:hidden">
+        <div data-reveal-block={after + 1} className="layout:hidden">
           <MobileMenu items={navItems} site={site} />
         </div>
       </Reveal>
