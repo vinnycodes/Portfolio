@@ -2,7 +2,7 @@ import { expect, test } from 'playwright/test';
 
 test.describe('footer FAQ', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/rebuild');
+    await page.goto('/');
   });
 
   test('answers a suggested question', async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe('footer FAQ', () => {
 });
 
 test('footer word swap cycles on click', async ({ page }) => {
-  await page.goto('/rebuild');
+  await page.goto('/');
   const swap = page.locator('#contact h2 button');
   await expect(swap).toHaveText('build');
   await expect(async () => {

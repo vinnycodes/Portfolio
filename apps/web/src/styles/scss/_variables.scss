@@ -12,8 +12,3 @@ $breakpoints: (
 
 $breakpoint-compact: map.get($breakpoints, compact);
 $breakpoint-layout: map.get($breakpoints, layout);
-
-// Temporary breakpoints retained only by components in the Legacy story group.
-$breakpoint-legacy-tablet: 40rem;
-$breakpoint-legacy-header: 48rem;
-$breakpoint-legacy-desktop: 62.5rem;

@@ -9,7 +9,7 @@ const question = 'How is this site built?';
 const answer = /monorepo deployed on Vercel/;
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/rebuild');
+  await page.goto('/');
   await page.waitForLoadState('networkidle');
 });
 

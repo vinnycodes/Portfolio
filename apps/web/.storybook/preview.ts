@@ -26,7 +26,6 @@ const preview: Preview = {
           'Pages',
           'Patterns',
           'Playground',
-          'Legacy',
         ],
       },
     },

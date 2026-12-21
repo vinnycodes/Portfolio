@@ -19,28 +19,16 @@ const pairs = [
     note: 'Current muted token on the page.',
   },
   {
-    label: 'Light muted text on the old homepage',
-    foreground: '#514d5a',
-    background: '#d3c9f3',
-    note: 'Over the approximate light ambient gradient.',
-  },
-  {
-    label: 'Site’s light muted text on that gradient',
+    label: 'Light muted text on a card',
     foreground: '#6a6773',
-    background: '#d3c9f3',
-    note: 'Retained as a documented failing reference, not rendered as text.',
+    background: '#ffffff',
+    note: 'Cards are lighter than the page.',
   },
   {
-    label: 'Dark muted text on the old homepage',
-    foreground: '#b6b2c0',
-    background: '#282051',
-    note: 'Over the approximate dark ambient gradient.',
-  },
-  {
-    label: 'Site’s dark muted text on that gradient',
+    label: 'Dark muted text on a card',
     foreground: '#8e8b9a',
-    background: '#282051',
-    note: 'Narrowly misses the normal-text requirement.',
+    background: '#101018',
+    note: 'Cards are lighter than the page.',
   },
 ] as const satisfies readonly ContrastPair[];
 
@@ -55,4 +43,4 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const MutedTextHistory: Story = {};
+export const MutedText: Story = {};

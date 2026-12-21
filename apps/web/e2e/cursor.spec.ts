@@ -2,7 +2,7 @@ import { expect, test } from 'playwright/test';
 
 test.describe('custom cursor', () => {
   test('replaces the system cursor once the mouse moves', async ({ page }) => {
-    await page.goto('/rebuild');
+    await page.goto('/');
     const html = page.locator('html');
     await expect(async () => {
       await page.locator('#work-title').hover();
@@ -16,7 +16,7 @@ test.describe('custom cursor', () => {
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/rebuild');
+    await page.goto('/');
     await page.waitForLoadState('networkidle');
     await page.mouse.move(200, 200);
     await page.mouse.move(250, 250);

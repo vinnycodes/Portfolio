@@ -1,8 +1,8 @@
 import { expect, test } from 'playwright/test';
 
-test.describe('rebuild header', () => {
+test.describe('header', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/rebuild');
+    await page.goto('/');
   });
 
   test('theme choice persists across reloads without a flash', async ({
@@ -25,7 +25,7 @@ test.describe('rebuild header', () => {
   }) => {
     const context = await browser.newContext({ colorScheme: 'dark' });
     const page = await context.newPage();
-    await page.goto('/rebuild');
+    await page.goto('/');
     await expect(page.locator('html')).not.toHaveAttribute(
       'data-theme',
       'dark'

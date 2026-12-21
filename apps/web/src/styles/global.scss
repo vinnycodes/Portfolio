@@ -1,11 +1,9 @@
 // Global stylesheet entry, imported once by app/layout.tsx and Storybook
 // preview (after tailwind.css). Holds page-level base rules: canvas, focus
 // ring, selection, and the reduced-motion override. Pulls in the theme
-// overrides and the legacy stylesheets.
+// overrides and the reveal animation.
 
 @use 'scss/mixins' as mix;
-@use 'actions';
-@use 'legacy';
 @use 'reveal';
 @use 'themes';
 

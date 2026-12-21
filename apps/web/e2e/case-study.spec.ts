@@ -22,7 +22,7 @@ async function expectOpen(page: Page, name: string) {
 
 test.describe('case studies', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/rebuild');
+    await page.goto('/');
     await page.waitForLoadState('networkidle');
   });
 
@@ -31,13 +31,13 @@ test.describe('case studies', () => {
   }) => {
     await vinnyCodes(page).click();
     await expectOpen(page, 'VinnyCodes');
-    await expect(page).toHaveURL('/rebuild/work/vinnycodes');
+    await expect(page).toHaveURL('/work/vinnycodes');
 
     await dialog(page, 'VinnyCodes')
       .getByRole('button', { name: 'Close' })
       .click();
     await expect(dialog(page, 'VinnyCodes')).toHaveCount(0);
-    await expect(page).toHaveURL('/rebuild');
+    await expect(page).toHaveURL('/');
     await expect(vinnyCodes(page)).toBeFocused();
   });
 
@@ -61,7 +61,7 @@ test.describe('case studies', () => {
     await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
     await expect(dialog(page, 'P2P')).toHaveCount(0);
-    await expect(page).toHaveURL('/rebuild');
+    await expect(page).toHaveURL('/');
   });
 
   test('Back closes it and Forward opens it again', async ({ page }) => {
@@ -113,7 +113,7 @@ test.describe('case studies', () => {
 test('book notes open over the reads, and Escape closes one at a time', async ({
   page,
 }) => {
-  await page.goto('/rebuild');
+  await page.goto('/');
   await page.waitForLoadState('networkidle');
   await openReads(page);
   await expectOpen(page, 'Current reads');
@@ -124,17 +124,17 @@ test('book notes open over the reads, and Escape closes one at a time', async ({
   await book.click();
   const notes = dialog(page, 'Atomic Habits');
   await expect(notes.getByRole('button', { name: 'Back' })).toBeFocused();
-  await expect(page).toHaveURL('/rebuild/reading/atomic-habits');
+  await expect(page).toHaveURL('/reading/atomic-habits');
 
   // The second press lands while it's still closing.
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
   await expect(book).toBeFocused();
-  await expect(page).toHaveURL('/rebuild/reading');
+  await expect(page).toHaveURL('/reading');
 
   await page.keyboard.press('Escape');
   await expect(dialog(page, 'Current reads')).toHaveCount(0);
-  await expect(page).toHaveURL('/rebuild');
+  await expect(page).toHaveURL('/');
   expect(
     await page.evaluate(() => ({
       overflow: document.documentElement.style.overflow,
@@ -146,7 +146,7 @@ test('book notes open over the reads, and Escape closes one at a time', async ({
 test('a book in the list opens its notes and Back returns to it', async ({
   page,
 }) => {
-  await page.goto('/rebuild');
+  await page.goto('/');
   await page.waitForLoadState('networkidle');
   const book = page.getByRole('link', { name: 'Atomic Habits' });
   await book.click();
@@ -154,11 +154,11 @@ test('a book in the list opens its notes and Back returns to it', async ({
     .getByRole('button', { name: 'Back' })
     .click();
   await expect(book).toBeFocused();
-  await expect(page).toHaveURL('/rebuild');
+  await expect(page).toHaveURL('/');
 });
 
 test('a new FAQ answer is on screen', async ({ page }) => {
-  await page.goto('/rebuild');
+  await page.goto('/');
   await page.waitForLoadState('networkidle');
   const answer = page.locator('#faq [aria-live] > div').first();
   // Each question goes away once asked.
@@ -171,21 +171,21 @@ test('a new FAQ answer is on screen', async ({ page }) => {
 });
 
 test('a case study has its own page, kept out of search', async ({ page }) => {
-  const response = await page.goto('/rebuild/work/meltwater');
+  const response = await page.goto('/work/meltwater');
   expect(response?.headers()['x-robots-tag']).toContain('noindex');
   await expect(
     page.getByRole('heading', { level: 1, name: 'Meltwater' })
   ).toBeVisible();
   await page.getByRole('link', { name: 'Back to portfolio' }).click();
-  await expect(page).toHaveURL('/rebuild');
+  await expect(page).toHaveURL('/');
 });
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
   test('cards link to their pages', async ({ page }) => {
-    await page.goto('/rebuild');
+    await page.goto('/');
     await vinnyCodes(page).click();
-    await expect(page).toHaveURL('/rebuild/work/vinnycodes');
+    await expect(page).toHaveURL('/work/vinnycodes');
   });
 });

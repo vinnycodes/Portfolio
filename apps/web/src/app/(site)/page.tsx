@@ -1,5 +1,3 @@
-import type { Metadata } from 'next';
-
 import { About } from '@/components/sections/About';
 import { Hero } from '@/components/sections/Hero';
 import { Play } from '@/components/sections/Play';
@@ -7,12 +5,8 @@ import { Work } from '@/components/sections/Work';
 import { getPortfolioContent } from '@/data/portfolio';
 import { getRecentVisitors } from '@/data/visitors';
 
-export const metadata: Metadata = {
-  title: 'Rebuild · Vinny Nyamu',
-  description: 'An unlisted preview of the portfolio v3 rebuild.',
-};
-
-export default async function RebuildRoute() {
+/** The portfolio: hero, work, play and about. Title and description are the site's own (app/layout.tsx). */
+export default async function HomeRoute() {
   const [content, visitors] = await Promise.all([
     getPortfolioContent(),
     getRecentVisitors(),

@@ -1,21 +1,15 @@
-/**
- * Where the rebuild lives. Becomes `''` when it replaces the live site
- * (the folder app/rebuild moves with it).
- */
-const BASE = '/rebuild';
-
 /** The portfolio page. */
-export const HOME_HREF = BASE || '/';
+export const HOME_HREF = '/';
 
-/** Reading notes (app/rebuild/reading). */
-export const READING_HREF = `${BASE}/reading`;
+/** Reading notes (app/reading). */
+export const READING_HREF = '/reading';
 
-/** One book's notes (app/rebuild/reading/[slug]). */
+/** One book's notes (app/reading/[slug]). */
 export function bookHref(slug: string) {
   return `${READING_HREF}/${slug}`;
 }
 
-/** A project's or side project's case study (app/rebuild/work/[slug]). */
+/** A project's or side project's case study (app/work/[slug]). */
 export function workHref(slug: string) {
-  return `${BASE}/work/${slug}`;
+  return `/work/${slug}`;
 }

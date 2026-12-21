@@ -8,10 +8,18 @@ const sassLoadPaths = [fileURLToPath(new URL('./src/styles', import.meta.url))];
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   sassOptions: { loadPaths: sassLoadPaths },
+  async redirects() {
+    // Where the new site was previewed before it replaced the old homepage.
+    return [
+      { source: '/rebuild', destination: '/', permanent: true },
+      { source: '/rebuild/:path*', destination: '/:path*', permanent: true },
+    ];
+  },
   async headers() {
+    // Kept out of search results until the content is real (app/layout.tsx).
     return [
       {
-        source: '/rebuild/:path*',
+        source: '/:path*',
         headers: [
           {
             key: 'X-Robots-Tag',

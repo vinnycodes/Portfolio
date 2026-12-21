@@ -1,24 +1,55 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { fontVariables } from '../styles/fonts';
+// Global styles first: tailwind.css declares the cascade layer order, and
+// the first stylesheet to name a layer fixes it. A component imported
+// above them would put its module's `components` layer below the reset.
 import '../styles/tailwind.css';
 import '../styles/global.scss';
+import { fontVariables } from '../styles/fonts';
+
+import { Cursor } from '@/components/ui/Cursor';
+import { InlineScript } from '@/components/ui/InlineScript';
+import { revealInitScript } from '@/lib/reveal';
+import { shortcutsInitScript } from '@/lib/shortcuts';
+import { themeInitScript } from '@/lib/theme';
 
 export const metadata: Metadata = {
-  title: 'Vinny Codes · Frontend Engineer',
+  // Other pages give their own name, e.g. "VinnyCodes · Vinny Builds".
+  title: { default: 'Vinny Builds', template: '%s · Vinny Builds' },
   description:
-    'Frontend engineering portfolio focused on thoughtful, accessible interfaces.',
+    'Portfolio of Vinny Nyamu, a Los Angeles software engineer who recently led software implementation on Meltwater’s global marketing team. Selected work, side projects, and an AI FAQ about his background.',
+  // Kept out of search results until the content is real; next.config.ts
+  // sends the same as a header.
+  robots: {
+    index: false,
+    follow: false,
+    noarchive: true,
+    noimageindex: true,
+  },
 };
 
+/**
+ * Shared by every page: fonts and global styles, the scripts that must run
+ * before first paint, and the custom cursor. The portfolio page's header
+ * and footer are in (site)/layout.tsx; case-study pages have their own.
+ */
 export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
-  // data-theme is set before hydration by themeInitScript (app/rebuild),
-  // so React must not warn about the attribute differing.
+  // data-theme is set before hydration by themeInitScript, so React must
+  // not warn about the attribute differing.
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
-      <body>{children}</body>
+      <body>
+        {/* Runs before the page paints so the saved theme never flashes
+            and reveal targets start hidden instead of jumping. */}
+        <InlineScript
+          html={themeInitScript + revealInitScript + shortcutsInitScript}
+        />
+        {children}
+        <Cursor />
+      </body>
     </html>
   );
 }

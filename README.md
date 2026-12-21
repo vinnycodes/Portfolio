@@ -21,8 +21,9 @@ the same React components and design tokens.
 
 ## Status
 
-The new design lives at `/rebuild`, hidden from search engines, until its
-content is real. The old homepage stays at `/` until then. Remaining work is in
+The new design is the homepage, with placeholder content, and is kept out of
+search results until that content is real. Old `/rebuild` links redirect to
+the same pages. Remaining work is in
 the [execution plan](docs/plans/portfolio-v3-execution-plan.md).
 
 ## Styling
@@ -39,8 +40,6 @@ apps/web/src/styles/
 ├── global.scss     # Base rules; imports the partials below
 ├── _themes.scss    # Dark theme and responsive token values
 ├── _reveal.scss    # Text and block reveal animations
-├── _actions.scss   # Old homepage's buttons and links
-├── _legacy.scss    # Old homepage's styles, removed at launch
 ├── scss/           # Breakpoints, functions, and mixins (@use 'scss' as *)
 ├── fonts.ts        # Web fonts
 └── *.test.ts       # Fail when the styling rules are broken

@@ -9,7 +9,7 @@ import { Work } from '@/components/sections/Work';
 import { mockPortfolioContent } from '@/data/mock/portfolio';
 import { mockVisitors } from '@/data/mock/visitors';
 
-function RebuildComposition() {
+function HomeComposition() {
   return (
     <div className="min-h-svh">
       <Header site={mockPortfolioContent.site} />
@@ -43,11 +43,11 @@ function RebuildComposition() {
 }
 
 const meta = {
-  title: 'Pages/Rebuild',
-  component: RebuildComposition,
+  title: 'Pages/Home',
+  component: HomeComposition,
   parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],
-} satisfies Meta<typeof RebuildComposition>;
+} satisfies Meta<typeof HomeComposition>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

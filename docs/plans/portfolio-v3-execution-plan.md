@@ -150,7 +150,7 @@ Commit example environment files, never credentials.
 
 ## Phase 9: Launch Verification
 
-1. Style cleanup: remove the legacy homepage styles and components, then shake out every unused token, CSS custom property, SCSS variable, mixin, function, class, and `prtfo-*` role across `tailwind.css`, `typography.css`, `_themes.scss`, `styles/scss/`, and component modules.
+1. Style cleanup (the legacy homepage is already removed): shake out every unused token, CSS custom property, SCSS variable, mixin, function, class, and `prtfo-*` role across `tailwind.css`, `typography.css`, `_themes.scss`, `styles/scss/`, and component modules.
 2. Run formatting, framework checks, tests where present, and production builds across the monorepo.
 3. Verify Vercel preview and production deployment behavior.
 4. Verify Prismic publishing and rebuild hooks.
