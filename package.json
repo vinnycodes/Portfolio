@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "eslint": "9.39.5",
-    "eslint-config-next": "latest",
+    "eslint-config-next": "16.5.1",
     "eslint-plugin-storybook": "10.6.1",
     "prettier": "3.9.9",
     "turbo": "2.11.5",

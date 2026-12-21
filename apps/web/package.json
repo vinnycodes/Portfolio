@@ -18,13 +18,13 @@
     "preview": "next start"
   },
   "dependencies": {
-    "@prismicio/client": "latest",
-    "@prismicio/next": "latest",
+    "@prismicio/client": "7.23.1",
+    "@prismicio/next": "3.0.0",
     "clsx": "^2.1.1",
     "gsap": "^3.15.1",
-    "next": "latest",
-    "react": "latest",
-    "react-dom": "latest",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
@@ -33,17 +33,17 @@
     "@storybook/addon-themes": "10.6.1",
     "@storybook/addon-vitest": "10.6.1",
     "@storybook/nextjs-vite": "10.6.1",
-    "@tailwindcss/postcss": "latest",
-    "@types/node": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@vitest/browser": "4.1.0",
     "@vitest/browser-playwright": "4.1.0",
     "@vitest/runner": "4.1.0",
     "playwright": "1.63.0",
-    "sass": "latest",
+    "sass": "1.108.2",
     "storybook": "10.6.1",
-    "tailwindcss": "latest",
+    "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vitest": "4.1.0"
   }
