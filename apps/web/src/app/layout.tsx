@@ -15,7 +15,7 @@ import { shortcutsInitScript } from '@/lib/shortcuts';
 import { themeInitScript } from '@/lib/theme';
 
 export const metadata: Metadata = {
-  // Other pages give their own name, e.g. "VinnyCodes · Vinny Builds".
+  // Other pages give their own name, e.g. "VinnyBuilds · Vinny Builds".
   title: { default: 'Vinny Builds', template: '%s · Vinny Builds' },
   description:
     'Portfolio of Vinny Nyamu, a Los Angeles software engineer who recently led software implementation on Meltwater’s global marketing team. Selected work, side projects, and an AI FAQ about his background.',

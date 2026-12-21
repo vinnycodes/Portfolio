@@ -3,8 +3,8 @@ import type { Page } from 'playwright/test';
 
 const dialog = (page: Page, name: string) =>
   page.getByRole('dialog', { name, exact: true });
-const vinnyCodes = (page: Page) =>
-  page.getByRole('link', { name: /View case study.*VinnyCodes/ });
+const vinnyBuilds = (page: Page) =>
+  page.getByRole('link', { name: /View case study.*VinnyBuilds/ });
 
 /** Clicks the reads card's corner: its middle is covered by the books. */
 const openReads = (page: Page) =>
@@ -29,16 +29,16 @@ test.describe('case studies', () => {
   test('opens over the page, and Close returns to the link', async ({
     page,
   }) => {
-    await vinnyCodes(page).click();
-    await expectOpen(page, 'VinnyCodes');
-    await expect(page).toHaveURL('/work/vinnycodes');
+    await vinnyBuilds(page).click();
+    await expectOpen(page, 'VinnyBuilds');
+    await expect(page).toHaveURL('/work/vinnybuilds');
 
-    await dialog(page, 'VinnyCodes')
+    await dialog(page, 'VinnyBuilds')
       .getByRole('button', { name: 'Close' })
       .click();
-    await expect(dialog(page, 'VinnyCodes')).toHaveCount(0);
+    await expect(dialog(page, 'VinnyBuilds')).toHaveCount(0);
     await expect(page).toHaveURL('/');
-    await expect(vinnyCodes(page)).toBeFocused();
+    await expect(vinnyBuilds(page)).toBeFocused();
   });
 
   test('keyboard opens it, stays inside, and Escape closes', async ({
@@ -65,20 +65,20 @@ test.describe('case studies', () => {
   });
 
   test('Back closes it and Forward opens it again', async ({ page }) => {
-    await vinnyCodes(page).click();
-    await expectOpen(page, 'VinnyCodes');
+    await vinnyBuilds(page).click();
+    await expectOpen(page, 'VinnyBuilds');
     await page.goBack();
-    await expect(dialog(page, 'VinnyCodes')).toHaveCount(0);
+    await expect(dialog(page, 'VinnyBuilds')).toHaveCount(0);
     await page.goForward();
-    await expectOpen(page, 'VinnyCodes');
+    await expectOpen(page, 'VinnyBuilds');
   });
 
   test('Back partway through opening turns it around', async ({ page }) => {
-    await vinnyCodes(page).click();
-    await expect(dialog(page, 'VinnyCodes')).toBeAttached();
+    await vinnyBuilds(page).click();
+    await expect(dialog(page, 'VinnyBuilds')).toBeAttached();
     await page.waitForTimeout(500);
     await page.goBack();
-    await expect(dialog(page, 'VinnyCodes')).toHaveCount(0);
+    await expect(dialog(page, 'VinnyBuilds')).toHaveCount(0);
     // Nothing is left locked or moved.
     expect(
       await page.evaluate(() => ({
@@ -185,7 +185,7 @@ test.describe('without JavaScript', () => {
 
   test('cards link to their pages', async ({ page }) => {
     await page.goto('/');
-    await vinnyCodes(page).click();
-    await expect(page).toHaveURL('/work/vinnycodes');
+    await vinnyBuilds(page).click();
+    await expect(page).toHaveURL('/work/vinnybuilds');
   });
 });

@@ -59,8 +59,10 @@ test('turning around partway leaves the FAQ readable', async ({ page }) => {
 });
 
 test('is out of reach while a case study is open', async ({ page }) => {
-  await page.getByRole('link', { name: /View case study.*VinnyCodes/ }).click();
-  await expect(page.getByRole('dialog', { name: 'VinnyCodes' })).toBeVisible();
+  await page
+    .getByRole('link', { name: /View case study.*VinnyBuilds/ })
+    .click();
+  await expect(page.getByRole('dialog', { name: 'VinnyBuilds' })).toBeVisible();
   // Inert elements can't be focused. (getByRole still finds them.)
   await button(page).focus();
   await expect(button(page)).not.toBeFocused();

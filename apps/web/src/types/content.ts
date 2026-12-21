@@ -26,7 +26,7 @@ export interface NavigationItem extends LinkContent {
 export interface BrandContent {
   /** Plain part of the wordmark, e.g. "Vinny". */
   prefix: string;
-  /** Gradient-highlighted part, e.g. "Codes". */
+  /** Gradient-highlighted part, e.g. "Builds". */
   accent: string;
   /** Decorative emoji before the wordmark (hidden from assistive tech). */
   emoji: string;

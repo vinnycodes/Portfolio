@@ -11,8 +11,8 @@ test('the portfolio is the homepage', async ({ page }) => {
 test('old preview links lead to the same pages', async ({ page }) => {
   await page.goto('/rebuild');
   await expect(page).toHaveURL('/');
-  await page.goto('/rebuild/work/vinnycodes');
-  await expect(page).toHaveURL('/work/vinnycodes');
+  await page.goto('/rebuild/work/vinnybuilds');
+  await expect(page).toHaveURL('/work/vinnybuilds');
 });
 
 test('an unknown address gets the 404 page', async ({ page }) => {
