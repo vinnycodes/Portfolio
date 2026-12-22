@@ -4,6 +4,36 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - Particles keep to the side on the FlightStory page
+
+### What
+
+- `startParticles` takes `aside` (set by `FlightHero/Stage.tsx`). Once
+  the headline's words loosen, the field stays in the space right of the
+  content column, from `--layout-max-width` and `--layout-gutter`, and
+  draws only on the back canvas.
+- In that mode the field doesn't widen toward the pointer, gather on
+  `data-particles-perch` elements, bounce off `data-particles-avoid`
+  ones, or push away from the pointer. Those were what moved particles
+  over the content while scrolling.
+- The home page (`Hero/Aura.tsx`) is unchanged.
+
+### Learnings
+
+- Measured at 1440px: lit pixels start at x 1268 and the content ends at 1249. At 375px the field is a strip in the 24px gutter. Nothing is
+  drawn on the front canvas once scrolled.
+- The hero cards reach past the content edge, but their solid
+  backgrounds sit above the back canvas, so the field passes behind them.
+
+### Pitfalls
+
+- At widths just above the content column (about 1120px) the side space
+  is only the gutter, so the field is a thin strip there too.
+- Judge the motion in a normal browser: the hidden in-app pane runs at a
+  couple of frames a second.
+
+---
+
 ## 2026-12-21 - Link previews for the FlightStory site
 
 ### What

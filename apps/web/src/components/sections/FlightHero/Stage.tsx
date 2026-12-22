@@ -22,7 +22,7 @@ export function Stage({ children }: { children: ReactNode }) {
     const title = el?.querySelector('h1');
     if (!el || !title || matchMedia('(prefers-reduced-motion: reduce)').matches)
       return;
-    const stopParticles = startParticles(title, { words: true });
+    const stopParticles = startParticles(title, { words: true, aside: true });
 
     let px = 0;
     let py = 0;

@@ -20,11 +20,17 @@
  * particles into new text before it changes. Under reduced motion nothing
  * is drawn in this mode and the words stay as they are.
  *
+ * With `aside` (the FlightStory page), the scrolled field keeps to the
+ * space right of the content column (`--layout-max-width` and
+ * `--layout-gutter`) and stays behind the page: it doesn't widen toward
+ * the pointer, gather on perches or bounce off avoided elements, so it
+ * never sits on or moves across what's being read.
+ *
  * @returns A cleanup function that stops the loop and removes the canvases.
  */
 export function startParticles(
   anchor: HTMLElement,
-  { words = false }: { words?: boolean } = {}
+  { words = false, aside = false }: { words?: boolean; aside?: boolean } = {}
 ): (() => void) | undefined {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (words && still) return undefined;
@@ -158,6 +164,8 @@ export function startParticles(
   let bx = 0;
   let by = 0;
   let R0 = 0;
+  /** Aside: the width right of the content column, in px. */
+  let side = 0;
   let mx = -9999;
   let my = -9999;
   let t0 = performance.now();
@@ -272,6 +280,16 @@ export function startParticles(
     bx = ar.left + ar.width / 2;
     by = ar.top + scrollY + ar.height / 2;
     R0 = ar.width * 0.4;
+    // Where the content column ends: centered, at most its max width,
+    // with the gutter inside (components/layout/Section).
+    const root = getComputedStyle(document.documentElement);
+    const rem = parseFloat(root.fontSize) || 16;
+    const px = (name: string) => {
+      const value = root.getPropertyValue(name).trim();
+      return parseFloat(value) * (value.endsWith('rem') ? rem : 1) || 0;
+    };
+    const column = Math.min(W, px('--layout-max-width') || W);
+    side = W - ((W + column) / 2 - px('--layout-gutter'));
     if (words && P.length) setType();
   }
 
@@ -360,7 +378,7 @@ export function startParticles(
     const mob = W < 820;
     const hxp = mob ? W * 0.9 : W * 0.86;
     const hvt =
-      !still && mx > -999
+      !still && !aside && mx > -999
         ? Math.max(0, 1 - Math.abs(mx - hxp) / (mob ? 120 : 300))
         : 0;
     hvs += (hvt - hvs) * 0.08 * dt;
@@ -383,7 +401,7 @@ export function startParticles(
     }
 
     // Occasionally send a few particles to perch on a visible element.
-    if (!still && e > 0.5 && t > nextAway) {
+    if (!still && !aside && e > 0.5 && t > nextAway) {
       nextAway = t + 2.2 + Math.random() * 2.5;
       const els = Array.from(
         document.querySelectorAll('[data-particles-perch]')
@@ -431,7 +449,10 @@ export function startParticles(
       if (words) q.y -= dsy * (1 - e);
       const tx0 = words ? q.wx : cx + Math.cos(q.a) * q.r * R;
       const ty0 = words ? q.wy - sy : cy + Math.sin(q.a) * q.r * R;
-      const bw = (mob ? W * 0.3 : W * 0.23) * (1 + 0.55 * hvs);
+      // Aside: within the space past the content, short of its edge.
+      const bw = aside
+        ? Math.max(8, side - 6)
+        : (mob ? W * 0.3 : W * 0.23) * (1 + 0.55 * hvs);
       const hz = q.f ? 1 : -1;
       const hxx =
         W +
@@ -445,6 +466,8 @@ export function startParticles(
       let tx = tx0 + (hxx - tx0) * e;
       let ty = ty0 + (hyy - ty0) * e;
       let depth = e > 0.5 ? hz : q.f || words ? 1 : -1;
+      // Aside: behind the page as soon as the words start to loosen.
+      if (aside && e > 0.1) depth = -1;
       if (!still && q.away > t) {
         tx = q.ax + Math.sin(t * 3 + q.ph) * 3;
         ty = q.ay + Math.cos(t * 2.6 + q.ph) * 3;
@@ -483,7 +506,8 @@ export function startParticles(
         const mdx = q.x - mx;
         const mdy = q.y - my;
         const md = Math.sqrt(mdx * mdx + mdy * mdy);
-        if (md < 140 && md > 0.01) {
+        // Aside: only while they're still the headline, not in the field.
+        if (md < 140 && md > 0.01 && !(aside && e > 0.1)) {
           const f = Math.pow(1 - md / 140, 2) * (1.4 + hvs * 1.2);
           q.vx += (mdx / md) * f * dt + (-mdy / md) * f * 0.4 * dt;
           q.vy += (mdy / md) * f * dt + (mdx / md) * f * 0.4 * dt;
@@ -496,7 +520,7 @@ export function startParticles(
         q.y += q.vy * dt;
 
         // Bounce off the nearest edge of an avoided element.
-        if (e > 0.4 && q.k > 0.3 && q.away <= t) {
+        if (!aside && e > 0.4 && q.k > 0.3 && q.away <= t) {
           for (const c of rects) {
             if (q.x > c.l && q.x < c.r && q.y > c.t && q.y < c.b) {
               const dl = q.x - c.l;
