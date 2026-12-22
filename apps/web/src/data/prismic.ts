@@ -229,8 +229,32 @@ export function toRead({
     why: text(data.why),
     lessons: column(data.lessons, 'lesson'),
     applying: text(data.applying),
+    hasNotes: Boolean(
+      text(data.why) || text(data.applying) || list(data.lessons).length
+    ),
   };
 }
+
+/** A note page as a note. */
+export function toNote({
+  uid,
+  data,
+}: Content.NoteDocument): PortfolioContent['notes'][number] {
+  return {
+    ...verified,
+    slug: uid,
+    title: text(data.title),
+    body: paragraphs(data.body),
+    href: url(data.link),
+    image: image(data.image),
+  };
+}
+
+/** A Current page's title and intro. */
+const copy = (data: { title: Text; intro: Text }) => ({
+  title: text(data.title),
+  intro: optional(data.intro),
+});
 
 /** Current inspiration's groups of links, dropping rows without a URL. */
 export function toInspiration({
@@ -268,7 +292,13 @@ const emptyHome = (): HomeContent => ({
   play: noCopy,
   sideProjects: [],
   reading: [],
+  notes: [],
   inspiration: [],
+  collections: {
+    reading: { title: 'Current reads' },
+    notes: { title: 'Current notes' },
+    inspiration: { title: 'Current inspiration' },
+  },
   about: noCopy,
   experience: [],
   awards: [],
@@ -348,6 +378,7 @@ export function toHome(
           'current_reads'
         );
         if (reads) {
+          home.collections = { ...home.collections, reading: copy(reads.data) };
           home.reading = followAll<Content.ReadDocument, 'read'>(
             reads.data.reads,
             'read',
@@ -360,7 +391,27 @@ export function toHome(
           linked,
           'current_inspiration'
         );
-        if (inspiration) home.inspiration = toInspiration(inspiration);
+        if (inspiration) {
+          home.collections = {
+            ...home.collections,
+            inspiration: copy(inspiration.data),
+          };
+          home.inspiration = toInspiration(inspiration);
+        }
+        const notes = follow<Content.CurrentNotesDocument>(
+          slice.primary.notes,
+          linked,
+          'current_notes'
+        );
+        if (notes) {
+          home.collections = { ...home.collections, notes: copy(notes.data) };
+          home.notes = followAll<Content.NoteDocument, 'note'>(
+            notes.data.notes,
+            'note',
+            linked,
+            'note'
+          ).map(toNote);
+        }
         break;
       }
       case 'about':

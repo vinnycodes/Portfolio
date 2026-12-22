@@ -5,6 +5,8 @@ import { workHref } from '@/lib/routes';
 import type {
   FeaturedSideProjectContent,
   InspirationGroup,
+  NoteItem,
+  PortfolioContent,
   ReadingItem,
   SectionCopy,
   SideProjectContent,
@@ -20,13 +22,15 @@ interface PlayProps {
   /** Hidden when the Play slice picks none. */
   featuredSideProject?: FeaturedSideProjectContent;
   inspiration: readonly InspirationGroup[];
+  notes: readonly NoteItem[];
   reading: readonly ReadingItem[];
+  collections: PortfolioContent['collections'];
 }
 
 /**
  * Side projects and influences (design: #play): project cards with
- * pixel-art scenes, the "How this site is built" card, then link lists
- * and current reads. Project cards and the reads card open a case study
+ * pixel-art scenes, the "How this site is built" card, then the Current
+ * inspiration, notes and reads cards. Project cards and the reads card open a case study
  * (see {@link CaseStudyLink}).
  */
 export function Play({
@@ -34,7 +38,9 @@ export function Play({
   sideProjects,
   featuredSideProject,
   inspiration,
+  notes,
   reading,
+  collections,
 }: PlayProps) {
   return (
     <Section.Root id="play" aria-labelledby="play-title">
@@ -80,7 +86,12 @@ export function Play({
           <FeaturedSideProject content={featuredSideProject} />
         ) : null}
       </div>
-      <Lists inspiration={inspiration} reading={reading} />
+      <Lists
+        inspiration={inspiration}
+        notes={notes}
+        reading={reading}
+        collections={collections}
+      />
     </Section.Root>
   );
 }

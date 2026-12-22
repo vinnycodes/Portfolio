@@ -4,13 +4,28 @@ import { expect, userEvent, within } from 'storybook/test';
 import { Play } from '@/components/sections/Play';
 import { portfolioFixture } from '@/stories/fixtures';
 
-const { play, sideProjects, featuredSideProject, inspiration, reading } =
-  portfolioFixture;
+const {
+  play,
+  sideProjects,
+  featuredSideProject,
+  inspiration,
+  notes,
+  reading,
+  collections,
+} = portfolioFixture;
 
 const meta = {
   title: 'Content/Play',
   component: Play,
-  args: { copy: play, sideProjects, featuredSideProject, inspiration, reading },
+  args: {
+    copy: play,
+    sideProjects,
+    featuredSideProject,
+    inspiration,
+    notes,
+    reading,
+    collections,
+  },
   parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],
 } satisfies Meta<typeof Play>;

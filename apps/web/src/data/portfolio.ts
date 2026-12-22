@@ -28,7 +28,9 @@ const LINKED_TYPES = [
   'project',
   'side_project',
   'read',
+  'note',
   'current_reads',
+  'current_notes',
   'current_inspiration',
 ] as const;
 

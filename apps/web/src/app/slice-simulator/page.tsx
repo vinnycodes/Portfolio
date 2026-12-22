@@ -67,6 +67,8 @@ export default async function SliceSimulatorPage({
                 featuredSideProject={content.featuredSideProject}
                 inspiration={content.inspiration}
                 reading={content.reading}
+                notes={content.notes}
+                collections={content.collections}
               />
             );
           case 'about':

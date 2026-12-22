@@ -13,3 +13,14 @@ export function bookHref(slug: string) {
 export function workHref(slug: string) {
   return `/work/${slug}`;
 }
+
+/** Current notes (app/notes). */
+export const NOTES_HREF = '/notes';
+
+/** One note (app/notes/[slug]). */
+export function noteHref(slug: string) {
+  return `${NOTES_HREF}/${slug}`;
+}
+
+/** Current inspiration (app/inspiration). */
+export const INSPIRATION_HREF = '/inspiration';

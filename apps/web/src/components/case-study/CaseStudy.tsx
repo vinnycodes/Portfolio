@@ -4,9 +4,8 @@ import type { CSSProperties, ComponentProps } from 'react';
 import { PixelArt } from '@/components/sections/Play/PixelArt';
 import { ProjectShot, focal } from '@/components/sections/Work/ProjectShot';
 import { Tag } from '@/components/ui/Tag';
-import type { CaseStudyContent } from '@/data/case-studies';
+import type { CaseStudyContent, CaseStudyEntry } from '@/data/case-studies';
 import { cn } from '@/lib/cn';
-import { bookHref } from '@/lib/routes';
 import type { CaseStudySection } from '@/types/content';
 
 import styles from './CaseStudy.module.scss';
@@ -80,6 +79,24 @@ function SectionBody({ section }: { section: CaseStudySection }) {
       </ul>
     );
   }
+  if (section.type === 'links') {
+    return (
+      <ul className="my-1.5">
+        {section.items.map((link) => (
+          <li key={link.href} className="border-b border-border py-2.75">
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noreferrer' : undefined}
+              className="hover:underline"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   if (section.type === 'metrics') {
     return (
       <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5">
@@ -117,6 +134,56 @@ export function SectionBlock({
   );
 }
 
+/**
+ * One card in a list page's grid (design: .bk): a book or note opens its
+ * own case study; a book with only a link opens that link in a new tab.
+ */
+function Entry({
+  entry,
+  as: Heading,
+}: {
+  entry: CaseStudyEntry;
+  as: 'h2' | 'h3';
+}) {
+  const cover = 'before:absolute before:inset-0 before:rounded-card';
+  return (
+    <li data-study-card className={styles.book}>
+      <Tag size="sm">{entry.tag}</Tag>
+      <Heading className="mt-2 mb-1.5 font-sans text-ui leading-body font-semibold">
+        {entry.external ? (
+          <a
+            href={entry.href}
+            target="_blank"
+            rel="noreferrer"
+            className={cover}
+          >
+            {entry.title}
+          </a>
+        ) : (
+          <CaseStudyLink href={entry.href} className={cover}>
+            {entry.title}
+          </CaseStudyLink>
+        )}
+      </Heading>
+      {entry.subtitle ? (
+        <p className="text-ui text-text-muted">{entry.subtitle}</p>
+      ) : null}
+      {entry.summary ? <p className="mt-1.5 text-ui">{entry.summary}</p> : null}
+      {entry.points?.length ? (
+        <ul className="mt-1.5 list-disc pl-5 text-ui">
+          {entry.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      ) : null}
+      <p aria-hidden="true" className="mt-3.5 text-sm text-text-muted">
+        {entry.external ? 'Open link' : 'Open page'}{' '}
+        <span className="font-symbol">↗</span>
+      </p>
+    </li>
+  );
+}
+
 /** Screenshot grid; the first spans both columns (design: .cxr). */
 function Gallery({ images }: { images: CaseStudyContent['gallery'] }) {
   return (
@@ -146,7 +213,7 @@ export function CaseStudy({
   // One level below the title, so no page skips a heading level.
   const Subheading = Heading === 'h1' ? 'h2' : 'h3';
 
-  const narrow = !study.media && !study.books;
+  const narrow = !study.media && !study.entries;
 
   return (
     <div
@@ -228,35 +295,19 @@ export function CaseStudy({
         />
       ))}
 
-      {study.books ? (
+      {study.body?.map((text) => (
+        <p key={text} className="my-4 leading-[1.65]" {...rise(3)}>
+          {text}
+        </p>
+      ))}
+
+      {study.entries ? (
         <ul
           className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-3.5"
           {...rise(3)}
         >
-          {study.books.map((book) => (
-            <li key={book.slug} data-study-card className={styles.book}>
-              <Tag size="sm">Book</Tag>
-              <Subheading className="mt-2 mb-1.5 font-sans text-ui leading-body font-semibold">
-                <CaseStudyLink
-                  href={bookHref(book.slug)}
-                  className="before:absolute before:inset-0 before:rounded-card"
-                >
-                  {book.title}
-                </CaseStudyLink>
-              </Subheading>
-              {book.author ? (
-                <p className="text-ui text-text-muted">{book.author}</p>
-              ) : null}
-              <p className="mt-1.5 text-ui">{book.note}</p>
-              <ul className="mt-1.5 list-disc pl-5 text-ui">
-                {book.lessons.slice(0, 2).map((lesson) => (
-                  <li key={lesson}>{lesson}</li>
-                ))}
-              </ul>
-              <p aria-hidden="true" className="mt-3.5 text-sm text-text-muted">
-                Open page <span className="font-symbol">↗</span>
-              </p>
-            </li>
+          {study.entries.map((entry) => (
+            <Entry key={entry.href} entry={entry} as={Subheading} />
           ))}
         </ul>
       ) : null}

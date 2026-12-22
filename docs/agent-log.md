@@ -4,6 +4,16 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - Current Notes and Inspiration Pages
+
+**What:** Play's bottom row is three matching cards: Current inspiration, Current notes and Current reads. Each lists a few rows and opens its page as a case study (`/inspiration`, `/notes`, `/reading`); each note opens at `/notes/:uid`. The pages' titles and intros come from the Current documents in Prismic. A read with no notes (why, lessons or applying) gets no page and links straight to its link. The case study's book grid became a general list of entries, and inspiration groups render as a new `links` section.
+
+**Learnings:** One "collection" shape (card in Play, case study with entries) covers reads, notes and inspiration, so adding a fourth list is data, not UI.
+
+**Pitfalls:**
+
+- A card with no rows is hidden, so Current notes only appears once a note is published.
+
 ## 2026-12-21 - Prismic Is the Only Content Source
 
 **What:** The site no longer falls back to the mock. Content comes from Prismic's Home slices and the documents they link to; the settings, the FAQ chat's lines and its answers stay in `data/site.ts` until the AI FAQ. A section without a slice renders empty, and the featured side project's panel is hidden when Play picks none. The mock moved to `stories/fixtures.ts` for Storybook only.

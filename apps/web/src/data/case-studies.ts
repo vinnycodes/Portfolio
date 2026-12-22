@@ -1,6 +1,13 @@
 import { cache } from 'react';
 
-import { READING_HREF, bookHref, workHref } from '@/lib/routes';
+import {
+  INSPIRATION_HREF,
+  NOTES_HREF,
+  READING_HREF,
+  bookHref,
+  noteHref,
+  workHref,
+} from '@/lib/routes';
 import type {
   CaseStudySection,
   CaseStudyTransition,
@@ -14,8 +21,8 @@ import type {
 import { getPortfolioContent } from './portfolio';
 
 /**
- * One case study, whatever it came from (project, side project, book or
- * the reading list), ready for components/case-study/CaseStudy.tsx.
+ * One case study, whatever it came from (project, side project, book,
+ * note, or a Current reads, notes or inspiration page), ready for components/case-study/CaseStudy.tsx.
  */
 export interface CaseStudyContent {
   /** Its own page, and the address shown while the overlay is open. */
@@ -34,12 +41,37 @@ export interface CaseStudyContent {
   sections: readonly CaseStudySection[];
   /** Screenshots after the sections. */
   gallery: readonly ProjectImage[];
-  /** Books with notes; the reading list only. */
-  books?: readonly ReadingItem[];
+  /** Paragraphs under the header, without a section heading; notes only. */
+  body?: readonly string[];
+  /** Cards linking to other pages; the list pages only. */
+  entries?: readonly CaseStudyEntry[];
   /** Somewhere to read more, after the intro; books only. */
   moreHref?: string;
   /** The overlay's close button. Defaults to "Close". */
   closeLabel?: string;
+}
+
+/** A card on a list page: a book, a note, or a book with only a link. */
+export interface CaseStudyEntry {
+  tag: string;
+  title: string;
+  href: string;
+  /** Opens in a new tab instead of a case study. */
+  external?: boolean;
+  subtitle?: string;
+  summary?: string;
+  points?: readonly string[];
+}
+
+/**
+ * Where a book leads: its notes page, or straight to its link when it
+ * has no notes. Undefined when it has neither.
+ */
+export function bookLink(
+  book: ReadingItem
+): { href: string; external: boolean } | undefined {
+  if (book.hasNotes) return { href: bookHref(book.slug), external: false };
+  return book.href ? { href: book.href, external: true } : undefined;
 }
 
 /** Used by cards that don't choose one (design: DEF). */
@@ -80,44 +112,106 @@ export function toCaseStudies(content: PortfolioContent): CaseStudyContent[] {
     })
   );
 
-  const books = content.reading.map((book): CaseStudyContent => ({
-    href: bookHref(book.slug),
-    transition: 'expand',
-    eyebrow: 'Book notes',
-    title: book.title,
-    intro: book.author ? `By ${book.author}. ${book.note}` : book.note,
-    moreHref: book.href,
-    sections: [
-      {
-        type: 'narrative',
-        heading: 'Why I picked it up',
-        body: [book.why],
-      },
-      { type: 'list', heading: 'Key lessons', items: book.lessons },
-      {
-        type: 'narrative',
-        heading: 'How I am applying it',
-        body: [book.applying],
-      },
-    ],
-    gallery: [],
-    closeLabel: 'Back',
-  }));
+  const books = content.reading
+    .filter((book) => book.hasNotes)
+    .map((book): CaseStudyContent => ({
+      href: bookHref(book.slug),
+      transition: 'expand',
+      eyebrow: 'Book notes',
+      title: book.title,
+      intro: book.author ? `By ${book.author}. ${book.note}` : book.note,
+      moreHref: book.href,
+      sections: [
+        {
+          type: 'narrative',
+          heading: 'Why I picked it up',
+          body: [book.why],
+        },
+        { type: 'list', heading: 'Key lessons', items: book.lessons },
+        {
+          type: 'narrative',
+          heading: 'How I am applying it',
+          body: [book.applying],
+        },
+      ],
+      gallery: [],
+      closeLabel: 'Back',
+    }));
+
+  const notes = content.notes.map((note): CaseStudyContent => {
+    const [lead = '', ...body] = note.body;
+    return {
+      href: noteHref(note.slug),
+      transition: 'expand',
+      eyebrow: 'Note',
+      title: note.title,
+      intro: lead,
+      body,
+      moreHref: note.href,
+      media: note.image ? { kind: 'image', image: note.image } : undefined,
+      sections: [],
+      gallery: [],
+      closeLabel: 'Back',
+    };
+  });
+
+  const { collections } = content;
 
   return [
     ...projects,
     ...sideProjects,
     ...books,
+    ...notes,
     {
       href: READING_HREF,
       transition: 'slide-over',
       eyebrow: 'Lessons',
-      title: 'Current reads',
-      intro:
-        'What I am reading and the lessons I am taking from each. Replace these placeholders with your own notes.',
+      title: collections.reading.title,
+      intro: collections.reading.intro ?? '',
       sections: [],
       gallery: [],
-      books: content.reading,
+      entries: content.reading.flatMap((book): CaseStudyEntry[] => {
+        const link = bookLink(book);
+        if (!link) return [];
+        return [
+          {
+            ...link,
+            tag: 'Book',
+            title: book.title,
+            subtitle: book.author,
+            summary: book.note || undefined,
+            points: book.lessons.slice(0, 2),
+          },
+        ];
+      }),
+    },
+    {
+      href: NOTES_HREF,
+      transition: 'slide-over',
+      eyebrow: 'Notes',
+      title: collections.notes.title,
+      intro: collections.notes.intro ?? '',
+      sections: [],
+      gallery: [],
+      entries: content.notes.map((note) => ({
+        tag: 'Note',
+        title: note.title,
+        href: noteHref(note.slug),
+        summary: note.body[0],
+      })),
+    },
+    {
+      href: INSPIRATION_HREF,
+      transition: 'slide-over',
+      eyebrow: 'Inspiration',
+      title: collections.inspiration.title,
+      intro: collections.inspiration.intro ?? '',
+      sections: content.inspiration.map((group) => ({
+        type: 'links',
+        heading: group.heading,
+        items: group.items,
+      })),
+      gallery: [],
     },
   ];
 }

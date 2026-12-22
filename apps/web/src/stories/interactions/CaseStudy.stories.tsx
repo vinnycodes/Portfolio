@@ -40,7 +40,9 @@ function Demo({ transition }: DemoProps) {
     sideProjects,
     featuredSideProject,
     inspiration,
+    notes,
     reading,
+    collections,
   } = portfolioFixture;
   return (
     <CaseStudyProvider
@@ -59,6 +61,8 @@ function Demo({ transition }: DemoProps) {
         featuredSideProject={featuredSideProject}
         inspiration={inspiration}
         reading={reading}
+        notes={notes}
+        collections={collections}
       />
     </CaseStudyProvider>
   );

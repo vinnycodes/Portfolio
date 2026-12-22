@@ -29,6 +29,8 @@ function HomeComposition() {
           featuredSideProject={portfolioFixture.featuredSideProject}
           inspiration={portfolioFixture.inspiration}
           reading={portfolioFixture.reading}
+          notes={portfolioFixture.notes}
+          collections={portfolioFixture.collections}
         />
         <About
           copy={portfolioFixture.about}

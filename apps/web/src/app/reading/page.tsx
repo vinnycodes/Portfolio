@@ -5,7 +5,10 @@ import { CaseStudyPage } from '@/components/case-study/CaseStudyPage';
 import { getCaseStudy } from '@/data/case-studies';
 import { READING_HREF } from '@/lib/routes';
 
-export const metadata: Metadata = { title: 'Current reads' };
+export async function generateMetadata(): Promise<Metadata> {
+  const study = await getCaseStudy(READING_HREF);
+  return study ? { title: study.title, description: study.intro } : {};
+}
 
 /** Reading notes. */
 export default async function ReadingRoute() {

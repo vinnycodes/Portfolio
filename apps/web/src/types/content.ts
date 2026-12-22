@@ -92,6 +92,11 @@ export type CaseStudySection =
       items: readonly string[];
     }
   | {
+      type: 'links';
+      heading: string;
+      items: readonly LinkContent[];
+    }
+  | {
       type: 'metrics';
       heading: string;
       items: readonly { label: string; value: string }[];
@@ -204,6 +209,21 @@ export interface ReadingItem extends ReviewableContent {
   lessons: readonly string[];
   /** How the lessons are being applied. */
   applying: string;
+  /**
+   * Whether there is anything to read on its own page (why, lessons or
+   * applying). Without notes, the book links straight to `href`.
+   */
+  hasNotes: boolean;
+}
+
+/** A short note: an idea, a link worth keeping, an observation. */
+export interface NoteItem extends ReviewableContent {
+  slug: string;
+  title: string;
+  body: readonly string[];
+  /** The link or source it is about. */
+  href?: string;
+  image?: ImageContent;
 }
 
 export interface InspirationGroup extends ReviewableContent {
@@ -249,7 +269,10 @@ export interface PortfolioContent {
   experience: readonly TimelineEntry[];
   awards: readonly TimelineEntry[];
   reading: readonly ReadingItem[];
+  notes: readonly NoteItem[];
   inspiration: readonly InspirationGroup[];
+  /** Heading copy for the Current reads, notes and inspiration pages. */
+  collections: Record<'reading' | 'notes' | 'inspiration', SectionCopy>;
   faq: FaqContent;
 }
 

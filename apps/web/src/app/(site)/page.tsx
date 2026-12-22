@@ -22,6 +22,8 @@ export default async function HomeRoute() {
         featuredSideProject={content.featuredSideProject}
         inspiration={content.inspiration}
         reading={content.reading}
+        notes={content.notes}
+        collections={content.collections}
       />
       <About
         copy={content.about}

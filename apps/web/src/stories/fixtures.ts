@@ -35,6 +35,7 @@ const draftBookNotes = {
   why: 'Add what drew you to it and where you were in life.',
   lessons: ['First lesson', 'Second lesson', 'Third lesson'],
   applying: 'Add one concrete thing you changed.',
+  hasNotes: true,
 } as const;
 
 /**
@@ -298,7 +299,50 @@ export const portfolioFixture = {
       slug: 'save-nothing-for-the-next-life',
       title: 'Save Nothing for the Next Life',
     },
+    {
+      status: 'mock',
+      slug: 'link-only-book',
+      title: 'A book with only a link',
+      href: 'https://example.com',
+      note: '',
+      why: '',
+      lessons: [],
+      applying: '',
+      hasNotes: false,
+    },
   ],
+  notes: [
+    {
+      status: 'mock',
+      slug: 'fast',
+      title: 'Fast',
+      body: [
+        'Patrick Collison’s list of ambitious projects that were delivered quickly.',
+        'Add what you take from it.',
+      ],
+      href: 'https://patrickcollison.com/fast',
+    },
+    {
+      status: 'mock',
+      slug: 'placeholder-note',
+      title: 'A placeholder note',
+      body: ['Add a thought, a link worth keeping or an observation.'],
+    },
+  ],
+  collections: {
+    reading: {
+      title: 'Current reads',
+      intro: 'What I am reading and the lessons I am taking from each.',
+    },
+    notes: {
+      title: 'Current notes',
+      intro: 'Ideas and links I keep coming back to.',
+    },
+    inspiration: {
+      title: 'Current inspiration',
+      intro: 'Design and people that inspire me at the moment.',
+    },
+  },
   inspiration: [
     {
       status: 'mock',

@@ -12,7 +12,7 @@ interface Props {
 
 export async function generateStaticParams() {
   const { reading } = await getPortfolioContent();
-  return reading.map(({ slug }) => ({ slug }));
+  return reading.filter((book) => book.hasNotes).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
