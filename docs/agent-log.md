@@ -4,6 +4,85 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - Story's last role no longer stays faded
+
+### What
+
+- The experience list's scrolling box faded its foot all the time, so
+  even scrolled to the end the last role (Elevation Church) looked faded
+  out. The box is now a small client component (`About/Scroller.tsx`)
+  that sets `data-more` while there's more below; the fade only applies
+  then.
+
+---
+
+## 2026-12-22 - "CRM" becomes "Topics"
+
+### What
+
+- The strip's third system was called CRM, but nothing about people is
+  kept, only a tally of topics. It's now "Topics", and its line reads
+  `“quitting” asked 3 times` (or `asked once`) instead of
+  `Saved: quitting (asked 3×)`, which read as if something had quit.
+- The Learn step's sample numbers stay as they are, by choice.
+
+---
+
+## 2026-12-22 - The brief's systems strip tells the truth
+
+### What
+
+- StevensNotes is live, but the strip under the Monday brief still said a
+  topic was "saved" to a CRM and "logged" to a warehouse when nothing
+  was. Both are now real, in Neon:
+  - `topics` (the CRM): one row per topic per environment, with how often
+    and when it was asked. The model names the topic on a last line
+    (`Topic: confidence`).
+  - `events` (the warehouse): one row per answer (`answered` or
+    `no match`, with the number of sources) or episode opened. No
+    question text, IP or visitor id.
+- The answer route saves both once the answer has streamed, then sends a
+  last line (after an ASCII record separator) saying what was saved. A
+  failed save never breaks the answer; the strip says "Not saved".
+- Episode links send a beacon to `/api/stevens-notes/opened` (rate
+  limited under its own key).
+- The strip now reads, e.g., "Found 20 passages · 6 sources cited ·
+  10.5s · Saved: quitting (asked 1×) · Logged, no name kept". On Ship it
+  waits once ("556 episodes, waiting for a question") and the others say
+  what they'll do.
+
+### Learnings
+
+- Rows carry `env` (`VERCEL_ENV`, or "development") instead of writing
+  only on Vercel, so local runs can be tested without counting towards
+  the live site.
+
+### Pitfalls
+
+- The Learn step's funnel (1,900 asked, 820 opened, 570 came back) is
+  still made up. The data to replace the first two now exists; "came
+  back" would need an anonymous cookie.
+
+---
+
+## 2026-12-22 - Why FlightStory keeps Prismic's line breaks
+
+### What
+
+- The quote rendered as one `<p>`, so the blank line between paragraphs
+  in Prismic collapsed into one block. It now splits at blank lines into
+  paragraphs (spaced 0.6em), and single line breaks stay as breaks
+  (`whitespace-pre-line`). The era cards' text keeps line breaks too.
+- The quote is slightly smaller (24–42px, was 28–50px) now that it runs
+  to two paragraphs.
+
+### Learnings
+
+- Prismic Key Text fields keep `\n` in their value; HTML just ignores it
+  unless the markup or `white-space` honours it.
+
+---
+
 ## 2026-12-22 - FlightStory hero buttons are set in Prismic
 
 ### What
@@ -61,6 +140,24 @@ Running log of decisions, learnings, and pitfalls encountered during development
 - The footer FAQ marks a question as "asked here" so it can scroll to the
   answer. The chip adds no answer, so it must not set that mark, or the
   next question asked in the chat window would pull the page to the FAQ.
+
+---
+
+## 2026-12-22 - StevensNotes says what it searches
+
+### What
+
+- The headline is "Hundreds of conversations. One question." (was "What
+  are you stuck on?"), with a line under it: "Explore the ideas, lessons
+  and perspectives shared on The Diary Of A CEO." The box asks "What are
+  you curious about?", and the opening line says answers come from the
+  DOAC podcast. Copy from Vinny's mock, kept in the screen's Anton style.
+- The /stevensnotes description matches.
+
+### Pitfalls
+
+- The new line needed adding to the Envision wireframe's selectors
+  (`.about`), or it would show as text on the sketch.
 
 ---
 

@@ -9,6 +9,7 @@ import type {
 } from '@/types/content';
 
 import styles from './About.module.scss';
+import { Scroller } from './Scroller';
 import { Timeline } from './Timeline';
 
 interface AboutProps {
@@ -64,14 +65,9 @@ export function About({ copy, profile, experience, awards }: AboutProps) {
           <h3 className={groupHeading} data-particles-avoid>
             Experience
           </h3>
-          <div
-            tabIndex={0}
-            role="region"
-            aria-label="Experience, most recent first. Scroll for earlier roles."
-            className={styles.scroller}
-          >
+          <Scroller label="Experience, most recent first. Scroll for earlier roles.">
             <Timeline entries={experience} />
-          </div>
+          </Scroller>
           <p className="mt-2 text-caption text-text-muted">
             Most recent first. Scroll for earlier roles.
           </p>

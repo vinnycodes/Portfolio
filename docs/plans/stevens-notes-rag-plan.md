@@ -56,7 +56,9 @@ search over the real transcripts.
    as the note, with its episode and minute linking to
    `youtube.com/watch?v=<id>&t=<second>`.
 5. **Guard it.** Same Vercel Firewall rate limit and spending cap as Ask
-   Vinny; no conversation is stored.
+   Vinny. No conversation is stored: only each answer's topic and a count
+   of answers and episodes opened, with nothing about the visitor
+   (`lib/stevens-notes/record.ts`).
 
 ## Rules for the answers (draft)
 

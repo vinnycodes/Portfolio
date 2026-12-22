@@ -17,6 +17,17 @@ const cards = [
 ];
 
 /**
+ * Splits plain text from Prismic into paragraphs at blank lines. Single
+ * line breaks stay inside a paragraph (shown by `whitespace-pre-line`).
+ */
+function paragraphs(text: string): string[] {
+  return text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+}
+
+/**
  * Why FlightStory (design: #why): a large quote over a row of tilted era
  * cards that straighten on hover.
  *
@@ -30,14 +41,18 @@ export function Why({ content }: { content: WhyContent }) {
       <Section.Title id="why-title" className="mb-11">
         {content.title}
       </Section.Title>
-      <p
+      <div
         className={cn(
-          'font-display text-[clamp(1.75rem,3.9vw,3.125rem)]/[1.12] tracking-[-0.01em] text-pretty',
+          'font-display text-[clamp(1.5rem,3.2vw,2.625rem)]/[1.12] tracking-[-0.01em] text-pretty',
           styles.quote
         )}
       >
-        {content.quote}
-      </p>
+        {paragraphs(content.quote).map((paragraph) => (
+          <p key={paragraph} className="whitespace-pre-line">
+            {paragraph}
+          </p>
+        ))}
+      </div>
       <ol className={styles.eras}>
         {content.eras.map((era, i) => (
           <li
@@ -50,7 +65,7 @@ export function Why({ content }: { content: WhyContent }) {
             <h3 className="mt-7 mb-2 font-display text-[1.625rem]/[1.1] text-inherit">
               {era.name}
             </h3>
-            <p className="text-base/[1.45]">{era.text}</p>
+            <p className="text-base/[1.45] whitespace-pre-line">{era.text}</p>
           </li>
         ))}
       </ol>

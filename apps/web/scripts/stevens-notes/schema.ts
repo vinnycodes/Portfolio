@@ -9,6 +9,11 @@
  *   its text, its meaning as a vector (`embedding`) and its words for
  *   exact search (`search`, kept up to date by Postgres).
  *
+ * - `topics` (the brief's "Topics"): what people ask about, one row per
+ *   topic with how often and when, kept per environment.
+ * - `events` (the brief's "warehouse"): one row per answer or episode
+ *   opened, with no question, IP or visitor id.
+ *
  * The meaning index (HNSW) is built by index.ts after loading, which is
  * much faster than updating it row by row.
  *
@@ -48,6 +53,28 @@ await sql.query(`
 
 await sql`CREATE INDEX IF NOT EXISTS passages_episode ON passages (episode_id)`;
 await sql`CREATE INDEX IF NOT EXISTS passages_search ON passages USING gin (search)`;
+
+// What's asked, never who asked. `env` keeps local tries and previews
+// apart from the live site (VERCEL_ENV, or "development").
+await sql`
+  CREATE TABLE IF NOT EXISTS topics (
+    env text NOT NULL,
+    topic text NOT NULL,
+    asked integer NOT NULL DEFAULT 1,
+    first_asked timestamptz NOT NULL DEFAULT now(),
+    last_asked timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (env, topic)
+  )`;
+
+await sql`
+  CREATE TABLE IF NOT EXISTS events (
+    id bigserial PRIMARY KEY,
+    env text NOT NULL,
+    kind text NOT NULL,
+    sources smallint,
+    at timestamptz NOT NULL DEFAULT now()
+  )`;
+await sql`CREATE INDEX IF NOT EXISTS events_kind_at ON events (env, kind, at)`;
 
 const [{ version }] = await sql`
   SELECT extversion AS version FROM pg_extension WHERE extname = 'vector'`;

@@ -14,6 +14,7 @@ import { cn } from '@/lib/cn';
 import type { Answer } from '@/lib/stevens-notes/answer';
 import {
   ask,
+  countOpened,
   isBusy,
   markUsed,
   type Turn,
@@ -41,7 +42,7 @@ const PREVIEW = 2;
 /** The questions offered under the answer (all but Focus, as designed). */
 const CHIPS = [0, 1, 2, 4];
 const INTRO =
-  'Ask anything, or pick a question. The answer comes back with the notes it was built from.';
+  'Pick a question or ask your own. Every answer comes from the DOAC podcast, with the episode and minute behind each line.';
 /** Episodes searched, for the dial's count. */
 const EPISODES = 556;
 /** Delay before the demo types, and per typed character, in ms. */
@@ -167,6 +168,7 @@ function sample(topic: number): Answer {
       url: '',
     })),
     next: [],
+    topic: '',
   };
 }
 
@@ -231,6 +233,7 @@ function Answered({ answer, done }: { answer: Answer; done: boolean }) {
                   href={note.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={countOpened}
                   className="text-sm underline-offset-2 hover:underline"
                 >
                   {note.label}
@@ -256,8 +259,8 @@ interface StevensNotesProps {
 }
 
 /**
- * StevensNotes, the idea the Monday brief builds (design: #snk): ask what
- * you're stuck on, the dial spins while it searches every DOAC episode,
+ * StevensNotes, the idea the Monday brief builds (design: #snk): ask
+ * anything, the dial spins while it searches every DOAC episode,
  * then the answer streams back with the episode and minute behind each
  * line, linking to that moment on YouTube. Questions fly into a running
  * conversation, as in Ask Vinny, and each answer offers follow-ups that
@@ -374,13 +377,11 @@ export function StevensNotes({
     if (last.phase === 'done' && !first) {
       onReport?.({
         busy: false,
-        notes: last.answer?.notes.length ?? 0,
-        topic: last.error
-          ? ''
-          : (topic < 0
-              ? last.answer!.heading
-              : TOPICS[topic]!.label
-            ).toLowerCase(),
+        failed: !!last.error,
+        found: last.found ?? 0,
+        cited: last.answer?.notes.length ?? 0,
+        seconds: last.seconds ?? 0,
+        saved: last.saved ?? null,
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -528,17 +529,24 @@ export function StevensNotes({
             <Part name="QuestionBox" low />
             <label
               htmlFor="sn-question"
-              className="block font-poster text-[clamp(2rem,3.7vw,3rem)]/[1.06] uppercase"
+              className="block font-poster text-[clamp(1.75rem,3.2vw,2.625rem)]/[1.06] uppercase"
             >
-              What are you stuck on?
+              Hundreds of conversations.
+              <br />
+              One question.
             </label>
+            <p id="sn-about" className={cn(styles.about, 'text-lg/[1.4]')}>
+              Explore the ideas, lessons and perspectives shared on The Diary Of
+              A CEO.
+            </p>
             <div className={styles.field}>
               <input
                 ref={input}
                 id="sn-question"
                 type="text"
                 maxLength={160}
-                placeholder="Ask a question"
+                placeholder="What are you curious about?"
+                aria-describedby="sn-about"
                 autoComplete="off"
                 enterKeyHint="search"
                 value={query}

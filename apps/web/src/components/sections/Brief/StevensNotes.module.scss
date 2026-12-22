@@ -47,6 +47,13 @@ $line: #333;
     position: relative;
   }
 
+  // What StevensNotes searches, under the headline.
+  .about {
+    max-width: 46ch;
+    margin: space(2.5) 0 0;
+    color: #a6a6a6;
+  }
+
   .grid {
     display: grid;
     flex: 1;
@@ -375,6 +382,7 @@ $line: #333;
 
     :is(
       label,
+      .about,
       .top > span,
       .result h3,
       .result p,
@@ -385,7 +393,7 @@ $line: #333;
       color: transparent !important;
     }
 
-    :is(label, .top > span, .result h3, .result p) {
+    :is(label, .about, .top > span, .result h3, .result p) {
       width: fit-content;
       max-width: 100%;
       background: var(--color-border);

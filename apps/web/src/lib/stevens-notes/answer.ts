@@ -8,7 +8,11 @@
  * 2. The model's answer: a short heading on the first line, then the
  *    answer citing passages as `[n]`, then a line `Quotes:` and one line
  *    per cited passage, `[n] the line quoted from it`, then a line
- *    `Next questions: A? | B? | C?` with follow-ups.
+ *    `Next questions: A? | B? | C?` with follow-ups, and last a line
+ *    `Topic: confidence` naming what it's about.
+ * 3. Once the answer is done, a line starting with {@link SAVED} and
+ *    JSON, `{"saved":{"topic":…,"asked":…}}`, or `{"saved":null}` when
+ *    nothing could be saved (lib/stevens-notes/record.ts).
  *
  * {@link readAnswer} turns that (whole or part-way) into what the page
  * shows, keeping only the sources the answer cites, renumbered in the
@@ -44,12 +48,21 @@ export interface Answer {
   notes: Note[];
   /** Follow-up questions, once the answer is done. */
   next: string[];
+  /** What it's about in a word or two, once done; `''` if not given. */
+  topic: string;
 }
 
 /** Where the quotes start in the model's answer. */
 export const QUOTES = 'Quotes:';
 /** Where the follow-up questions start, after the quotes. */
 export const NEXT = 'Next questions:';
+/** The answer's topic, on the model's last line. */
+export const TOPIC = 'Topic:';
+/**
+ * Starts the route's last line, after the model's text: the ASCII record
+ * separator, which never turns up in an answer.
+ */
+export const SAVED = '\u001e';
 
 /** Words shown when the model's quote isn't really in the passage. */
 const EXCERPT_WORDS = 24;
@@ -142,15 +155,25 @@ export function readAnswer(
         };
       })
     : [];
+  const topicAt = raw.search(/^\s*topic:/im);
+  const topic =
+    done && topicAt >= 0
+      ? raw
+          .slice(topicAt)
+          .replace(/^\s*topic:/i, '')
+          .split('\n')[0]!
+          .replace(/[."“”]/g, '')
+          .trim()
+      : '';
   const next =
     done && nextAt >= 0
       ? raw
-          .slice(nextAt)
+          .slice(nextAt, topicAt > nextAt ? topicAt : undefined)
           .replace(/^next questions?:/i, '')
           .split('|')
           .map((question) => question.trim().replace(/^["“]|["”]$/g, ''))
           .filter(Boolean)
           .slice(0, 3)
       : [];
-  return { heading, answer, notes, next };
+  return { heading, answer, notes, next, topic };
 }

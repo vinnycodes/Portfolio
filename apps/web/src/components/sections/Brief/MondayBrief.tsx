@@ -18,6 +18,7 @@ import {
   QUESTIONS,
   SHIP,
   STEPS,
+  SEARCHING_SYSTEMS,
   SYSTEMS,
   type SystemState,
 } from './brief';
@@ -89,11 +90,7 @@ export function MondayBrief() {
     if (current.current !== SHIP) return;
     clearTimers();
     if (event.busy) {
-      setSystems(
-        SYSTEMS.map((_, i) => ({
-          text: i ? 'Waiting' : 'Looking through the notes',
-        }))
-      );
+      setSystems(SEARCHING_SYSTEMS);
       return;
     }
     answeredSystems(event).forEach((line, i) =>

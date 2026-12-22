@@ -43,7 +43,11 @@
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) transparent;
-    mask-image: linear-gradient(#000 82%, transparent);
+
+    // Faded only while there's more below (Scroller.tsx).
+    &[data-more] {
+      mask-image: linear-gradient(#000 82%, transparent);
+    }
 
     &:focus-visible {
       outline: 2px solid var(--color-text-muted);

@@ -10,6 +10,11 @@
   .quote {
     max-width: 25em;
     margin: -0.625rem 0 space(12);
+
+    // Paragraphs from blank lines in Prismic's copy.
+    > p + p {
+      margin-top: 0.6em;
+    }
   }
 
   .eras {

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
-import { type Answer, readAnswer, type SourceNote } from './answer';
+import { type Answer, readAnswer, SAVED, type SourceNote } from './answer';
+import type { Saved } from './record';
 
 /**
  * The StevensNotes conversation, shared by every StevensNotes on the page:
@@ -9,7 +10,8 @@ import { type Answer, readAnswer, type SourceNote } from './answer';
  * whichever is on screen.
  *
  * Kept for the browser tab (sessionStorage), so a refresh or opening
- * /stevensnotes keeps the thread. Nothing is stored on the server.
+ * /stevensnotes keeps the thread. The server keeps only each answer's
+ * topic and a count (lib/stevens-notes/record.ts).
  *
  * Each screen does its own motion (the dial, the question's flight) from
  * the turns' phases.
@@ -33,6 +35,12 @@ export interface Turn {
   /** Set from writing on. */
   answer?: Answer;
   error?: string;
+  /** Passages found, once searched. */
+  found?: number;
+  /** Seconds from asking to the whole answer, once done. */
+  seconds?: number;
+  /** What the server saved, once done; null if it couldn't. */
+  saved?: Saved | null;
 }
 
 export interface Conversation {
@@ -130,6 +138,27 @@ export function isBusy() {
   return !!last && last.phase !== 'done';
 }
 
+/** The route's last line: what it saved, or null. */
+function readSaved(line: string): Saved | null {
+  try {
+    return (JSON.parse(line) as { saved: Saved | null }).saved;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Counts an episode opened from an answer (nothing about which, or who).
+ * A beacon, so it still goes out as the visitor leaves for YouTube.
+ */
+export function countOpened() {
+  try {
+    navigator.sendBeacon?.('/api/stevens-notes/opened');
+  } catch {
+    // Not counted; the link still opens.
+  }
+}
+
 /** Reads the route's response: the sources line, then the answer. */
 async function* answerStream(response: Response) {
   const reader = response
@@ -189,22 +218,29 @@ export async function ask(question: string, topic: number, auto = false) {
           .sources;
         // Let the dial spin a moment, then settle before the answer shows.
         await wait(Math.max(0, SEARCH_MS - (performance.now() - started)));
-        update(id, { phase: 'settling' });
+        update(id, { phase: 'settling', found: sources.length });
         await wait(reduced() ? 0 : SETTLE_MS);
       }
       text = all.slice(line + 1);
-      if (text.trim()) {
+      if (text.trim() && !text.includes(SAVED)) {
         update(id, {
           phase: 'writing',
           answer: readAnswer(text, sources, false),
         });
       }
     }
-    const answer = readAnswer(text, sources ?? [], true);
+    const cut = text.indexOf(SAVED);
+    const saved = cut < 0 ? null : readSaved(text.slice(cut + SAVED.length));
+    const answer = readAnswer(
+      cut < 0 ? text : text.slice(0, cut),
+      sources ?? [],
+      true
+    );
+    const seconds = Math.round((performance.now() - started) / 100) / 10;
     update(
       id,
       answer.heading
-        ? { phase: 'done', answer }
+        ? { phase: 'done', answer, seconds, saved }
         : { phase: 'done', answer: undefined, error: FAILED }
     );
   } catch {

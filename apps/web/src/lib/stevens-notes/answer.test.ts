@@ -62,7 +62,18 @@ describe('readAnswer', () => {
       answer: 'Ask early',
       notes: [],
       next: [],
+      topic: '',
     });
+  });
+
+  it('reads the topic line, apart from the follow-ups', () => {
+    const { next, topic } = readAnswer(
+      'H\nAsk early [1].\nNext questions: When? | How much?\nTopic: Salary.',
+      SOURCES,
+      true
+    );
+    expect(next).toEqual(['When?', 'How much?']);
+    expect(topic).toBe('Salary');
   });
 
   it('drops citations to sources that don’t exist', () => {

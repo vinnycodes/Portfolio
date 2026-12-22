@@ -89,16 +89,23 @@ export const LEARNED = {
   drop: 'Switch it off, tell the people who used it why, and reuse the search on the next idea. Nothing here needs to run just because it was built.',
 };
 
-/** The systems under the window, each picking up what the demo does. */
-export const SYSTEMS = ['Search', 'Answer', 'CRM', 'Warehouse'] as const;
+/**
+ * The systems under the window, each picking up what the demo does. On
+ * Ship they report what really happened: the search and answer, and the
+ * topic and count saved in Neon (lib/stevens-notes/record.ts).
+ */
+export const SYSTEMS = ['Search', 'Answer', 'Topics', 'Warehouse'] as const;
 
 /** What each system does, shown on the Build step. */
 export const SYSTEM_ROLES = [
-  'Finds the closest notes',
-  'Writes only from those notes',
-  'Saves what people ask about',
+  'Finds the closest passages',
+  'Writes only from those passages',
+  'Counts what people ask about',
   'Counts questions, not names',
 ] as const;
+
+/** Episodes searched, for the Search line. */
+const EPISODES = 556;
 
 /** A system's line and whether it lit up. */
 export interface SystemState {
@@ -109,37 +116,78 @@ export interface SystemState {
 /** The systems' lines while nothing is happening at a step. */
 export function idleSystems(step: number): SystemState[] {
   if (step === 2) return SYSTEM_ROLES.map((text) => ({ text }));
-  const text =
-    step === LEARN
-      ? 'Connected'
-      : step === SHIP
-        ? 'Waiting for a question'
-        : 'Not connected yet';
+  // Ready on Ship: the wait is said once, the rest say what they'll do.
+  if (step === SHIP)
+    return [
+      { text: `${EPISODES} episodes, waiting for a question` },
+      ...SYSTEM_ROLES.slice(1).map((text) => ({ text })),
+    ];
+  const text = step === LEARN ? 'Connected' : 'Not connected yet';
   const state = step === LEARN ? 'ok' : undefined;
   return SYSTEMS.map(() => ({ text, state }));
 }
 
-/** What the demo reports: searching, or the notes it answered from. */
+/** What the demo reports: searching, or how the answer went. */
 export type NotesReport =
-  { busy: true } | { busy: false; notes: number; topic: string };
+  | { busy: true }
+  | {
+      busy: false;
+      /** The answer didn't come back. */
+      failed: boolean;
+      /** Passages found, and how many the answer cited. */
+      found: number;
+      cited: number;
+      /** From asking to the whole answer. */
+      seconds: number;
+      /** What Neon saved, or null if it couldn't. */
+      saved: { topic: string | null; asked: number } | null;
+    };
+
+/** Lines while StevensNotes searches. */
+export const SEARCHING_SYSTEMS: SystemState[] = [
+  { text: `Searching ${EPISODES} episodes` },
+  { text: 'Waiting for passages' },
+  { text: 'Waiting' },
+  { text: 'Waiting' },
+];
+
+/** `"quitting" asked 3 times`, or `asked once`. */
+const asked = (topic: string, times: number) =>
+  `“${topic}” asked ${times === 1 ? 'once' : `${times} times`}`;
 
 /** Each system's line once the demo has answered (or found nothing). */
 export function answeredSystems(
   report: Extract<NotesReport, { busy: false }>
 ): SystemState[] {
-  const n = report.notes;
-  if (!n)
+  const { cited, found, saved } = report;
+  if (report.failed)
     return [
-      { text: 'No match', state: 'no' },
+      { text: 'Didn’t finish', state: 'no' },
+      { text: 'No answer this time', state: 'no' },
+      { text: 'Nothing saved', state: 'no' },
+      { text: 'Nothing logged', state: 'no' },
+    ];
+  const logged: SystemState = saved
+    ? {
+        text: cited ? 'Logged, no name kept' : 'Logged as a gap to fill',
+        state: 'ok',
+      }
+    : { text: 'Not logged', state: 'no' };
+  if (!cited)
+    return [
+      { text: 'No close match', state: 'no' },
       { text: 'Said so, made nothing up', state: 'no' },
       { text: 'Nothing to save', state: 'no' },
-      { text: 'Logged as a gap to fill', state: 'ok' },
+      logged,
     ];
-  const s = n === 1 ? '' : 's';
+  const s = cited === 1 ? '' : 's';
+  const time = report.seconds ? ` · ${report.seconds.toFixed(1)}s` : '';
   return [
-    { text: `Found ${n} note${s}`, state: 'ok' },
-    { text: `Written, ${n} source${s} cited`, state: 'ok' },
-    { text: `Topic saved: ${report.topic}`, state: 'ok' },
-    { text: 'Logged without a name', state: 'ok' },
+    { text: `Found ${found} passages`, state: 'ok' },
+    { text: `${cited} source${s} cited${time}`, state: 'ok' },
+    saved?.topic
+      ? { text: asked(saved.topic, saved.asked), state: 'ok' }
+      : { text: 'Not saved', state: 'no' },
+    logged,
   ];
 }

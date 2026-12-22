@@ -8,7 +8,15 @@ import {
   nextText,
   textStream,
 } from '@/lib/openai-stream';
-import { NEXT, QUOTES, type SourceNote } from '@/lib/stevens-notes/answer';
+import {
+  NEXT,
+  QUOTES,
+  readAnswer,
+  SAVED,
+  type SourceNote,
+  TOPIC,
+} from '@/lib/stevens-notes/answer';
+import { recordAnswer, type Saved } from '@/lib/stevens-notes/record';
 import { search, sourceUrl } from '@/lib/stevens-notes/search';
 
 /** Longest question accepted, in characters (the page's box allows 160). */
@@ -51,15 +59,19 @@ Format, exactly:
 Line 1: a heading of at most eight words that sums up the answer.
 Then the answer.
 Then a line "${QUOTES}" and, for each passage you cited, a line "[n] " followed by one short line copied word for word from that passage (under twenty words), fixing only obvious caption errors and punctuation.
-Then one last line "${NEXT} " followed by three short follow-up questions separated by " | ", written as the visitor would ask them. Make them dig into what this answer raised (a guest, an idea, a disagreement) and only ones these episodes could answer.`;
+Then one last line "${NEXT} " followed by three short follow-up questions separated by " | ", written as the visitor would ask them. Make them dig into what this answer raised (a guest, an idea, a disagreement) and only ones these episodes could answer.
+Then a final line "${TOPIC} " followed by what the question is about in one or two lowercase words (like "confidence", "pricing", "grief"), or "none" if you declined.`;
 
 /**
  * Answers a StevensNotes question from the DOAC transcripts: finds the
  * best passages in Neon, sends them out as the first line, then streams
- * the model's answer citing them. Nothing is stored, here or at OpenAI.
+ * the model's answer citing them. Once it's done, the answer's topic and
+ * a count are saved in Neon (never the question or who asked) and a last
+ * line says what was saved. Nothing is stored at OpenAI.
  *
  * @see lib/stevens-notes/answer.ts for the response format
  * @see lib/stevens-notes/search.ts for how passages are found
+ * @see lib/stevens-notes/record.ts for what's saved
  * @see docs/decisions/011-stevens-notes-search.md
  */
 export async function POST(request: Request) {
@@ -133,7 +145,20 @@ export async function POST(request: Request) {
   }
 
   const head = `${JSON.stringify({ sources })}\n`;
-  return new Response(textStream(events, first, LABEL, head), {
+  /** Saves the topic and a count; the visitor already has the answer. */
+  const save = async (text: string) => {
+    let saved: Saved | null = null;
+    try {
+      const answer = readAnswer(text, sources, true);
+      const topic = answer.topic === 'none' ? '' : answer.topic;
+      saved = await recordAnswer(topic, answer.notes.length);
+    } catch (error) {
+      console.error(`${LABEL}: saving failed`, describe(error));
+    }
+    return `\n${SAVED}${JSON.stringify({ saved })}`;
+  };
+
+  return new Response(textStream(events, first, LABEL, head, save), {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'no-store',

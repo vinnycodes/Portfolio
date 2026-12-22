@@ -31,22 +31,27 @@ export async function nextText(events: Events): Promise<string> {
 /**
  * The rest of the answer as a text stream, starting with `first` (already
  * read, so account errors fail the request before anything is sent).
- * `before` goes out ahead of the answer, if given.
+ * `before` goes out ahead of the answer, if given, and `after` is called
+ * with the whole answer once it's done, for a last line of its own.
  */
 export function textStream(
   events: Events,
   first: string,
   label: string,
-  before = ''
+  before = '',
+  after?: (text: string) => Promise<string>
 ) {
   const encoder = new TextEncoder();
   return new ReadableStream<Uint8Array>({
     async start(controller) {
       try {
         if (before) controller.enqueue(encoder.encode(before));
+        let all = '';
         for (let text = first; text; text = await nextText(events)) {
+          all += text;
           controller.enqueue(encoder.encode(text));
         }
+        if (after) controller.enqueue(encoder.encode(await after(all)));
         controller.close();
       } catch (error) {
         console.error(`${label}: stream failed`, describe(error));
