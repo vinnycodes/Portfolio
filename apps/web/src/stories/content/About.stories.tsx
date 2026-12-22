@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import { About } from '@/components/sections/About';
-import { mockPortfolioContent } from '@/data/mock/portfolio';
+import { portfolioFixture } from '@/stories/fixtures';
 
-const { about, profile, experience, awards } = mockPortfolioContent;
+const { about, profile, experience, awards } = portfolioFixture;
 
 const meta = {
   title: 'Content/About',

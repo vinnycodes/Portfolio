@@ -6,10 +6,10 @@ import { CaseStudyProvider } from '@/components/case-study/CaseStudyProvider';
 import { Play } from '@/components/sections/Play';
 import { Work } from '@/components/sections/Work';
 import { toCaseStudies } from '@/data/case-studies';
-import { mockPortfolioContent } from '@/data/mock/portfolio';
+import { portfolioFixture } from '@/stories/fixtures';
 import type { CaseStudyTransition } from '@/types/content';
 
-const studies = toCaseStudies(mockPortfolioContent);
+const studies = toCaseStudies(portfolioFixture);
 
 const transitions: CaseStudyTransition[] = [
   'curtain',
@@ -41,7 +41,7 @@ function Demo({ transition }: DemoProps) {
     featuredSideProject,
     inspiration,
     reading,
-  } = mockPortfolioContent;
+  } = portfolioFixture;
   return (
     <CaseStudyProvider
       entries={studies.map((study) => ({

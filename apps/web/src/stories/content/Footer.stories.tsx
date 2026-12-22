@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Footer } from '@/components/layout/Footer';
-import { mockPortfolioContent } from '@/data/mock/portfolio';
+import { portfolioFixture } from '@/stories/fixtures';
 
 const meta = {
   title: 'Content/Footer',
   component: Footer,
-  args: { site: mockPortfolioContent.site, faq: mockPortfolioContent.faq },
+  args: { site: portfolioFixture.site, faq: portfolioFixture.faq },
   parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],
 } satisfies Meta<typeof Footer>;
@@ -17,7 +17,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-const { entries, fallback } = mockPortfolioContent.faq;
+const { entries, fallback } = portfolioFixture.faq;
 
 /** A suggested question adds its answer to the log and goes away. */
 export const SuggestionAnswered: Story = {
@@ -53,7 +53,7 @@ export const TypedQuestion: Story = {
 
 /** No entries: only the form shows, and every question gets the fallback. */
 export const NoEntries: Story = {
-  args: { faq: { ...mockPortfolioContent.faq, entries: [] } },
+  args: { faq: { ...portfolioFixture.faq, entries: [] } },
 };
 
 export const Narrow: Story = {

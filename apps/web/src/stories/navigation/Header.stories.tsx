@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Header } from '@/components/layout/Header';
-import { mockPortfolioContent } from '@/data/mock/portfolio';
+import { portfolioFixture } from '@/stories/fixtures';
 
 const meta = {
   title: 'Navigation/Header',
   component: Header,
   args: {
-    site: mockPortfolioContent.site,
+    site: portfolioFixture.site,
   },
   parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],

@@ -1,7 +1,6 @@
 import type { Content } from '@prismicio/client';
 import { describe, expect, it } from 'vitest';
 
-import { mockPortfolioContent as mock } from './mock/portfolio';
 import { toHome, toInspiration, toProject, toSections } from './prismic';
 
 /** A document with only the fields a mapper reads. */
@@ -164,8 +163,7 @@ describe('toHome', () => {
   const home = (slices: object[], linked: object[] = []) =>
     toHome(
       doc<Content.HomepageDocument>({ data: { slices } }),
-      new Map(linked.map((d) => [(d as { id: string }).id, d])) as never,
-      mock.profile
+      new Map(linked.map((d) => [(d as { id: string }).id, d])) as never
     );
 
   it('lists linked projects in the order of the Work slice', () => {
@@ -188,7 +186,7 @@ describe('toHome', () => {
     expect(content.projects?.map((p) => p.slug)).toEqual(['second', 'first']);
   });
 
-  it('fills the hero and about, keeping the mock headline without words', () => {
+  it('fills the hero and about, leaving the headline empty without words', () => {
     const content = home([
       slice('hero', {
         headline_before: 'I’m a',
@@ -209,21 +207,26 @@ describe('toHome', () => {
       }),
     ]);
 
-    expect(content.profile?.headline).toBe(mock.profile.headline);
-    expect(content.profile?.introduction).toBe('Hi');
-    expect(content.profile?.story).toEqual(['One', 'Two']);
-    expect(content.profile?.portrait?.src).toBe(image.url);
-    expect(content.experience?.[0]).toMatchObject({ title: 'Meltwater' });
+    expect(content.profile.headline).toEqual({
+      before: '',
+      words: [''],
+      after: '',
+    });
+    expect(content.profile.introduction).toBe('Hi');
+    expect(content.profile.story).toEqual(['One', 'Two']);
+    expect(content.profile.portrait?.src).toBe(image.url);
+    expect(content.experience[0]).toMatchObject({ title: 'Meltwater' });
     expect(content.awards).toEqual([]);
   });
 
-  it('leaves out sections without a slice', () => {
+  it('leaves sections without a slice empty', () => {
     const content = home([
       slice('faq', { eyebrow: 'FAQ', title: 'Ask', description: 'Hi' }),
     ]);
     expect(content.faq).toEqual({ eyebrow: 'FAQ', title: 'Ask', intro: 'Hi' });
-    expect(content.work).toBeUndefined();
-    expect(content.profile).toBeUndefined();
+    expect(content.work).toEqual({ title: '', intro: undefined });
+    expect(content.projects).toEqual([]);
+    expect(content.featuredSideProject).toBeUndefined();
   });
 });
 

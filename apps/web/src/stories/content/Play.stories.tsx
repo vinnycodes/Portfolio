@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { Play } from '@/components/sections/Play';
-import { mockPortfolioContent } from '@/data/mock/portfolio';
+import { portfolioFixture } from '@/stories/fixtures';
 
 const { play, sideProjects, featuredSideProject, inspiration, reading } =
-  mockPortfolioContent;
+  portfolioFixture;
 
 const meta = {
   title: 'Content/Play',

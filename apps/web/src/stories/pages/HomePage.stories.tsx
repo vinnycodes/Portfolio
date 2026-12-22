@@ -6,38 +6,38 @@ import { About } from '@/components/sections/About';
 import { Hero } from '@/components/sections/Hero';
 import { Play } from '@/components/sections/Play';
 import { Work } from '@/components/sections/Work';
-import { mockPortfolioContent } from '@/data/mock/portfolio';
+import { portfolioFixture } from '@/stories/fixtures';
 import { mockVisitors } from '@/data/mock/visitors';
 
 function HomeComposition() {
   return (
     <div className="min-h-svh">
-      <Header site={mockPortfolioContent.site} />
+      <Header site={portfolioFixture.site} />
       <main>
         <Hero
-          profile={mockPortfolioContent.profile}
-          site={mockPortfolioContent.site}
+          profile={portfolioFixture.profile}
+          site={portfolioFixture.site}
           visitors={mockVisitors()}
         />
         <Work
-          copy={mockPortfolioContent.work}
-          projects={mockPortfolioContent.projects}
+          copy={portfolioFixture.work}
+          projects={portfolioFixture.projects}
         />
         <Play
-          copy={mockPortfolioContent.play}
-          sideProjects={mockPortfolioContent.sideProjects}
-          featuredSideProject={mockPortfolioContent.featuredSideProject}
-          inspiration={mockPortfolioContent.inspiration}
-          reading={mockPortfolioContent.reading}
+          copy={portfolioFixture.play}
+          sideProjects={portfolioFixture.sideProjects}
+          featuredSideProject={portfolioFixture.featuredSideProject}
+          inspiration={portfolioFixture.inspiration}
+          reading={portfolioFixture.reading}
         />
         <About
-          copy={mockPortfolioContent.about}
-          profile={mockPortfolioContent.profile}
-          experience={mockPortfolioContent.experience}
-          awards={mockPortfolioContent.awards}
+          copy={portfolioFixture.about}
+          profile={portfolioFixture.profile}
+          experience={portfolioFixture.experience}
+          awards={portfolioFixture.awards}
         />
       </main>
-      <Footer site={mockPortfolioContent.site} faq={mockPortfolioContent.faq} />
+      <Footer site={portfolioFixture.site} faq={portfolioFixture.faq} />
     </div>
   );
 }

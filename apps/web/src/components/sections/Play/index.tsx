@@ -17,7 +17,8 @@ import { PixelArt } from './PixelArt';
 interface PlayProps {
   copy: SectionCopy;
   sideProjects: readonly SideProjectContent[];
-  featuredSideProject: FeaturedSideProjectContent;
+  /** Hidden when the Play slice picks none. */
+  featuredSideProject?: FeaturedSideProjectContent;
   inspiration: readonly InspirationGroup[];
   reading: readonly ReadingItem[];
 }
@@ -75,7 +76,9 @@ export function Play({
             />
           </Card.Root>
         ))}
-        <FeaturedSideProject content={featuredSideProject} />
+        {featuredSideProject ? (
+          <FeaturedSideProject content={featuredSideProject} />
+        ) : null}
       </div>
       <Lists inspiration={inspiration} reading={reading} />
     </Section.Root>

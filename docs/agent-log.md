@@ -4,6 +4,16 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - Prismic Is the Only Content Source
+
+**What:** The site no longer falls back to the mock. Content comes from Prismic's Home slices and the documents they link to; the settings, the FAQ chat's lines and its answers stay in `data/site.ts` until the AI FAQ. A section without a slice renders empty, and the featured side project's panel is hidden when Play picks none. The mock moved to `stories/fixtures.ts` for Storybook only.
+
+**Learnings:** Backups belong only where an empty value breaks the layout (the headline's word tuple, the featured panel). Field-level backups would hide unfilled content and stop an editor from clearing a field on purpose.
+
+**Pitfalls:**
+
+- Documents published before the remodel used the old types; the migration read them from Prismic, not from the mock, so editor changes (the portrait) carried over.
+
 ## 2026-12-21 - Prismic Model Follows the Page
 
 **What:** The Prismic model now mirrors the page. Home is a page type made of Hero, Work, Play, About and FAQ slices; Work and Play link to Project and Side project pages with content relationships, in the order listed, and Play picks the featured side project and links the Current reads, Current notes and Current inspiration pages. Read and Note are page types of their own. Globals holds only the contact button's text; the other settings and the FAQ chat's fixed lines are back in code (`data/site.ts`). `/slice-simulator` draws edited slices with the site's own components for the Page Builder's live previews.

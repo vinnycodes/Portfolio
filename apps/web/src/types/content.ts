@@ -244,7 +244,8 @@ export interface PortfolioContent {
   /** Title and the large lead line; body paragraphs are profile.story. */
   about: SectionCopy;
   sideProjects: readonly SideProjectContent[];
-  featuredSideProject: FeaturedSideProjectContent;
+  /** Picked in the Play slice; the panel is hidden without one. */
+  featuredSideProject?: FeaturedSideProjectContent;
   experience: readonly TimelineEntry[];
   awards: readonly TimelineEntry[];
   reading: readonly ReadingItem[];

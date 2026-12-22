@@ -4,9 +4,9 @@ import { expect, userEvent, within } from 'storybook/test';
 import { AskChat } from '@/components/ask/AskChat';
 import { AskProvider } from '@/components/ask/AskProvider';
 import { Footer } from '@/components/layout/Footer';
-import { mockPortfolioContent } from '@/data/mock/portfolio';
+import { portfolioFixture } from '@/stories/fixtures';
 
-const { faq, site } = mockPortfolioContent;
+const { faq, site } = portfolioFixture;
 
 /** A tall page ending in the FAQ, with the chat button over it. */
 function Demo() {

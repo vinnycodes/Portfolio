@@ -1,6 +1,6 @@
 import type { CaseStudySection, PortfolioContent } from '@/types/content';
 
-import { FAQ_CHAT, SITE } from '../site';
+import { FAQ_CHAT, SITE } from '@/data/site';
 
 /** Placeholder case-study sections, as in the design, until each is written. */
 const draftCaseStudy: readonly CaseStudySection[] = [
@@ -37,7 +37,12 @@ const draftBookNotes = {
   applying: 'Add one concrete thing you changed.',
 } as const;
 
-export const mockPortfolioContent = {
+/**
+ * Placeholder content for Storybook stories, shaped like the site's. The
+ * site itself reads Prismic (data/portfolio.ts); nothing in app/ imports
+ * this.
+ */
+export const portfolioFixture = {
   site: SITE,
   profile: {
     status: 'mock',
@@ -331,34 +336,5 @@ export const mockPortfolioContent = {
     intro:
       'Pick a question or ask your own. Every answer suggests the next one.',
     ...FAQ_CHAT,
-    entries: [
-      {
-        status: 'mock',
-        reviewNote: 'Replace with an approved answer.',
-        question: 'What have you built at Meltwater?',
-        answer:
-          'Vinny recently led software implementation on Meltwater’s global marketing team.',
-      },
-      {
-        status: 'mock',
-        question: 'What kind of work are you looking for?',
-        answer:
-          'Thoughtful digital work where product clarity and interaction quality matter.',
-      },
-      {
-        status: 'mock',
-        reviewNote: 'Replace with an approved answer.',
-        question: 'What are you building on the side?',
-        answer:
-          'Browser-to-browser connections with no server in the middle, and a RAG experiment that answers questions from his own notes.',
-      },
-      {
-        status: 'mock',
-        reviewNote: 'Replace with an approved answer.',
-        question: 'How is this site built?',
-        answer:
-          'A monorepo deployed on Vercel, refreshed by scheduled GitHub Actions and webhooks, with work tracked in Linear.',
-      },
-    ],
   },
 } as const satisfies PortfolioContent;

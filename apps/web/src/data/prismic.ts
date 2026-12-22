@@ -248,23 +248,32 @@ export function toInspiration({
   }));
 }
 
-/** What the Home document's slices fill; each slice is optional. */
-export type HomeContent = Partial<
-  Pick<
-    PortfolioContent,
-    | 'profile'
-    | 'work'
-    | 'projects'
-    | 'play'
-    | 'sideProjects'
-    | 'featuredSideProject'
-    | 'reading'
-    | 'inspiration'
-    | 'about'
-    | 'experience'
-    | 'awards'
-  > & { faq: Pick<PortfolioContent['faq'], 'eyebrow' | 'title' | 'intro'> }
->;
+/** What the Home document's slices fill. */
+export type HomeContent = Omit<PortfolioContent, 'site' | 'faq'> & {
+  faq: Pick<PortfolioContent['faq'], 'eyebrow' | 'title' | 'intro'>;
+};
+
+const noCopy = { title: '', intro: undefined };
+
+/** Home before any slice fills it: every section empty. */
+const emptyHome = (): HomeContent => ({
+  profile: {
+    ...verified,
+    headline: { before: '', words: [''], after: '' },
+    introduction: '',
+    story: [],
+  },
+  work: noCopy,
+  projects: [],
+  play: noCopy,
+  sideProjects: [],
+  reading: [],
+  inspiration: [],
+  about: noCopy,
+  experience: [],
+  awards: [],
+  faq: { eyebrow: '', title: '', intro: '' },
+});
 
 const timeline = (
   rows: readonly Row<'title' | 'subtitle' | 'period'>[]
@@ -278,28 +287,26 @@ const timeline = (
 
 /**
  * The Home document's slices as the page's sections. Linked documents
- * come from `linked`; a section whose slice is missing is left out, and
- * the hero's headline falls back to `profile`'s when it has no words.
+ * come from `linked`; a link to an unpublished document is skipped, and a
+ * section whose slice is missing stays empty.
  */
 export function toHome(
   { data }: Content.HomepageDocument,
-  linked: Linked,
-  profile: PortfolioContent['profile']
+  linked: Linked
 ): HomeContent {
-  const home: HomeContent = {};
-  let hero: Partial<PortfolioContent['profile']> = {};
-  let about: Partial<PortfolioContent['profile']> = {};
+  const home = emptyHome();
 
   for (const slice of list(data.slices)) {
     switch (slice.slice_type) {
       case 'hero':
-        hero = {
+        home.profile = {
+          ...home.profile,
           headline:
             headline(
               slice.primary.headline_before,
               slice.primary.headline_words,
               slice.primary.headline_after
-            ) ?? profile.headline,
+            ) ?? home.profile.headline,
           introduction: text(slice.primary.introduction),
         };
         break;
@@ -361,7 +368,8 @@ export function toHome(
           title: text(slice.primary.title),
           intro: optional(slice.primary.intro),
         };
-        about = {
+        home.profile = {
+          ...home.profile,
           story: paragraphs(slice.primary.story),
           portrait: image(slice.primary.portrait),
         };
@@ -378,8 +386,5 @@ export function toHome(
     }
   }
 
-  if (Object.keys(hero).length || Object.keys(about).length) {
-    home.profile = { ...profile, ...verified, ...hero, ...about };
-  }
   return home;
 }
