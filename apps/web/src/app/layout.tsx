@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 // Global styles first: tailwind.css declares the cascade layer order, and
 // the first stylesheet to name a layer fixes it. A component imported
@@ -8,8 +10,11 @@ import '../styles/tailwind.css';
 import '../styles/global.scss';
 import { fontVariables } from '../styles/fonts';
 
+import { PrismicPreview } from '@prismicio/next';
+
 import { Cursor } from '@/components/ui/Cursor';
 import { InlineScript } from '@/components/ui/InlineScript';
+import { repositoryName } from '@/lib/prismic';
 import { revealInitScript } from '@/lib/reveal';
 import { shortcutsInitScript } from '@/lib/shortcuts';
 import { themeInitScript } from '@/lib/theme';
@@ -49,6 +54,10 @@ export default function RootLayout({
         />
         {children}
         <Cursor />
+        {/* Prismic's toolbar; refreshes the page while previewing drafts. */}
+        <PrismicPreview repositoryName={repositoryName} />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

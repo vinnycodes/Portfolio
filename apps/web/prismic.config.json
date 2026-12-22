@@ -1,0 +1,9 @@
+{
+  "repositoryName": "u9hlwc49",
+  "routes": [
+    { "type": "homepage", "path": "/" },
+    { "type": "project", "path": "/work/:uid" },
+    { "type": "side_project", "path": "/work/:uid" },
+    { "type": "book", "path": "/reading/:uid" }
+  ]
+}

@@ -4,6 +4,20 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - Content From Prismic
+
+**What:** The site reads its content from the Prismic repository `u9hlwc49`. The models live in `apps/web/customtypes/` and `src/slices/` and are pushed with the `prismic` CLI. `data/prismic.ts` maps documents to `types/content.ts`, so components never see Prismic's fields. A type with no published documents still shows the mock. Drafts preview through `api/preview`, and publishing clears the `prismic` cache tag through `api/revalidate`. FAQ answers stay out of Prismic because the AI FAQ will answer them.
+
+**Learnings:** Prismic now models types with its `prismic` CLI and the web Type Builder; Slice Machine is the old path. `prismic status` checks local models against the repository, and `prismic gen types` writes `prismicio-types.d.ts`, which `Content.*` types come from.
+
+**Pitfalls:**
+
+- `prismic init` adds a demo `src/app/page.tsx` that clashes with `(site)/page.tsx`; use `--no-setup` and delete anything it still adds. New repositories start with a demo `homepage` type and three demo slices.
+- Commit model changes before `prismic push`; it checks git. Deleting a remote model needs `--force`.
+- Slice commands (`slice edit-variation` and others) regenerate `src/slices/index.ts`, which imports slice components this site doesn't have. Delete it; the mapper renders slices, not `<SliceZone>`.
+- The starter Home document predates our model, so Prismic omits the fields it never stored. The mapper treats missing lists and selects as empty.
+- Repeatable types have no order field, so lists come in the order Prismic returns them.
+
 ## 2026-12-21 - New Site Becomes the Homepage
 
 **What:** The portfolio moved from `/rebuild` to `/`, with case studies at `/work/…` and reading notes at `/reading/…`. `/rebuild` links redirect there. The old homepage, its components, stories, stylesheets and tokens are gone. The site is "Vinny Builds", with the design's ball as its tab icon and its 404 page. The whole site stays noindex until the content is real.

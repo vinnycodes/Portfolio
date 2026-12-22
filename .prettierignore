@@ -22,6 +22,9 @@ coverage/
 
 # Generated files
 **/next-env.d.ts
+**/prismicio-types.d.ts
+**/customtypes/**
+**/slices/*/model.json
 *.min.js
 *.min.css
 

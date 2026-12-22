@@ -8,6 +8,10 @@ const sassLoadPaths = [fileURLToPath(new URL('./src/styles', import.meta.url))];
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   sassOptions: { loadPaths: sassLoadPaths },
+  // Images uploaded to Prismic, served by its image CDN.
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'images.prismic.io' }],
+  },
   async redirects() {
     // Where the new site was previewed before it replaced the old homepage.
     return [
