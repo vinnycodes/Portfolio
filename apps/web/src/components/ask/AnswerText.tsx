@@ -17,9 +17,27 @@ const PACE = 26;
 const LEAD = 140;
 
 const LINK_CLASS = 'underline underline-offset-2';
+const SVG = 'http://www.w3.org/2000/svg';
+
 /** A download arrow into a tray, drawn like the other icons. */
-const DOWNLOAD_ICON =
-  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+function downloadIcon() {
+  const svg = document.createElementNS(SVG, 'svg');
+  const path = document.createElementNS(SVG, 'path');
+  path.setAttribute('d', 'M12 4v11M7 10l5 5 5-5M5 20h14');
+  Object.entries({
+    viewBox: '0 0 24 24',
+    width: '18',
+    height: '18',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': '1.8',
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+  }).forEach(([name, value]) => svg.setAttribute(name, value));
+  svg.append(path);
+  return svg;
+}
 
 /**
  * The part of a streaming answer that's safe to show: not a word still
@@ -60,8 +78,7 @@ function piece(text: string, delay: number, href?: string) {
   name.textContent = text;
   const kind = document.createElement('small');
   kind.textContent = 'PDF';
-  element.innerHTML = DOWNLOAD_ICON;
-  element.append(name, kind);
+  element.replaceChildren(downloadIcon(), name, kind);
   return element;
 }
 

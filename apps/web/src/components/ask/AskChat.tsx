@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { SparkIcon } from '@/components/ui/Icon';
 import { onShowStevensNotes } from '@/lib/show-stevens-notes';
@@ -22,7 +22,8 @@ interface Placement {
 }
 
 /**
- * Floating chat button (design: #askb). It opens the chat window, and as
+ * Floating chat button (design: #askb). It opens the chat window, which
+ * grows out of it and shrinks back into it, and as
  * the footer FAQ scrolls into view it flies over and becomes it. Once the
  * FAQ is off screen again, it flies back. Under reduced motion they swap.
  *
@@ -37,6 +38,8 @@ export function AskChat({ content }: { content: FaqContent }) {
   const panelId = useId();
   const [placement, setPlacement] = useState<Placement | null>(null);
   const [open, setOpen] = useState(false);
+  /** The window is on screen: open, or shrinking back into the button. */
+  const [shown, setShown] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const blobRef = useRef<HTMLDivElement>(null);
 
@@ -74,6 +77,8 @@ export function AskChat({ content }: { content: FaqContent }) {
     return () => observer.disconnect();
   }, []);
 
+  const onClosed = useCallback(() => setShown(false), []);
+
   useEffect(() => {
     const blob = blobRef.current;
     const button = buttonRef.current;
@@ -93,6 +98,10 @@ export function AskChat({ content }: { content: FaqContent }) {
   if (!placement) return null;
 
   const landed = placement.at === 'corner' && !placement.flying;
+  // Set while rendering (not in an effect) so the window mounts with it.
+  if (open && landed && !shown) setShown(true);
+  // Leaving for the FAQ: no button to shrink into.
+  if (!landed && shown) setShown(false);
   return (
     <>
       <button
@@ -110,15 +119,18 @@ export function AskChat({ content }: { content: FaqContent }) {
         <SparkIcon />
         <span className={styles.label}>{content.title}</span>
       </button>
-      {open && landed ? (
+      {shown && landed ? (
         <AskPanel
           id={panelId}
           content={content}
           conversation={conversation}
+          open={open}
+          button={buttonRef}
           onClose={() => {
             setOpen(false);
             buttonRef.current?.focus();
           }}
+          onClosed={onClosed}
         />
       ) : null}
       <div

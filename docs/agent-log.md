@@ -4,6 +4,46 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - The chat window opens out of its button
+
+### What
+
+- The chat window grows out of the chat button and shrinks back into it,
+  as in the design (#ask .cx1–.cx4, .sk). Four nested clips start slid
+  apart by the gap between the window and the button, so only the
+  button's rectangle shows; they slide together while the button's
+  gradient fades off the window, then the shadow and border fade in.
+- `AskChat` keeps the window mounted while it shrinks (`shown`), and
+  `AskPanel` measures the button and itself to set `--tx`, `--ty`,
+  `--dx` and `--dy` before each open or close.
+
+### Learnings
+
+- The clips only hide; the inner two slide the content back by the same
+  amounts, so the content never moves while the window grows.
+
+### Pitfalls
+
+- Nested selectors (`.panel > .clip > .clip > .clip`) outranked the
+  `.panel[data-open] .clip` rule, so the inner clips stayed shifted once
+  open. Each clip has its own `data-clip` value instead.
+- `calc(var(--dx, 0) * -1)` is invalid while `--dx` is unset (a bare
+  `0` times a number isn't a length), so those clips had nothing to
+  transition from. The negative offsets are set as their own variables.
+- A new window's first style has no measurements, so setting them started
+  a transition towards the closed position, and opening turned it
+  straight back. It jumps there with transitions off (`data-still`), with
+  a style pass between each step, before opening.
+- React runs effects twice in development; the second run found the
+  window opening and restarted it. It now skips a window already open.
+- Frame timings measured in a hidden browser pane are meaningless: the
+  page gets almost no frames there.
+- The report download card's icon was an SVG string long enough to fail
+  `classnames.test.ts`, which flags long string literals. It's now built
+  with DOM calls (`downloadIcon()` in `AnswerText.tsx`).
+
+---
+
 ## 2026-12-22 - "Show me StevensNotes" in the chats
 
 ### What
