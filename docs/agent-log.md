@@ -4,6 +4,28 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - Ask Vinny: friendlier when it has no exact answer
+
+### What
+
+- Testing found the newsletter question got a flat "I don't know …
+  email Vinny", and culture answers were thin. Both are content: there's
+  no newsletter answer in Prismic, and the culture answers are one or two
+  sentences. Vinny is adding fuller answers there himself.
+- Rules: with no direct answer, start "Vinny hasn't talked about that
+  specifically, but" and give the nearest answer; with nothing related,
+  say warmly it hasn't been covered here yet and point to Email Vinny,
+  never "I don't know". Answers may run to five sentences, not four.
+
+### Pitfalls
+
+- "If something is close, share that and say how it relates" took
+  answers from about 2s to 10–30s; the plain "No direct answer? Start …"
+  does the same in about 2s. Same lesson as StevensNotes: rules that
+  ask for judgement slow every answer, so time a few after any change.
+
+---
+
 ## 2026-12-22 - StevensNotes: Look further
 
 ### What
