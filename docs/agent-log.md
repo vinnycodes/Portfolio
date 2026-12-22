@@ -4,6 +4,43 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - Ask Vinny: decision and Prismic models
+
+### What
+
+- `docs/plans/ask-vinny-plan.md`: the plan.
+  - OpenAI answers from my material, speaking about me.
+  - An "Email Vinny" `mailto:` button.
+  - FlightStory first.
+  - A Telegram handoff stays a later option.
+- ADR 010 (`docs/decisions/010-ask-vinny.md`) records it:
+  - OpenAI through `/api/ask`
+  - all the material in every request (no vector database yet)
+  - the material in Prismic
+  - a spending cap and a rate limit
+- New Prismic models in `customtypes/`:
+  - `ask_answer` (repeatable): question, answer, and whether it's a
+    suggested question.
+  - `ask_background` (single): background the case studies don't cover,
+    such as the résumé.
+- `prismicio-types.d.ts` regenerated.
+
+### Learnings
+
+- The material is small enough to send whole, so search would only add
+  ways to miss a passage. ADR 005's chunk and pgvector pipeline is the
+  path if it grows.
+- This reverses "FAQ answers stay out of Prismic" from the first Prismic
+  build: the AI answers from them now, instead of in place of them.
+
+### Pitfalls
+
+- `prismic` commands need `--task-id` and `--user-intent` (prismic@1.35.0).
+- Commit the models before `prismic push`.
+  `prismic status` showed: creates 2, updates 0, deletes 0.
+
+---
+
 ## 2026-12-21 - Particles keep to the side on the FlightStory page
 
 ### What

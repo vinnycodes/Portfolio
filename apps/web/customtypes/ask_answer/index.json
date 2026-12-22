@@ -1,0 +1,35 @@
+{
+  "id": "ask_answer",
+  "status": true,
+  "label": "Ask Vinny: answer",
+  "repeatable": true,
+  "format": "custom",
+  "json": {
+    "Main": {
+      "question": {
+        "type": "Text",
+        "config": {
+          "label": "Question",
+          "placeholder": "What have you built at Meltwater?"
+        }
+      },
+      "answer": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Answer",
+          "placeholder": "The approved answer, about Vinny (“Vinny led…”)",
+          "multi": "paragraph,strong,em,hyperlink,list-item"
+        }
+      },
+      "suggested": {
+        "type": "Boolean",
+        "config": {
+          "label": "Show as a suggested question",
+          "default_value": false,
+          "placeholder_true": "Suggested",
+          "placeholder_false": "Not suggested"
+        }
+      }
+    }
+  }
+}

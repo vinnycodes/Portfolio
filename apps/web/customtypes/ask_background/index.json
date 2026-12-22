@@ -1,0 +1,19 @@
+{
+  "id": "ask_background",
+  "status": true,
+  "label": "Ask Vinny: background",
+  "repeatable": false,
+  "format": "custom",
+  "json": {
+    "Main": {
+      "background": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Background",
+          "placeholder": "Résumé and anything else the case studies don’t cover",
+          "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item"
+        }
+      }
+    }
+  }
+}

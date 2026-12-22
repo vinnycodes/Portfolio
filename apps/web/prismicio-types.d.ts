@@ -47,6 +47,83 @@ type ContentRelationshipFieldWithData<
 }[Exclude<TCustomType[number], string>["id"]];
 
 /**
+ * Content for Ask Vinny: answer documents
+ */
+interface AskAnswerDocumentData {
+	/**
+	 * Question field in *Ask Vinny: answer*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: What have you built at Meltwater?
+	 * - **API ID Path**: ask_answer.question
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	question: prismic.KeyTextField;
+	
+	/**
+	 * Answer field in *Ask Vinny: answer*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: The approved answer, about Vinny (“Vinny led…”)
+	 * - **API ID Path**: ask_answer.answer
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	answer: prismic.RichTextField;
+	
+	/**
+	 * Show as a suggested question field in *Ask Vinny: answer*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: false
+	 * - **API ID Path**: ask_answer.suggested
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	suggested: prismic.BooleanField;
+}
+
+/**
+ * Ask Vinny: answer document from Prismic
+ *
+ * - **API ID**: `ask_answer`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type AskAnswerDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<AskAnswerDocumentData>, "ask_answer", Lang>;
+
+/**
+ * Content for Ask Vinny: background documents
+ */
+interface AskBackgroundDocumentData {
+	/**
+	 * Background field in *Ask Vinny: background*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: Résumé and anything else the case studies don’t cover
+	 * - **API ID Path**: ask_background.background
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	background: prismic.RichTextField;
+}
+
+/**
+ * Ask Vinny: background document from Prismic
+ *
+ * - **API ID**: `ask_background`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type AskBackgroundDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<AskBackgroundDocumentData>, "ask_background", Lang>;
+
+/**
  * Item in *Current inspiration → Groups → Links*
  */
 export interface CurrentInspirationDocumentDataGroupsLinksItem {
@@ -967,7 +1044,7 @@ interface SideProjectDocumentData {
  */
 export type SideProjectDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<SideProjectDocumentData>, "side_project", Lang>;
 
-export type AllDocumentTypes = CurrentInspirationDocument | CurrentNotesDocument | CurrentReadsDocument | FlightstoryDocument | FsProjectDocument | GlobalsDocument | HomepageDocument | NoteDocument | ProjectDocument | ReadDocument | SideProjectDocument;
+export type AllDocumentTypes = AskAnswerDocument | AskBackgroundDocument | CurrentInspirationDocument | CurrentNotesDocument | CurrentReadsDocument | FlightstoryDocument | FsProjectDocument | GlobalsDocument | HomepageDocument | NoteDocument | ProjectDocument | ReadDocument | SideProjectDocument;
 
 /**
  * Item in *About → Default → Primary → Experience (most recent first)*
@@ -2509,6 +2586,10 @@ declare module "@prismicio/client" {
 	
 	namespace Content {
 		export type {
+			AskAnswerDocument,
+			AskAnswerDocumentData,
+			AskBackgroundDocument,
+			AskBackgroundDocumentData,
 			CurrentInspirationDocument,
 			CurrentInspirationDocumentData,
 			CurrentInspirationDocumentDataGroupsLinksItem,
