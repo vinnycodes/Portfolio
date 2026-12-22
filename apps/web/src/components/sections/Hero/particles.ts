@@ -455,13 +455,16 @@ export function startParticles(
         q.x = tx;
         q.y = ty;
       } else {
-        const go = t > q.d * 0.9;
+        // Words mode heads for the words at once; the home field staggers
+        // each particle's start over its first 1.35s.
+        const wait = words ? 0 : q.d * 0.9;
+        const go = t > wait;
         // Words hold still enough to read, then loosen into the field.
         const jitter = words ? 0.9 + 2.6 * e : 3.5;
         const ex = Math.cos(t * (words ? 1.1 : 0.5) + q.ph) * jitter;
         const ey = Math.sin(t * (words ? 0.9 : 0.43) + q.ph * 1.3) * jitter;
         if (go) {
-          const k2 = Math.min(1, (t - q.d * 0.9) / 1.6);
+          const k2 = Math.min(1, (t - wait) / (words ? 0.5 : 1.6));
           const ks = 0.05 * (1 - e) * k2;
           q.vx += (tx + ex - q.x) * ks * dt;
           q.vy += (ty + ey - q.y) * ks * dt;
