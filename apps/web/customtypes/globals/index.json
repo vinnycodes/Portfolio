@@ -1,0 +1,131 @@
+{
+  "id": "globals",
+  "status": true,
+  "label": "Globals",
+  "repeatable": false,
+  "format": "custom",
+  "json": {
+    "Site": {
+      "name": {
+        "type": "Text",
+        "config": {
+          "label": "Full name",
+          "placeholder": "Vinny Nyamu"
+        }
+      },
+      "site_title": {
+        "type": "Text",
+        "config": {
+          "label": "Site title",
+          "placeholder": "Shown in search results and tabs"
+        }
+      },
+      "site_description": {
+        "type": "Text",
+        "config": {
+          "label": "Site description",
+          "placeholder": ""
+        }
+      },
+      "brand_prefix": {
+        "type": "Text",
+        "config": {
+          "label": "Wordmark start",
+          "placeholder": "Vinny"
+        }
+      },
+      "brand_accent": {
+        "type": "Text",
+        "config": {
+          "label": "Wordmark highlight",
+          "placeholder": "Builds"
+        }
+      },
+      "brand_emoji": {
+        "type": "Text",
+        "config": {
+          "label": "Wordmark emoji",
+          "placeholder": ""
+        }
+      },
+      "location": {
+        "type": "Text",
+        "config": {
+          "label": "Location",
+          "placeholder": "Los Angeles, CA"
+        }
+      },
+      "time_zone": {
+        "type": "Text",
+        "config": {
+          "label": "Time zone",
+          "placeholder": "America/Los_Angeles"
+        }
+      },
+      "email": {
+        "type": "Text",
+        "config": {
+          "label": "Email",
+          "placeholder": ""
+        }
+      }
+    },
+    "Contact": {
+      "contact_before": {
+        "type": "Text",
+        "config": {
+          "label": "Heading start",
+          "placeholder": "Let’s"
+        }
+      },
+      "contact_words": {
+        "type": "Group",
+        "config": {
+          "label": "Heading words (cycle on click)",
+          "repeat": true,
+          "fields": {
+            "word": {
+              "type": "Text",
+              "config": {
+                "label": "Word",
+                "placeholder": ""
+              }
+            }
+          }
+        }
+      },
+      "contact_after": {
+        "type": "Text",
+        "config": {
+          "label": "Heading end",
+          "placeholder": "something great together."
+        }
+      },
+      "social_links": {
+        "type": "Group",
+        "config": {
+          "label": "Social links",
+          "repeat": true,
+          "fields": {
+            "platform": {
+              "type": "Select",
+              "config": {
+                "label": "Platform",
+                "options": ["LinkedIn", "GitHub"],
+                "default_value": "LinkedIn"
+              }
+            },
+            "link": {
+              "type": "Link",
+              "config": {
+                "label": "Link",
+                "select": "web",
+                "allowTargetBlank": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

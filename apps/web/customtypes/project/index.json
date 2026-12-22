@@ -1,0 +1,152 @@
+{
+  "id": "project",
+  "status": true,
+  "label": "Project",
+  "repeatable": true,
+  "format": "custom",
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "URL slug"
+        }
+      },
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Title",
+          "placeholder": ""
+        }
+      },
+      "tagline": {
+        "type": "Text",
+        "config": {
+          "label": "Tagline",
+          "placeholder": ""
+        }
+      },
+      "summary": {
+        "type": "Text",
+        "config": {
+          "label": "Summary",
+          "placeholder": ""
+        }
+      },
+      "presentation": {
+        "type": "Select",
+        "config": {
+          "label": "Opens as",
+          "options": ["Case study", "External link", "Archived"],
+          "default_value": "Case study"
+        }
+      },
+      "link": {
+        "type": "Link",
+        "config": {
+          "label": "Link (external or archived only)",
+          "select": "web",
+          "allowTargetBlank": true
+        }
+      },
+      "transition": {
+        "type": "Select",
+        "config": {
+          "label": "Case study transition",
+          "options": [
+            "circle",
+            "curtain",
+            "wipe",
+            "columns",
+            "slices",
+            "typewriter",
+            "stack",
+            "slide-over",
+            "cube",
+            "carousel",
+            "peel",
+            "expand"
+          ],
+          "default_value": "circle"
+        }
+      },
+      "meta": {
+        "type": "Group",
+        "config": {
+          "label": "Details",
+          "repeat": true,
+          "fields": {
+            "label": {
+              "type": "Text",
+              "config": {
+                "label": "Label",
+                "placeholder": "Role"
+              }
+            },
+            "value": {
+              "type": "Text",
+              "config": {
+                "label": "Value",
+                "placeholder": ""
+              }
+            }
+          }
+        }
+      },
+      "images": {
+        "type": "Group",
+        "config": {
+          "label": "Screenshots",
+          "repeat": true,
+          "fields": {
+            "image": {
+              "type": "Image",
+              "config": {
+                "label": "Image",
+                "constraint": {},
+                "thumbnails": []
+              }
+            },
+            "caption": {
+              "type": "Text",
+              "config": {
+                "label": "Caption",
+                "placeholder": ""
+              }
+            },
+            "focal_point": {
+              "type": "Select",
+              "config": {
+                "label": "Focal point",
+                "options": ["center", "top", "bottom"],
+                "default_value": "center"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Case study": {
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": {
+          "choices": {
+            "narrative": {
+              "type": "SharedSlice"
+            },
+            "list": {
+              "type": "SharedSlice"
+            },
+            "metrics": {
+              "type": "SharedSlice"
+            },
+            "gallery": {
+              "type": "SharedSlice"
+            }
+          }
+        }
+      }
+    }
+  }
+}

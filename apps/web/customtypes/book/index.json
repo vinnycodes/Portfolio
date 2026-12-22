@@ -1,0 +1,76 @@
+{
+  "id": "book",
+  "status": true,
+  "label": "Book",
+  "repeatable": true,
+  "format": "custom",
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "URL slug"
+        }
+      },
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Title",
+          "placeholder": ""
+        }
+      },
+      "author": {
+        "type": "Text",
+        "config": {
+          "label": "Author",
+          "placeholder": ""
+        }
+      },
+      "link": {
+        "type": "Link",
+        "config": {
+          "label": "Where to read more",
+          "select": "web",
+          "allowTargetBlank": true
+        }
+      },
+      "note": {
+        "type": "Text",
+        "config": {
+          "label": "What it is about",
+          "placeholder": ""
+        }
+      },
+      "why": {
+        "type": "Text",
+        "config": {
+          "label": "Why I picked it up",
+          "placeholder": ""
+        }
+      },
+      "lessons": {
+        "type": "Group",
+        "config": {
+          "label": "Lessons",
+          "repeat": true,
+          "fields": {
+            "lesson": {
+              "type": "Text",
+              "config": {
+                "label": "Lesson",
+                "placeholder": ""
+              }
+            }
+          }
+        }
+      },
+      "applying": {
+        "type": "Text",
+        "config": {
+          "label": "How I am applying it",
+          "placeholder": ""
+        }
+      }
+    }
+  }
+}
