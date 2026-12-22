@@ -20,7 +20,7 @@ export const SITE: SiteSettings = {
   location: 'Los Angeles, CA',
   timeZone: 'America/Los_Angeles',
   contactLabel: 'Let’s work together',
-  email: 'vincenyamu@gmail.com',
+  email: 'hello@vinnybuilds.com',
   navigation: [
     { id: 'home', label: 'Home', href: '#home', shortcut: 'h' },
     { id: 'brief', label: 'Brief', href: '#brief', shortcut: 'b' },
