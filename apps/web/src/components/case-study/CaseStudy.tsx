@@ -199,8 +199,9 @@ function Entry({
 }
 
 /**
- * Screenshot grid, or the project's scenes in their place; the first spans
- * both columns (design: .cxr).
+ * Screenshot grid, the first spanning both columns (design: .cxr). A
+ * project's scenes show in its place, all but the first, which already
+ * leads the case study.
  */
 function Gallery({
   images,
@@ -209,20 +210,24 @@ function Gallery({
   images: CaseStudyContent['gallery'];
   scenes?: CaseStudyContent['scenes'];
 }) {
-  const art = scenes
-    ? Array.from({ length: sceneCount(scenes) }, (_, i) => (
-        <ProjectScene key={i} set={scenes} index={i} />
-      ))
-    : [];
+  if (scenes) {
+    return (
+      <div className="grid grid-cols-2 gap-3.5">
+        {Array.from({ length: sceneCount(scenes) - 1 }, (_, i) => (
+          <ProjectShot
+            key={i}
+            art={<ProjectScene set={scenes} index={i + 1} />}
+            fit
+          />
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="grid grid-cols-2 gap-3.5">
-      {art.length
-        ? art.map((scene, i) => (
-            <ProjectShot key={i} art={scene} wide={i === 0} fit />
-          ))
-        : images.map((image, i) => (
-            <ProjectShot key={i} image={image} wide={i === 0} />
-          ))}
+      {images.map((image, i) => (
+        <ProjectShot key={i} image={image} wide={i === 0} />
+      ))}
     </div>
   );
 }

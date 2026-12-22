@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
+import { CaseStudyLink } from '@/components/case-study/CaseStudyLink';
 import { cn } from '@/lib/cn';
 import type { ProjectImage } from '@/types/content';
 
@@ -25,6 +26,8 @@ interface ProjectShotProps {
    * otherwise) so a case study shows them whole; a row's panels crop.
    */
   fit?: boolean;
+  /** Opens this case study from the whole panel, like a highlight card. */
+  study?: { href: string; title: string };
 }
 
 /** Panel size: span and aspect ratio. */
@@ -49,6 +52,7 @@ export function ProjectShot({
   art,
   wide = false,
   fit = false,
+  study,
 }: ProjectShotProps) {
   return (
     <div
@@ -78,6 +82,13 @@ export function ProjectShot({
           'Add screenshot'
         )}
       </div>
+      {study ? (
+        <CaseStudyLink
+          href={study.href}
+          aria-label={`Open ${study.title}`}
+          className="absolute inset-0 z-4 rounded-[1rem]"
+        />
+      ) : null}
     </div>
   );
 }

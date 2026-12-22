@@ -91,6 +91,11 @@ export function ProjectRow({
                 ) : undefined
               }
               wide={i === 0}
+              study={
+                project.presentation === 'case-study'
+                  ? { href: workHref(project.slug), title: project.title }
+                  : undefined
+              }
             />
           ))}
         </div>

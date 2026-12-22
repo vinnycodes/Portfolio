@@ -4,6 +4,51 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - VinnyBuilds' scenes open its case study
+
+### What
+
+- Each panel in a case-study project's row now opens its case study,
+  like a Meltwater highlight card: `ProjectShot` takes `study` and lays
+  a `CaseStudyLink` over the panel ("Open <title>"). The panels already
+  had the violet hover.
+- The case study's gallery skips the first scene, which already leads
+  the page; the other two sit side by side.
+
+---
+
+## 2026-12-22 - StevensNotes: who said it, titles, and a 12-question test
+
+### What
+
+- Ran 12 real questions (Steven's views, named guests, health, money,
+  vague, off-topic). Most answers were good; the risk was words credited
+  to Steven that may have been a guest's.
+- Rules: "Steven says" only when it's unmistakably him (his companies,
+  the podcast, his own life); otherwise credit the conversation ("in his
+  conversation with …"). A question he asks isn't his view. Never
+  mention excerpts or transcripts; no italics or asterisks.
+- Search adds a third list, by episode title: episodes sharing two or
+  more of the question's words with their title (up to four), their
+  closest passages, counted double in the fusion. Numbers like "7-11-4"
+  are split so they match "7,11,4". "What is the 7-11-4 hack?" now finds
+  Daniel Priestley's episode, and Simon Sinek's question finds all four
+  of his episodes (was one passage).
+- `readAnswer` drops asterisks from the heading and answer.
+- Expanded StevensNotes now opens on the latest question: the "show the
+  latest" effect ran before the saved turns loaded, so it waits for them.
+- On the rerun, every "Steven says" was checked against its passage and
+  was his.
+
+### Pitfalls
+
+- During the rerun OpenAI streamed about ten times slower than earlier
+  (35–60s an answer; the search stays under a second and the first
+  words came at about 7s). Not caused by the rules; recheck before
+  changing anything.
+
+---
+
 ## 2026-12-22 - FlightStory + VinnyBuilds gets its three scenes
 
 ### What
