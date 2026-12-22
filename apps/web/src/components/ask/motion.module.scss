@@ -1,0 +1,134 @@
+// Ask motion — how the chat moves as a question is asked and answered
+// (design: #ask .wd, .th, .sg button, form button span): words fade up at
+// an even pace, a turning sparkle stands in while the answer is on its
+// way, suggestions rise one after another once it's written, and the Ask
+// button swaps to Stop while it's being written. Per-word delays and
+// staggered keyframes can't be utilities (ADR 008).
+
+@use 'scss' as *;
+
+@layer components {
+  .answer {
+    position: relative;
+    display: block;
+    min-height: 1.5em;
+  }
+
+  .word {
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .thinking {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: inline-flex;
+    gap: space(2);
+    align-items: center;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      color: var(--color-violet);
+      transform-origin: 50% 42%;
+    }
+
+    // Lifts away as the first words arrive underneath it.
+    &[data-out] {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  // Waits for the answer to finish (--wait) and then rises in order (--i).
+  .rise > * {
+    animation-delay: calc(var(--i, 0) * 55ms + var(--wait, 0ms));
+  }
+
+  // Two labels in one place: Ask, and Stop while an answer is written.
+  .send {
+    display: grid;
+    place-items: center;
+
+    > span {
+      grid-area: 1 / 1;
+    }
+
+    > span + span,
+    &[data-busy] > span:first-child {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    &[data-busy] > span:first-child {
+      transform: translateY(-8px);
+    }
+
+    &[data-busy] > span + span {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @include motion-enabled {
+    .word {
+      animation: ask-word 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+    }
+
+    .thinking {
+      animation: ask-word 0.3s 0.22s backwards;
+      transition:
+        opacity 0.22s,
+        transform 0.26s;
+
+      svg {
+        animation: ask-spark 2.4s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+      }
+    }
+
+    .rise > * {
+      animation-name: ask-rise;
+      animation-duration: 0.5s;
+      animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+      animation-fill-mode: backwards;
+    }
+
+    .send > span {
+      transition:
+        opacity 0.2s,
+        transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+  }
+
+  @keyframes ask-word {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  @keyframes ask-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes ask-spark {
+    0% {
+      transform: none;
+      opacity: 1;
+    }
+
+    50% {
+      transform: rotate(90deg) scale(0.8);
+      opacity: 0.7;
+    }
+
+    100% {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+  }
+}

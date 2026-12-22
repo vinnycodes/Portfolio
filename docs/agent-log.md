@@ -4,6 +4,46 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - Ask Vinny follows the conversation, and moves like the design
+
+### What
+
+- The model now ends each answer with up to three follow-ups
+  (`Next questions: A? | B? | C?`) drawn from what was just asked, so the
+  suggestions move with the conversation instead of repeating the
+  starters. `splitNext` returns them as a list, and the provider puts
+  them ahead of the Prismic starters (four at most once a chat has
+  started).
+- Answers are written in word by word at an even pace, with a turning
+  sparkle and "Thinking" until the first word (`AnswerText`). Suggestions
+  rise in one after another once the answer has finished
+  (`SuggestedQuestions`). Ask becomes Stop while an answer is written,
+  and Stop keeps what has arrived so far.
+- In the chat window, a question travels from the suggestion or text box
+  into place, the chat scrolls to keep the new answer in view, and the
+  suggestions sit under the latest answer. In the footer FAQ, older
+  answers glide down when a new one is added.
+- The shared motion lives in `components/ask/motion.module.scss`.
+- The window's grow-out-of-the-button opening from the design isn't
+  ported yet.
+
+### Learnings
+
+- `AnswerText` adds words to the page itself (in a layout effect) rather
+  than rendering them, so each word keeps the moment it first appeared
+  and React never replays its animation. Words still being written, and
+  links whose `(url)` hasn't arrived, are held back until complete.
+- Answers already in the log when the chat window opens are shown
+  without animation (`animate`).
+
+### Pitfalls
+
+- The suggestions wait for the answer's last word by reading the page's
+  running word animations, in a microtask, because the FAQ renders its
+  suggestions before its answers.
+
+---
+
 ## 2026-12-22 - Email Vinny and the AI note
 
 ### What

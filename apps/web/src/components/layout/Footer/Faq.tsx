@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
 import { AnswerText } from '@/components/ask/AnswerText';
 import { useConversation } from '@/components/ask/AskProvider';
 import { EmailVinny } from '@/components/ask/EmailVinny';
+import motion from '@/components/ask/motion.module.scss';
 import { SuggestedQuestions } from '@/components/ask/SuggestedQuestions';
 import { Reveal } from '@/components/ui/Reveal';
 import { RevealText } from '@/components/ui/RevealText';
@@ -20,6 +21,8 @@ import styles from './Faq.module.scss';
  * A suggested question goes away once asked (the design keeps them all).
  * The FAQ ends the page, so a new answer would land off screen: the log
  * keeps room for one, and scrolls it into view when that isn't enough.
+ * When a new answer is added, the older ones glide down to make room, and
+ * while it's being written Ask becomes Stop.
  * Under the box, {@link EmailVinny} says answers are written by AI and
  * offers an email instead (not in the design).
  * The block reveals when it scrolls into view (design: #faq .si/.rv).
@@ -33,6 +36,8 @@ export function Faq({ content }: { content: FaqContent }) {
   const inputRef = useRef<HTMLInputElement>(null);
   /** Asked here, not in the chat window: only then should the page move. */
   const askedHere = useRef(false);
+  /** Where each answer sat at the last render, for them to glide from. */
+  const tops = useRef(new Map<number, number>());
 
   // `nearest` does nothing when the whole answer is already visible.
   useEffect(() => {
@@ -41,8 +46,30 @@ export function Faq({ content }: { content: FaqContent }) {
     logRef.current?.firstElementChild?.scrollIntoView({ block: 'nearest' });
   }, [conversation.log]);
 
+  // Older answers glide from where they were to where the new one put them.
+  useLayoutEffect(() => {
+    const items = [...(logRef.current?.children ?? [])] as HTMLElement[];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const item of items) {
+      const id = Number(item.dataset.id);
+      const before = tops.current.get(id);
+      if (before !== undefined && before !== item.offsetTop && !still) {
+        item.animate(
+          [
+            { transform: `translateY(${before - item.offsetTop}px)` },
+            { transform: 'none' },
+          ],
+          { duration: 520, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' }
+        );
+      }
+    }
+    tops.current = new Map(
+      items.map((item) => [Number(item.dataset.id), item.offsetTop])
+    );
+  }, [conversation.log.length]);
+
   function ask(question: string) {
-    if (!question.trim()) return;
+    if (!question.trim() || conversation.busy) return;
     askedHere.current = true;
     conversation.ask(question);
     setDraft('');
@@ -83,7 +110,8 @@ export function Faq({ content }: { content: FaqContent }) {
           className={styles.form}
           onSubmit={(event) => {
             event.preventDefault();
-            ask(draft);
+            if (conversation.busy) conversation.stop();
+            else ask(draft);
           }}
         >
           <input
@@ -97,9 +125,15 @@ export function Faq({ content }: { content: FaqContent }) {
           />
           <button
             type="submit"
-            className="cursor-pointer rounded-full bg-linear-135 from-violet to-pink px-5.5 py-3 font-semibold text-white"
+            aria-label={conversation.busy ? 'Stop' : 'Ask'}
+            data-busy={conversation.busy || undefined}
+            className={cn(
+              'cursor-pointer rounded-full bg-linear-135 from-violet to-pink px-5.5 py-3 font-semibold text-white',
+              motion.send
+            )}
           >
-            Ask
+            <span aria-hidden="true">Ask</span>
+            <span aria-hidden="true">Stop</span>
           </button>
         </form>
         <EmailVinny
@@ -121,12 +155,13 @@ export function Faq({ content }: { content: FaqContent }) {
           data-reveal-block="7"
           aria-live="polite"
           // Announce an answer once it's written, not word by word.
-          aria-busy={conversation.log.some(({ pending }) => pending)}
+          aria-busy={conversation.busy}
           className="min-h-38"
         >
           {log.map((item) => (
             <div
               key={item.id}
+              data-id={item.id}
               className="animate-enter scroll-mb-6 border-t border-border py-5.5"
             >
               <p className="prtfo-question mb-2">{item.question}</p>

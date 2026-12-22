@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, use, useState } from 'react';
+import { createContext, use, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import type { FaqContent } from '@/types/content';
@@ -20,11 +20,27 @@ export interface Answered {
 export interface Conversation {
   /** Oldest first. */
   log: readonly Answered[];
-  /** Questions on offer that haven't been asked yet. */
+  /**
+   * Questions on offer that haven't been asked yet: the model's follow-ups
+   * to the last answer first, then the starters from Prismic.
+   */
   suggestions: readonly string[];
-  /** Answers a question and adds it to the log. Blank ones are ignored. */
+  /** An answer is still being written. */
+  busy: boolean;
+  /**
+   * Answers a question and adds it to the log. Blank ones, and any asked
+   * while an answer is still being written, are ignored.
+   */
   ask(question: string): void;
+  /** Stops the answer being written, keeping what's there so far. */
+  stop(): void;
 }
+
+/** Most questions offered at once, once the conversation has started. */
+const MAX_SUGGESTIONS = 4;
+
+/** Shown when an answer is stopped before any of it arrived. */
+const STOPPED = 'Stopped.';
 
 /** Earlier answered turns, for follow-up questions to make sense. */
 function history(log: readonly Answered[]) {
@@ -38,17 +54,27 @@ const AskContext = createContext<Conversation | null>(null);
 /**
  * Keeps a conversation. A suggested question (from Prismic) gets its
  * approved answer at once; anything else goes to `/api/ask`, whose answer
- * streams into the log. The model ends each answer with a next question,
- * which leads the suggestions. If the route fails, the answer is the
- * fallback line.
+ * streams into the log. The model ends each answer with up to three
+ * follow-ups drawn from what was just asked, which lead the suggestions,
+ * so they move with the conversation. If the route fails, the answer is
+ * the fallback line.
  *
  * @see app/api/ask/route.ts
  */
 function useAskConversation(content: FaqContent): Conversation {
   const [log, setLog] = useState<readonly Answered[]>([]);
-  const [next, setNext] = useState<string>();
+  const [followUps, setFollowUps] = useState<readonly string[]>([]);
+  const controller = useRef<AbortController>(null);
   const asked = new Set(log.map(({ question }) => question.toLowerCase()));
-  const offered = [next, ...content.entries.map(({ question }) => question)];
+  const starters = content.entries.map(({ question }) => question);
+  const suggestions = [
+    ...new Set(
+      [...followUps, ...starters].filter(
+        (question) => !asked.has(question.toLowerCase())
+      )
+    ),
+  ];
+  const busy = log.some(({ pending }) => pending);
 
   function update(id: number, change: Partial<Answered>) {
     setLog((previous) =>
@@ -57,11 +83,15 @@ function useAskConversation(content: FaqContent): Conversation {
   }
 
   async function stream(id: number, question: string) {
+    const abort = new AbortController();
+    controller.current = abort;
+    let text = '';
     try {
       const response = await fetch('/api/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question, history: history(log) }),
+        signal: abort.signal,
       });
       if (response.status === 429) {
         // Too many questions: the route says when to try again.
@@ -74,7 +104,6 @@ function useAskConversation(content: FaqContent): Conversation {
       const reader = response.body
         .pipeThrough(new TextDecoderStream())
         .getReader();
-      let text = '';
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
@@ -84,25 +113,27 @@ function useAskConversation(content: FaqContent): Conversation {
       const { answer, next: suggested } = splitNext(text);
       if (!answer) throw new Error('Empty answer');
       update(id, { answer, pending: false });
-      setNext(suggested);
+      setFollowUps(suggested);
     } catch {
-      update(id, { answer: content.fallback, pending: false });
+      const kept = splitNext(text).answer;
+      update(id, {
+        answer: abort.signal.aborted ? kept || STOPPED : content.fallback,
+        pending: false,
+      });
+    } finally {
+      if (controller.current === abort) controller.current = null;
     }
   }
 
   return {
     log,
-    suggestions: [
-      ...new Set(
-        offered.filter(
-          (question): question is string =>
-            !!question && !asked.has(question.toLowerCase())
-        )
-      ),
-    ],
+    suggestions: log.length
+      ? suggestions.slice(0, MAX_SUGGESTIONS)
+      : suggestions,
+    busy,
     ask(raw) {
       const question = raw.trim();
-      if (!question) return;
+      if (!question || busy) return;
       const id = log.length;
       const match = content.entries.find(
         (entry) => entry.question.toLowerCase() === question.toLowerCase()
@@ -114,6 +145,9 @@ function useAskConversation(content: FaqContent): Conversation {
           : { id, question, answer: '', pending: true },
       ]);
       if (!match) void stream(id, question);
+    },
+    stop() {
+      controller.current?.abort();
     },
   };
 }

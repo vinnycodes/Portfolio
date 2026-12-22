@@ -9,7 +9,7 @@ const MAX_QUESTION = 500;
 const MAX_HISTORY = 6;
 /** Longest earlier answer kept in the history, in characters. */
 const MAX_HISTORY_ANSWER = 2000;
-/** Room for a few paragraphs and the next question, not an essay. */
+/** Room for a few paragraphs and the follow-ups, not an essay. */
 const MAX_OUTPUT_TOKENS = 700;
 
 /**
@@ -31,8 +31,11 @@ const TOO_MANY =
 const BUSY =
   'Lots of questions right now. Try again in a minute, or email Vinny.';
 
-/** The line the model ends on; the chat shows what follows as a button. */
-const NEXT = 'Next question:';
+/**
+ * The line the model ends on. The chat shows the questions after it, split
+ * on `|`, as buttons.
+ */
+const NEXT = 'Next questions:';
 
 /**
  * How the bot behaves. Fixed text, so it and the material form the same
@@ -50,7 +53,7 @@ const RULES = `You answer visitors' questions about Vinny Nyamu on his portfolio
 - Keep answers short: two to four sentences, in plain words, with no headings or bold. Keep any [label](url) links from the material exactly as written.
 - Offer a report download only when someone asks for that report, and only that one.
 - If asked what they could ask, suggest a spread across his work, his story and his personality reports (CliftonStrengths and Seven Frequencies).
-- End with one line starting "${NEXT}" followed by one short follow-up question the material can answer, written from the visitor's side (for example "${NEXT} What did he build at Meltwater?"). Never repeat a question already asked. If the answer mentions a report and wasn't its download, make the next question that download.`;
+- End with one line starting "${NEXT}" followed by up to three short follow-up questions separated by " | ", for example "${NEXT} What did he build at Meltwater? | How did he get into code?". Write them from the visitor's side, and only ones the material can answer. Let them follow the conversation: dig deeper into what was just asked or a detail the answer raised, so it feels like the next thing the visitor would say, not a random topic. Never repeat a question already asked. If the answer mentions a report and wasn't its download, make one of them that download.`;
 
 interface Turn {
   question: string;
