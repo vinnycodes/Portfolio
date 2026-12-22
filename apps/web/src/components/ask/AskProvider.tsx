@@ -63,6 +63,12 @@ function useAskConversation(content: FaqContent): Conversation {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question, history: history(log) }),
       });
+      if (response.status === 429) {
+        // Too many questions: the route says when to try again.
+        const { message } = (await response.json()) as { message: string };
+        update(id, { answer: message, pending: false });
+        return;
+      }
       if (!response.ok || !response.body) throw new Error(response.statusText);
 
       const reader = response.body

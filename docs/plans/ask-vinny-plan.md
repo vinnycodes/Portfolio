@@ -1,6 +1,6 @@
 # Ask Vinny: plan
 
-**Status:** In progress: steps 1–3 done, tested live in development
+**Status:** In progress: steps 1–4 done (the Firewall rule is set in the dashboard)
 **Date:** 2026-12-21
 
 Ask Vinny is the floating chat button and the footer FAQ, which already
@@ -103,7 +103,8 @@ Visitor asks ──▶ /api/ask ──▶ OpenAI (my material in the prompt) ─
    the OpenAI SDK's Responses API on `gpt-6.1-terra` (the cheapest current
    model; `OPENAI_MODEL` overrides it). Suggested questions answer from
    Prismic as written, without the model.
-4. **The rate limit.**
+4. **The rate limit.** A Vercel Firewall rule (`ask-vinny`, 20 questions
+   per 10 minutes per IP) checked with `@vercel/firewall`.
 5. **The "Email Vinny" button.**
 6. **A line in the chat** saying answers are written by AI from Vinny's
    material.

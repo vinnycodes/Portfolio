@@ -1,3 +1,4 @@
+import { checkRateLimit } from '@vercel/firewall';
 import OpenAI from 'openai';
 
 import { getAskMaterial } from '@/data/ask';
@@ -16,6 +17,19 @@ const MAX_OUTPUT_TOKENS = 700;
  * `OPENAI_MODEL` in Vercel to try another without a deploy of code.
  */
 const MODEL = process.env.OPENAI_MODEL || 'gpt-6.1-terra';
+
+/**
+ * The Vercel Firewall rule that limits each visitor (by IP). Its window and
+ * count live in the Firewall dashboard, so they change without a deploy.
+ */
+const RATE_LIMIT_ID = 'ask-vinny';
+
+/** Shown in the chat when one visitor asks too much, too fast. */
+const TOO_MANY =
+  'You’ve asked a lot quickly. Try again in a few minutes, or email Vinny.';
+/** Shown when the whole site has hit OpenAI's own per-minute limit. */
+const BUSY =
+  'Lots of questions right now. Try again in a minute, or email Vinny.';
 
 /** The line the model ends on; the chat shows what follows as a button. */
 const NEXT = 'Next question:';
@@ -93,6 +107,8 @@ export async function POST(request: Request) {
     return fail(413, `Keep questions under ${MAX_QUESTION} characters.`);
   }
 
+  if (await isRateLimited(request)) return fail(429, TOO_MANY);
+
   const material = await getAskMaterial();
   const openai = new OpenAI();
   let events: AsyncIterator<OpenAI.Responses.ResponseStreamEvent>;
@@ -121,6 +137,7 @@ export async function POST(request: Request) {
   } catch (error) {
     // Logged without the question; the visitor gets the chat's fallback.
     console.error('Ask Vinny: OpenAI request failed', describe(error));
+    if (isOpenAIRateLimit(error)) return fail(429, BUSY);
     return fail(502, 'The answer service is unavailable.');
   }
 
@@ -167,6 +184,37 @@ async function nextText(
       throw new Error(`OpenAI stream: ${value.type}`);
     }
   }
+}
+
+/**
+ * Whether this visitor is over the Firewall rule. Checked only when
+ * deployed (it needs Vercel's edge), and it fails open: if the check itself
+ * breaks, the question still goes through and the spending cap still holds.
+ */
+async function isRateLimited(request: Request): Promise<boolean> {
+  if (!process.env.VERCEL) return false;
+  try {
+    const { rateLimited, error } = await checkRateLimit(RATE_LIMIT_ID, {
+      request,
+      timeout: 1500,
+    });
+    if (error === 'not-found') {
+      console.error('Ask Vinny: Firewall rule ask-vinny is missing');
+    }
+    return rateLimited;
+  } catch (error) {
+    console.error('Ask Vinny: rate limit check failed', describe(error));
+    return false;
+  }
+}
+
+/** OpenAI's tokens-per-minute limit, as a 429 or an in-stream error. */
+function isOpenAIRateLimit(error: unknown): boolean {
+  const { status, message } = (error ?? {}) as {
+    status?: number;
+    message?: string;
+  };
+  return status === 429 || /rate limit/i.test(message ?? '');
 }
 
 /** An error's status and message for the server log (never the key). */

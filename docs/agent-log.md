@@ -4,6 +4,40 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - Ask Vinny rate limit
+
+### What
+
+- `app/api/ask/route.ts` checks the Vercel Firewall rule `ask-vinny`
+  (`@vercel/firewall`'s `checkRateLimit`, keyed by IP) before a question
+  goes to OpenAI. Over the limit, the visitor gets a 429 and the chat says
+  "You've asked a lot quickly. Try again in a few minutes, or email
+  Vinny." The window and count live in the Firewall dashboard: 20
+  questions per 10 minutes per IP, which matches what OpenAI's tier 1
+  allows the whole site and costs one abuser at most about 72¢ an hour.
+- When OpenAI's own per-minute limit is hit, the chat now says "Lots of
+  questions right now. Try again in a minute, or email Vinny." instead of
+  the generic fallback.
+- Suggested questions never reach the route, so they don't count.
+
+### Learnings
+
+- On Hobby, the Firewall allows one rate-limit rule, which is all this
+  needs, so no Redis or other new service.
+- `checkRateLimit` only works on Vercel. Locally it returns "not limited"
+  and warns, so the route skips it unless `VERCEL` is set.
+
+### Pitfalls
+
+- The check fails open: if the rule is missing or the check errors, the
+  question still goes through (logged), and the OpenAI spending cap is
+  the backstop.
+- OpenAI's limit is for the whole account (10,000 tokens a minute on
+  tier 1, about 5,300 per question), so the per-visitor limit protects
+  the budget but doesn't raise how many questions the site can take.
+
+---
+
 ## 2026-12-22 - Ask Vinny answers from OpenAI
 
 ### What
