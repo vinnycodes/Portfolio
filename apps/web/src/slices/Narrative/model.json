@@ -22,7 +22,7 @@
         "body": {
           "config": {
             "label": "Body",
-            "multi": "paragraph",
+            "multi": "paragraph,strong,em,hyperlink",
             "placeholder": ""
           },
           "type": "StructuredText"
