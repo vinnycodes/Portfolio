@@ -47,19 +47,38 @@ const getLinked = cache(async (): Promise<Linked> => {
 });
 
 /**
+ * Whether each nav link's section is on the page. A section whose slice
+ * was removed in Prismic renders nothing, so its link and shortcut go too.
+ */
+function onPage({ flightStory }: FlightStoryParts) {
+  const present: Record<string, boolean> = {
+    brief: Boolean(flightStory.brief.title),
+    role: Boolean(flightStory.role.title),
+    play: Boolean(flightStory.lab.title),
+  };
+  return ({ id }: { id: string }) => present[id] ?? true;
+}
+
+/**
  * The page's sections with the settings and the chat's fixed lines kept in
- * code, and its suggested questions from Prismic.
+ * code, and its suggested questions from Prismic. The nav lists only the
+ * sections that are on the page.
  */
 function assemble(
-  { home, flightStory }: FlightStoryParts,
+  parts: FlightStoryParts,
   entries: readonly FaqEntry[],
   contactLabel?: string
 ): FlightStoryContent {
+  const { home, flightStory } = parts;
   const { faq, ...sections } = home;
   return {
     ...sections,
     flightStory,
-    site: { ...SITE, contactLabel: contactLabel || SITE.contactLabel },
+    site: {
+      ...SITE,
+      contactLabel: contactLabel || SITE.contactLabel,
+      navigation: SITE.navigation.filter(onPage(parts)),
+    },
     faq: { ...faq, ...FAQ_CHAT, entries },
   };
 }

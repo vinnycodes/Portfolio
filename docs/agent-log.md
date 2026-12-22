@@ -4,6 +4,19 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - The nav lists only sections on the page
+
+### What
+
+- `assemble()` in `data/portfolio.ts` filters `site.navigation` by
+  whether each section is on the page (Brief, Role and Lab need their
+  slice's title; the rest always show). Role's slice was removed in
+  Prismic, so its link and its `r` shortcut are gone; the nav is Home,
+  Brief, Work, Lab, Story. Removing a section in Prismic now drops its
+  link too.
+
+---
+
 ## 2026-12-22 - VinnyBuilds' scenes open its case study
 
 ### What
@@ -24,10 +37,10 @@ Running log of decisions, learnings, and pitfalls encountered during development
 - Ran 12 real questions (Steven's views, named guests, health, money,
   vague, off-topic). Most answers were good; the risk was words credited
   to Steven that may have been a guest's.
-- Rules: "Steven says" only when it's unmistakably him (his companies,
-  the podcast, his own life); otherwise credit the conversation ("in his
-  conversation with …"). A question he asks isn't his view. Never
-  mention excerpts or transcripts; no italics or asterisks.
+- Rules: credit each idea to the guest or episode ("in his conversation
+  with …"); "Steven says" only for his own companies, the podcast or his
+  own life, and his questions aren't his views. Never mention excerpts
+  or transcripts; no italics or asterisks.
 - Search adds a third list, by episode title: episodes sharing two or
   more of the question's words with their title (up to four), their
   closest passages, counted double in the fusion. Numbers like "7-11-4"
@@ -42,10 +55,12 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ### Pitfalls
 
-- During the rerun OpenAI streamed about ten times slower than earlier
-  (35–60s an answer; the search stays under a second and the first
-  words came at about 7s). Not caused by the rules; recheck before
-  changing anything.
+- A longer, judgement-heavy attribution rule ("only when unmistakable …
+  when it could be either …") made answers take 35–60s instead of about
+  6s: the model paused to weigh each line as it wrote. It looked like
+  OpenAI being slow until the deployed preview, on the old rules,
+  answered in 7.5s. The short, mechanical rule is as strict and keeps
+  answers at about 6s. Time a few questions after any rule change.
 
 ---
 

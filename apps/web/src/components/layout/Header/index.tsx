@@ -18,7 +18,8 @@ import { MobileMenu } from './MobileMenu';
  * Below the layout breakpoint there's no room for all of it, so
  * {@link MobileMenu} holds everything but the logo. Between that and the
  * wide breakpoint the row is still too long, so the brand suffix and the
- * `wideOnly` nav items (Role, Lab) drop out.
+ * `wideOnly` nav items (Role, Lab) drop out. Links to sections not on
+ * the page are already filtered out (data/portfolio.ts).
  * Server Component; HeaderNav, MobileMenu, ThemeToggle and ContactMenu are
  * client islands.
  */
