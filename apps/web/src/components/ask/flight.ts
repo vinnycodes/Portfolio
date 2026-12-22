@@ -1,7 +1,7 @@
 /**
  * The chat button's flight into the FAQ and back (design: #askg). A
  * gradient "blob" stands in for the button: it flies over and grows to
- * cover the FAQ, then wipes away to reveal it.
+ * cover the FAQ (the part on screen), then wipes away to reveal it.
  *
  * @see components/ask/AskChat.tsx for what starts it.
  */
@@ -44,6 +44,20 @@ function place(blob: HTMLElement, { left, top, width, height }: Box) {
     width: `${width}px`,
     height: `${height}px`,
   });
+}
+
+/**
+ * The part of the FAQ on screen. A long conversation makes the FAQ many
+ * screens tall, and the blob only needs to cover what's being looked at.
+ * While the FAQ is still below the screen, it's at most a screen tall.
+ */
+function onScreen(faq: HTMLElement): Box {
+  const { left, top, width, height, bottom } = faq.getBoundingClientRect();
+  const from = Math.max(top, 0);
+  const to = Math.min(bottom, innerHeight);
+  return to > from
+    ? { left, width, top: from, height: to - from }
+    : { left, width, top, height: Math.min(height, innerHeight) };
 }
 
 /** Where the blob starts: wherever it already is, or `otherwise`. */
@@ -98,7 +112,7 @@ export function flyToFaq({ blob, button, faq, onEnd }: Pieces): Stop {
   const stopFlying = fly(
     blob,
     from,
-    () => faq.getBoundingClientRect(),
+    () => onScreen(faq),
     FLY_IN,
     () => {
       faq.style.opacity = '';

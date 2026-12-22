@@ -4,6 +4,56 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - The FAQ flight covers only what's on screen
+
+### What
+
+- When the chat button flies into the footer FAQ, its gradient blob now
+  grows to cover only the part of the FAQ on screen (`onScreen` in
+  `components/ask/flight.ts`), then wipes away as before.
+
+### Learnings
+
+- The blob followed the FAQ's full box, and the FAQ grows with every
+  answer, so after a long conversation the blob was many screens tall
+  and the wipe took a long time to cross it.
+
+### Pitfalls
+
+- While the FAQ is still below the screen, nothing of it is visible, so
+  the blob keeps the FAQ's top and is at most one screen tall until the
+  FAQ scrolls in.
+
+---
+
+## 2026-12-22 - Report downloads: offered directly, shown as a file
+
+### What
+
+- When an answer is about CliftonStrengths or Seven Frequencies, it now
+  ends with that report's download link instead of "Ask to download it"
+  (route rules, and the two Prismic answers in the "Ask Vinny: report
+  download links" release).
+- A report link is shown as a file on its own line: a download icon, the
+  name, and "PDF" under it, outlined, turning violet on hover
+  (`.download` in `components/ask/motion.module.scss`). It replaces the
+  solid violet button.
+
+### Learnings
+
+- The Prismic answers are written in Vinny's words; only the closing
+  line changed, to the link he already had for each report.
+
+### Pitfalls
+
+- A link at the end of a sentence (`[name](url).`) streamed in as raw
+  text. `AnswerText` dropped the last unfinished word before looking for
+  an open `[`, and the link plus its full stop counted as one word, so
+  the link's start was written as plain text before its end arrived.
+  It now drops the word first, then holds back any open link.
+
+---
+
 ## 2026-12-22 - Ask Vinny follows the conversation, and moves like the design
 
 ### What

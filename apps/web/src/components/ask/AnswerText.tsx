@@ -16,39 +16,57 @@ const PACE = 26;
 /** Head start for the thinking line to lift away before the first word. */
 const LEAD = 140;
 
-const DOWNLOAD =
-  'my-1 inline-block rounded-media bg-violet-strong px-3 py-1.5 text-white';
 const LINK_CLASS = 'underline underline-offset-2';
+/** A download arrow into a tray, drawn like the other icons. */
+const DOWNLOAD_ICON =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
 
 /**
  * The part of a streaming answer that's safe to show: not a word still
  * being written, and not a link whose `(url)` hasn't arrived.
  */
 function settled(text: string) {
-  const open = text.lastIndexOf('[');
-  const cut =
-    open !== -1 && !WHOLE_LINK.test(text.slice(open))
-      ? text.slice(0, open)
-      : text;
-  return cut.replace(/\S+$/, '');
+  // The word first: a finished link with a full stop after it is one
+  // "word", and dropping it would leave the link's start behind.
+  const words = text.replace(/\S+$/, '');
+  const open = words.lastIndexOf('[');
+  return open !== -1 && !WHOLE_LINK.test(words.slice(open))
+    ? words.slice(0, open)
+    : words;
 }
 
 /** A word, or a whole link as one piece, faded in after `delay`. */
 function piece(text: string, delay: number, href?: string) {
   const element = document.createElement(href ? 'a' : 'span');
-  element.textContent = text;
   element.className = styles.word;
   element.style.animationDelay = `${Math.round(delay)}ms`;
-  if (element instanceof HTMLAnchorElement && href) {
-    // A PDF (the CliftonStrengths and Seven Frequencies reports) downloads.
-    const pdf = href.toLowerCase().endsWith('.pdf');
-    element.href = href;
-    element.target = '_blank';
-    element.rel = 'noreferrer';
-    if (pdf) element.download = '';
-    element.className += ` ${pdf ? DOWNLOAD : LINK_CLASS}`;
+  if (!(element instanceof HTMLAnchorElement) || !href) {
+    element.textContent = text;
+    return element;
   }
+  element.href = href;
+  element.target = '_blank';
+  element.rel = 'noreferrer';
+  if (!isDownload(href)) {
+    element.textContent = text;
+    element.className += ` ${LINK_CLASS}`;
+    return element;
+  }
+  // A report (CliftonStrengths, Seven Frequencies): a file to save, on a
+  // line of its own, with what it is under the name.
+  element.download = '';
+  element.className += ` ${styles.download}`;
+  const name = document.createElement('span');
+  name.textContent = text;
+  const kind = document.createElement('small');
+  kind.textContent = 'PDF';
+  element.innerHTML = DOWNLOAD_ICON;
+  element.append(name, kind);
   return element;
+}
+
+function isDownload(href: string) {
+  return href.toLowerCase().endsWith('.pdf');
 }
 
 /**
@@ -57,8 +75,8 @@ function piece(text: string, delay: number, href?: string) {
  * stream delivers them. Until the first word, a turning sparkle and
  * "Thinking" stand in, and lift away as the words come in under them.
  *
- * Links are made real: a link to a PDF becomes a download button, any
- * other opens in a new tab.
+ * Links are made real: a link to a PDF (a report) becomes a file to
+ * download on its own line, any other opens in a new tab.
  *
  * The words are added to the page directly rather than rendered, so each
  * keeps the moment it first appeared and none fades in twice.
@@ -125,6 +143,8 @@ export function AnswerText({
       write(added.slice(at, link.index));
       words.append(piece(link[1], delay(), link[2]));
       at = link.index + link[0].length;
+      // A download sits on its own line; a full stop after it would too.
+      if (isDownload(link[2]) && /^[.,;:]/.test(added.slice(at))) at += 1;
     }
     write(added.slice(at));
   }, [text, pending, animate]);

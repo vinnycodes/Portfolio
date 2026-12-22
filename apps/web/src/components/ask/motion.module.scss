@@ -3,7 +3,8 @@
 // an even pace, a turning sparkle stands in while the answer is on its
 // way, suggestions rise one after another once it's written, and the Ask
 // button swaps to Stop while it's being written. Per-word delays and
-// staggered keyframes can't be utilities (ADR 008).
+// staggered keyframes can't be utilities (ADR 008). Report downloads get
+// their own look, as a file rather than a link.
 
 @use 'scss' as *;
 
@@ -17,6 +18,37 @@
   .word {
     display: inline-block;
     max-width: 100%;
+  }
+
+  // A report to save: icon, name, and "PDF" under it, on its own line.
+  .download {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: space(2.5);
+    align-items: center;
+    width: fit-content;
+    margin: space(2) 0 space(1);
+    padding: space(2) space(3.5) space(2) space(3);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background: var(--color-canvas);
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+
+    svg {
+      grid-row: span 2;
+      color: var(--color-violet);
+    }
+
+    small {
+      color: var(--color-text-muted);
+    }
+
+    &:hover {
+      border-color: var(--color-violet);
+      background: rgb(124 92 255 / 8%);
+    }
   }
 
   .thinking {
