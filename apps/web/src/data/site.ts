@@ -31,9 +31,9 @@ export const SITE: SiteSettings = {
     { id: 'contact', label: 'Contact', href: '#contact', shortcut: 'c' },
   ],
   contactHeadline: {
-    before: 'Let’s',
-    words: ['build', 'create', 'design', 'make'],
-    after: 'something great together.',
+    before: 'Bring an idea. Let’s',
+    words: ['build', 'test', 'launch', 'ship'],
+    after: 'it this week.',
   },
   socialLinks: [
     {

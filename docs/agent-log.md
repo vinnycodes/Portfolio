@@ -4,6 +4,31 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - FlightStory page checked against the final artifact
+
+### What
+
+- Compared every section of the live page with the artifact. Role,
+  Culture, Lab and Story already matched.
+- The footer heading lives in `site.ts`, so it changed in code: "Bring an
+  idea. Let’s build it this week.", cycling build, test, launch, ship.
+- Copy drift went into a Prismic release: the LAB card, the hero's "See a
+  Monday brief" and "Los Angeles, CA", the Why FlightStory quote and eras
+  (Issa Rae replaces Hearst), the new Now line, and Meltwater's intro and
+  scope.
+
+### Learnings
+
+- The artifact's base64 images make its lines huge. Read the markup and
+  scripts with small offsets and skip the image lines.
+
+### Pitfalls
+
+- The Meltwater project document is shared, so its new intro and scope
+  also reach any page that reads that project.
+
+---
+
 ## 2026-12-21 - FlightStory highlights get their own pages
 
 ### What
