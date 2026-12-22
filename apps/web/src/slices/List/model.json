@@ -1,42 +1,42 @@
 {
-  "id": "list",
-  "type": "SharedSlice",
-  "name": "List",
   "description": "A heading and a bulleted list",
+  "id": "list",
+  "name": "List",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
       "description": "Default",
       "docURL": "...",
-      "version": "initial",
-      "imageUrl": "",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/u9hlwc49/shared-slices/list/default/3796a40b852a71d94f7bafcdc860498c0f46d6e6.png?auto=compress%2Cformat",
+      "items": {},
+      "name": "Default",
       "primary": {
         "heading": {
-          "type": "Text",
           "config": {
             "label": "Heading",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "items": {
-          "type": "Group",
           "config": {
-            "label": "Items",
-            "repeat": true,
             "fields": {
               "item": {
-                "type": "Text",
                 "config": {
                   "label": "Item",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Items",
+            "repeat": true
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

@@ -1,58 +1,62 @@
 {
-  "id": "gallery",
-  "type": "SharedSlice",
-  "name": "Gallery",
   "description": "A heading and screenshots",
+  "id": "gallery",
+  "name": "Gallery",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
       "description": "Default",
       "docURL": "...",
-      "version": "initial",
-      "imageUrl": "",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/u9hlwc49/shared-slices/gallery/default/c24195ceb067edc2522aa4da71cacbec6be67c05.png?auto=compress%2Cformat",
+      "items": {},
+      "name": "Default",
       "primary": {
         "heading": {
-          "type": "Text",
           "config": {
             "label": "Heading",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "images": {
-          "type": "Group",
           "config": {
-            "label": "Images",
-            "repeat": true,
             "fields": {
               "image": {
-                "type": "Image",
                 "config": {
-                  "label": "Image",
                   "constraint": {},
+                  "label": "Image",
                   "thumbnails": []
-                }
+                },
+                "type": "Image"
               },
               "caption": {
-                "type": "Text",
                 "config": {
                   "label": "Caption",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "focal_point": {
-                "type": "Select",
                 "config": {
+                  "default_value": "center",
                   "label": "Focal point",
-                  "options": ["center", "top", "bottom"],
-                  "default_value": "center"
-                }
+                  "options": [
+                    "center",
+                    "top",
+                    "bottom"
+                  ]
+                },
+                "type": "Select"
               }
-            }
-          }
+            },
+            "label": "Images",
+            "repeat": true
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

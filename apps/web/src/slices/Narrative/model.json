@@ -1,34 +1,34 @@
 {
-  "id": "narrative",
-  "type": "SharedSlice",
-  "name": "Narrative",
   "description": "A heading and paragraphs",
+  "id": "narrative",
+  "name": "Narrative",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
       "description": "Default",
       "docURL": "...",
-      "version": "initial",
-      "imageUrl": "",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/u9hlwc49/shared-slices/narrative/default/dfa9c7a198e2b3bed399c79653e55ebd4db5a4c8.png?auto=compress%2Cformat",
+      "items": {},
+      "name": "Default",
       "primary": {
         "heading": {
-          "type": "Text",
           "config": {
             "label": "Heading",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "body": {
-          "type": "StructuredText",
           "config": {
             "label": "Body",
-            "placeholder": "",
-            "multi": "paragraph"
-          }
+            "multi": "paragraph",
+            "placeholder": ""
+          },
+          "type": "StructuredText"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

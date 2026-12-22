@@ -1,49 +1,49 @@
 {
-  "id": "metrics",
-  "type": "SharedSlice",
-  "name": "Metrics",
   "description": "A heading and numbers with labels",
+  "id": "metrics",
+  "name": "Metrics",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
       "description": "Default",
       "docURL": "...",
-      "version": "initial",
-      "imageUrl": "",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/u9hlwc49/shared-slices/metrics/default/a0468a10c5c1b99aeb779bc0f7158ab3ddb5d59e.png?auto=compress%2Cformat",
+      "items": {},
+      "name": "Default",
       "primary": {
         "heading": {
-          "type": "Text",
           "config": {
             "label": "Heading",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "items": {
-          "type": "Group",
           "config": {
-            "label": "Metrics",
-            "repeat": true,
             "fields": {
               "value": {
-                "type": "Text",
                 "config": {
                   "label": "Value",
                   "placeholder": "40%"
-                }
+                },
+                "type": "Text"
               },
               "label": {
-                "type": "Text",
                 "config": {
                   "label": "Label",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Metrics",
+            "repeat": true
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }
