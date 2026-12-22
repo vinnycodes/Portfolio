@@ -5,11 +5,20 @@ import {
   type Ref,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
 
 import { cn } from '@/lib/cn';
+import type { Answer } from '@/lib/stevens-notes/answer';
+import {
+  ask,
+  isBusy,
+  markUsed,
+  type Turn,
+  useConversation,
+} from '@/lib/stevens-notes/conversation';
 
 import type { NotesReport } from './brief';
 import { Dial, STEP } from './Dial';
@@ -33,19 +42,13 @@ const PREVIEW = 2;
 const CHIPS = [0, 1, 2, 4];
 const INTRO =
   'Ask anything, or pick a question. The answer comes back with the notes it was built from.';
-/** How long the demo "searches", then settles the dial, in ms. */
-const SEARCH_MS = 1500;
-const SETTLE_MS = 650;
+/** Episodes searched, for the dial's count. */
+const EPISODES = 556;
 /** Delay before the demo types, and per typed character, in ms. */
 const TYPE_DELAY_MS = 900;
 const TYPE_MS = 38;
-
-type State =
-  | { kind: 'idle' }
-  | { kind: 'busy' }
-  | { kind: 'answer'; topic: number }
-  | { kind: 'miss' };
-
+/** How long a question takes to fly from where it was asked, in ms. */
+const FLIGHT_MS = 520;
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -97,8 +100,7 @@ function useSpin() {
       put();
       // The text node React rendered, so React's next update still lands.
       const text = count.current?.firstChild;
-      if (text)
-        text.nodeValue = String(1 + (Math.floor(now / 70) % NOTES.length));
+      if (text) text.nodeValue = String(1 + (Math.floor(now / 40) % EPISODES));
       frame.current = requestAnimationFrame(step);
     };
     frame.current = requestAnimationFrame(step);
@@ -153,6 +155,36 @@ function Part({ name, low }: { name: string; low?: boolean }) {
   );
 }
 
+/** A fixture topic's answer, shaped like a real one, for the still. */
+function sample(topic: number): Answer {
+  const { heading, answer, notes } = TOPICS[topic]!;
+  return {
+    heading,
+    answer,
+    notes: notes.map((n) => ({
+      text: NOTES[n]!.text,
+      label: `Sample episode ${NOTES[n]!.episode}, at ${NOTES[n]!.at}`,
+      url: '',
+    })),
+    next: [],
+  };
+}
+
+/** The stills' one turn: the sample answer to the preview question. */
+const STILL: readonly Turn[] = [
+  {
+    id: 0,
+    question: TOPICS[PREVIEW]!.question,
+    topic: PREVIEW,
+    phase: 'done',
+    answer: sample(PREVIEW),
+  },
+];
+
+/** The highest citation number in an answer so far. */
+const citations = (answer: Answer) =>
+  Math.max(0, ...[...answer.answer.matchAll(/\[(\d+)\]/g)].map((m) => +m[1]!));
+
 /** The answer with its `[n]` citations raised as superscripts. */
 function Cited({ text, sources }: { text: string; sources: number }) {
   return (
@@ -174,6 +206,46 @@ function Cited({ text, sources }: { text: string; sources: number }) {
 const poster =
   'block font-poster text-[clamp(1.75rem,3vw,2.375rem)]/[1.06] text-balance uppercase';
 
+/** An answer: heading, the pen stroke, the text, and its notes once done. */
+function Answered({ answer, done }: { answer: Answer; done: boolean }) {
+  const sources = answer.notes.length;
+  return (
+    <>
+      <h3 className={poster}>{answer.heading.replace(/\.$/, '')}.</h3>
+      <svg viewBox="0 0 320 40" aria-hidden>
+        <path
+          pathLength={1}
+          d="M4 31C42 20 92 8 118 8c12 0-22 15-12 17 14 3 112-14 206-20"
+        />
+      </svg>
+      {/* Citations show as they stream in; their notes come at the end. */}
+      <Cited text={answer.answer} sources={done ? sources : Infinity} />
+      {sources ? (
+        <ol className="text-base/[1.4]">
+          {answer.notes.map((note, i) => (
+            <li key={note.label}>
+              <b className="font-semibold">{i + 1}</b>
+              <div>{note.text}</div>
+              {note.url ? (
+                <a
+                  href={note.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm underline-offset-2 hover:underline"
+                >
+                  {note.label}
+                </a>
+              ) : (
+                <span className="text-sm">{note.label}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </>
+  );
+}
+
 interface StevensNotesProps {
   mode: NotesMode;
   /** True while the brief hides the screen (the Understand and Learn steps). */
@@ -185,16 +257,21 @@ interface StevensNotesProps {
 
 /**
  * StevensNotes, the idea the Monday brief builds (design: #snk): ask what
- * you're stuck on, the dial spins while it "searches" the sample notes,
- * then the answer comes back with the episode and minute behind each line.
+ * you're stuck on, the dial spins while it searches every DOAC episode,
+ * then the answer streams back with the episode and minute behind each
+ * line, linking to that moment on YouTube. Questions fly into a running
+ * conversation, as in Ask Vinny, and each answer offers follow-ups that
+ * know what came before.
  *
  * The brief drives it through {@link NotesHandle}. On Envision it's a
  * wireframe and on Build its parts are named, both showing a still of one
  * answer; the first time it ships it types that question by itself,
  * unless the visitor got there first.
- * Runs entirely in the browser on the fixture in {@link ./notes.ts}. The
- * design also sends open questions to an AI where its page can reach one;
- * this site doesn't, so those fall back to the keyword match.
+ * The conversation lives in lib/stevens-notes/conversation.ts, shared with
+ * the expanded StevensNotes and kept for the tab; this component does the
+ * screen's motion from it. The Envision and Build stills show a fixture
+ * answer from {@link ./notes.ts} instead, whose keywords also pick where
+ * the dial rests.
  *
  * Set in Anton and Host Grotesk, as the design has it (see fonts.ts).
  */
@@ -204,86 +281,168 @@ export function StevensNotes({
   onReport,
   ref,
 }: StevensNotesProps) {
-  const [state, setState] = useState<State>({ kind: 'idle' });
+  const conversation = useConversation();
   const [query, setQuery] = useState('');
   const [more, setMore] = useState(false);
+  /** Bumped to stop the demo's typing. */
   const token = useRef(0);
-  const used = useRef(false);
+  /** Where the newest question was asked from, for its flight. */
+  const from = useRef<DOMRect | null>(null);
+  /** The last turn and phase the dial was set for. */
+  const dialFor = useRef<string | null>(null);
   const screen = useRef<HTMLDivElement>(null);
-  const form = useRef<HTMLFormElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const region = useRef<HTMLDivElement>(null);
+  const thread = useRef<HTMLDivElement>(null);
   const { ring, count, spin, rest, jump } = useSpin();
   const time = useLaTime();
   const live = mode === 'live';
+  // The stills show the sample answer; only the live screen shows the
+  // shared conversation, so stepping back can't wipe it.
+  const turns = live ? conversation.turns : STILL;
+  const last = turns.at(-1);
+  const busy = !!last && last.phase !== 'done';
 
-  /** Shows the answer from its top; on small screens, scrolls to the form. */
-  const reveal = () => {
-    if (region.current) region.current.scrollTop = 0;
-    const box = screen.current;
-    if (!box || !form.current || !matchMedia('(max-width: 820px)').matches)
-      return;
-    const top =
-      box.scrollTop +
-      form.current.getBoundingClientRect().top -
-      box.getBoundingClientRect().top -
-      16;
-    box.scrollTo({ top, behavior: reduced() ? 'auto' : 'smooth' });
-  };
-
-  const ask = async (question: string, auto = false) => {
+  /**
+   * Asks `question` as the next turn. `origin` is what it was asked from
+   * (the box or a chip), for the flight into the conversation.
+   */
+  const send = (
+    question: string,
+    origin?: HTMLElement | null,
+    auto = false
+  ) => {
     const asked = question.trim();
-    if (!asked) return;
-    if (!auto) used.current = true;
-    const me = ++token.current;
-    setQuery(asked);
-    setState({ kind: 'busy' });
-    onReport?.({ busy: true });
-    spin();
-    await wait(SEARCH_MS);
-    if (me !== token.current) return;
+    if (!asked || isBusy()) return;
+    token.current++;
     const preset = TOPICS.findIndex((topic) => topic.question === asked);
-    const topic = preset >= 0 ? preset : findTopic(asked);
-    rest(topic);
-    await wait(reduced() ? 0 : SETTLE_MS);
-    if (me !== token.current) return;
-    setState(topic < 0 ? { kind: 'miss' } : { kind: 'answer', topic });
-    onReport?.({
-      busy: false,
-      notes: topic < 0 ? 0 : TOPICS[topic]!.notes.length,
-      topic: topic < 0 ? '' : TOPICS[topic]!.label.toLowerCase(),
-    });
-    requestAnimationFrame(reveal);
+    from.current = origin?.getBoundingClientRect() ?? null;
+    setQuery('');
+    void ask(asked, preset >= 0 ? preset : findTopic(asked), auto);
   };
 
   /** The still for Envision and Build: one answer, dial at rest. */
   const preview = () => {
     token.current++;
     jump(PREVIEW);
-    setQuery(TOPICS[PREVIEW]!.question);
-    setState({ kind: 'answer', topic: PREVIEW });
+    setQuery('');
     if (region.current) region.current.scrollTop = 0;
     if (screen.current) screen.current.scrollTop = 0;
   };
 
   /** On first shipping, types the preview question and asks it. */
   const demo = async () => {
-    if (used.current) return;
+    if (conversation.used || conversation.turns.length) return;
     const me = ++token.current;
     const question = TOPICS[PREVIEW]!.question;
     setQuery('');
-    setState({ kind: 'idle' });
+    rest(-1);
     const still = reduced();
     await wait(still ? 0 : TYPE_DELAY_MS);
     if (!still)
       for (let i = 1; i <= question.length; i++) {
-        if (used.current || me !== token.current) return;
+        if (me !== token.current) return;
         setQuery(question.slice(0, i));
         await wait(TYPE_MS);
       }
-    if (!used.current && me === token.current) void ask(question, true);
+    if (me === token.current) send(question, input.current, true);
   };
 
   useImperativeHandle(ref, () => ({ preview, demo: () => void demo() }));
+
+  // The dial follows the last turn: spins while it searches, eases to its
+  // topic as the answer comes. A screen that opens partway (the expanded
+  // one, or a step back to Ship) jumps straight to where things are.
+  useEffect(() => {
+    if (!live) {
+      dialFor.current = null;
+      return;
+    }
+    const key = last ? `${last.id} ${last.phase}` : 'none';
+    if (key === dialFor.current) return;
+    const first = dialFor.current === null;
+    dialFor.current = key;
+    if (!last) return void (first ? undefined : rest(-1));
+    const topic = last.error ? -1 : last.topic;
+    if (last.phase === 'searching') {
+      spin();
+      onReport?.({ busy: true });
+      return;
+    }
+    if (first) jump(topic);
+    else if (last.phase === 'settling' || last.error) rest(topic);
+    if (last.phase === 'done' && !first) {
+      onReport?.({
+        busy: false,
+        notes: last.answer?.notes.length ?? 0,
+        topic: last.error
+          ? ''
+          : (topic < 0
+              ? last.answer!.heading
+              : TOPICS[topic]!.label
+            ).toLowerCase(),
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live, last?.id, last?.phase]);
+
+  /** Scrolls so the newest question sits at the top, answer below it. */
+  const follow = (behavior: ScrollBehavior) => {
+    const turn = [...(thread.current?.children ?? [])].at(-1);
+    const box = region.current;
+    if (!(turn instanceof HTMLElement) || !box) return;
+    if (box.scrollHeight > box.clientHeight + 1) {
+      const top = turn.offsetTop - 8;
+      if (top > box.scrollTop) box.scrollTo({ top, behavior });
+      return;
+    }
+    // Small screens: the answer doesn't scroll on its own; the screen does.
+    const page = screen.current;
+    if (!page) return;
+    const top =
+      page.scrollTop +
+      turn.getBoundingClientRect().top -
+      page.getBoundingClientRect().top -
+      16;
+    if (top > page.scrollTop) page.scrollTo({ top, behavior });
+  };
+
+  // A new question asked here: fly it in from where it was asked, and
+  // bring it to the top so the answer has room underneath (as Ask Vinny).
+  useLayoutEffect(() => {
+    const bubble = [...(thread.current?.children ?? [])].at(
+      -1
+    )?.firstElementChild;
+    const start = from.current;
+    from.current = null;
+    if (!start || !(bubble instanceof HTMLElement)) return;
+    const still = reduced();
+    follow(still ? 'instant' : 'smooth');
+    if (still) return;
+    const to = bubble.getBoundingClientRect();
+    bubble.animate(
+      [
+        {
+          transform: `translate(${start.left - to.left}px, ${start.top - to.top}px)`,
+          opacity: 0.2,
+        },
+        { opacity: 1, offset: 0.45 },
+        { transform: 'none', opacity: 1 },
+      ],
+      { duration: FLIGHT_MS, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' }
+    );
+  }, [turns.length]);
+
+  // Until the question reaches the top, keep up with the answer as it grows.
+  useEffect(() => {
+    if (busy) follow(reduced() ? 'instant' : 'smooth');
+  }, [turns, busy]);
+
+  // Opened with a conversation already there: show its latest question.
+  useEffect(() => {
+    if (live && conversation.turns.length) follow('instant');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live]);
 
   // Fades the answer's foot while there's more to scroll (design: .more).
   useEffect(() => {
@@ -295,13 +454,14 @@ export function StevensNotes({
     el.addEventListener('scroll', check, { passive: true });
     const observer = new ResizeObserver(check);
     observer.observe(el);
-    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    if (thread.current) observer.observe(thread.current);
     return () => {
       el.removeEventListener('scroll', check);
       observer.disconnect();
     };
   }, []);
 
+  // Stop the demo's typing if this screen goes away.
   useEffect(
     () => () => {
       token.current++;
@@ -311,29 +471,46 @@ export function StevensNotes({
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!query.trim()) return form.current?.querySelector('input')?.focus();
-    void ask(query);
+    if (!query.trim()) return input.current?.focus();
+    send(query, input.current);
   };
 
-  const shown = state.kind === 'answer' ? TOPICS[state.topic]! : undefined;
-  const sources = shown?.notes.length ?? 0;
-  const dialCount =
-    state.kind === 'idle' || state.kind === 'busy' ? NOTES.length : sources;
+  const state = !last
+    ? 'idle'
+    : last.error
+      ? 'miss'
+      : last.answer
+        ? 'answer'
+        : 'busy';
+  const done = last?.phase === 'done';
+  const sources = last?.answer
+    ? done
+      ? last.answer.notes.length
+      : citations(last.answer)
+    : 0;
+  const dialCount = state === 'idle' || state === 'busy' ? EPISODES : sources;
   const caption =
-    state.kind === 'idle'
-      ? 'sample notes'
-      : state.kind === 'busy'
+    state === 'idle'
+      ? 'episodes'
+      : state === 'busy'
         ? 'searching'
         : sources === 1
           ? 'source'
           : 'sources';
+  const active = last?.answer ? last.topic : -1;
+  // Follow-ups from the last answer; the starters before there is one.
+  const chips = busy
+    ? []
+    : last?.answer?.next.length
+      ? last.answer.next
+      : CHIPS.map((i) => TOPICS[i]!.question);
 
   return (
     <div
       ref={screen}
       className={cn(styles.screen, 'font-grotesk')}
       data-mode={mode}
-      data-state={state.kind}
+      data-state={state}
       inert={!live || hidden}
     >
       <div className={cn(styles.top, 'text-sm text-[#a6a6a6]')}>
@@ -347,7 +524,7 @@ export function StevensNotes({
       </div>
       <div className={styles.grid}>
         <div className={styles.ask}>
-          <form ref={form} className={styles.form} onSubmit={submit} noValidate>
+          <form className={styles.form} onSubmit={submit} noValidate>
             <Part name="QuestionBox" low />
             <label
               htmlFor="sn-question"
@@ -357,6 +534,7 @@ export function StevensNotes({
             </label>
             <div className={styles.field}>
               <input
+                ref={input}
                 id="sn-question"
                 type="text"
                 maxLength={160}
@@ -365,12 +543,18 @@ export function StevensNotes({
                 enterKeyHint="search"
                 value={query}
                 onFocus={() => {
-                  used.current = true;
+                  token.current++;
+                  markUsed();
                 }}
                 onChange={(event) => setQuery(event.target.value)}
                 className="h-11.5 min-w-0 flex-1 bg-transparent text-lg text-white outline-0"
               />
-              <button type="submit" aria-label="Ask" className={styles.go}>
+              <button
+                type="submit"
+                aria-label="Ask"
+                disabled={busy}
+                className={styles.go}
+              >
                 <svg
                   viewBox="0 0 24 24"
                   width="22"
@@ -396,64 +580,46 @@ export function StevensNotes({
             aria-label="Answer"
           >
             <Part name="AnswerWithSources" />
-            <div
-              className={styles.result}
-              aria-live="polite"
-              key={state.kind + (shown?.label ?? '')}
-            >
-              {state.kind === 'idle' ? (
-                <p className="text-lg/[1.5]">{INTRO}</p>
-              ) : null}
-              {state.kind === 'busy' ? (
-                <p className={cn(styles.wait, 'text-lg/[1.5]')}>
-                  Searching the sample notes
-                </p>
-              ) : null}
-              {state.kind === 'miss' ? (
-                <>
-                  <h3 className={poster}>Nothing on that yet</h3>
-                  <p className="text-lg/[1.5]">
-                    This demo only has {NOTES.length} sample notes, on hiring,
-                    selling, quitting, focus and testing an idea. Try one of
-                    those.
+            <div ref={thread} aria-live="polite">
+              {turns.length ? null : (
+                <div className={styles.result}>
+                  <p className="text-lg/[1.5]">{INTRO}</p>
+                </div>
+              )}
+              {turns.map((turn) => (
+                <div key={turn.id} className={styles.result}>
+                  <p className={cn(styles.asked, 'text-lg/[1.4]')}>
+                    {turn.question}
                   </p>
-                </>
-              ) : null}
-              {shown ? (
-                <>
-                  <h3 className={poster}>
-                    {shown.heading.replace(/\.$/, '')}.
-                  </h3>
-                  <svg viewBox="0 0 320 40" aria-hidden>
-                    <path
-                      pathLength={1}
-                      d="M4 31C42 20 92 8 118 8c12 0-22 15-12 17 14 3 112-14 206-20"
+                  {turn.answer || turn.error ? null : (
+                    <p className={cn(styles.wait, 'text-lg/[1.5]')}>
+                      Searching {EPISODES} episodes
+                    </p>
+                  )}
+                  {turn.error ? (
+                    <>
+                      <h3 className={poster}>Couldn’t answer that</h3>
+                      <p className="text-lg/[1.5]">{turn.error}</p>
+                    </>
+                  ) : null}
+                  {turn.answer ? (
+                    <Answered
+                      answer={turn.answer}
+                      done={turn.phase === 'done'}
                     />
-                  </svg>
-                  <Cited text={shown.answer} sources={sources} />
-                  <ol className="text-base/[1.4]">
-                    {shown.notes.map((n, i) => (
-                      <li key={n}>
-                        <b className="font-semibold">{i + 1}</b>
-                        <div>{NOTES[n]!.text}</div>
-                        <span className="text-sm">
-                          Sample episode {NOTES[n]!.episode}, at {NOTES[n]!.at}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                </>
-              ) : null}
+                  ) : null}
+                </div>
+              ))}
             </div>
             <div className={styles.chips}>
-              {CHIPS.map((i) => (
+              {chips.map((chip) => (
                 <button
-                  key={TOPICS[i]!.label}
+                  key={chip}
                   type="button"
                   className="text-ui"
-                  onClick={() => void ask(TOPICS[i]!.question)}
+                  onClick={(event) => send(chip, event.currentTarget)}
                 >
-                  {TOPICS[i]!.question}
+                  {chip}
                 </button>
               ))}
             </div>
@@ -464,10 +630,10 @@ export function StevensNotes({
           <Dial
             ref={ring}
             countRef={count}
-            active={state.kind === 'answer' ? state.topic : -1}
+            active={active}
             count={dialCount}
             caption={caption}
-            onPick={(i) => void ask(TOPICS[i]!.question)}
+            onPick={(i) => send(TOPICS[i]!.question, input.current)}
           />
         </div>
       </div>

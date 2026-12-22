@@ -143,6 +143,23 @@ $line: #333;
   .result {
     margin-bottom: space(5.5);
 
+    // Each earlier question and answer stays above the next.
+    & + & {
+      padding-top: space(5.5);
+      border-top: var(--border-thin) solid $line;
+    }
+
+    // The question as asked, on the right like a sent message.
+    p.asked {
+      width: fit-content;
+      max-width: min(36ch, 85%);
+      padding: space(2) space(3.5);
+      margin: 0 0 space(4) auto;
+      color: var(--color-white);
+      background: #2a2a2a;
+      border-radius: 1rem 1rem 0.25rem;
+    }
+
     > * {
       animation: rise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
@@ -196,9 +213,14 @@ $line: #333;
         color: $soft-red;
       }
 
-      span {
+      // The episode and minute: a link to that moment on live answers.
+      :is(span, a) {
         grid-column: 2;
         color: $grey;
+      }
+
+      a:hover {
+        color: var(--color-white);
       }
     }
   }

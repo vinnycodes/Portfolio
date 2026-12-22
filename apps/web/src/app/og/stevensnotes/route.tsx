@@ -133,8 +133,8 @@ export async function GET() {
           color: GREY,
         }}
       >
-        A concept for FlightStory’s Monday brief · sample notes, not Steven’s
-        words
+        A concept for FlightStory’s Monday brief · answers from real DOAC
+        episodes
       </div>
     </div>,
     { ...OG_SIZE, fonts }

@@ -1,7 +1,14 @@
-import { checkRateLimit } from '@vercel/firewall';
 import OpenAI from 'openai';
 
 import { getAskMaterial } from '@/data/ask';
+import {
+  describe,
+  fail,
+  isOpenAIRateLimit,
+  isRateLimited,
+  nextText,
+  textStream,
+} from '@/lib/openai-stream';
 
 /** Longest question accepted, in characters. */
 const MAX_QUESTION = 500;
@@ -18,11 +25,8 @@ const MAX_OUTPUT_TOKENS = 700;
  */
 const MODEL = process.env.OPENAI_MODEL || 'gpt-6.1-terra';
 
-/**
- * The Vercel Firewall rule that limits each visitor (by IP). Its window and
- * count live in the Firewall dashboard, so they change without a deploy.
- */
-const RATE_LIMIT_ID = 'ask-vinny';
+/** Ask Vinny's own count under the site's rate-limit rule. */
+const RATE_LIMIT_KEY = 'ask-vinny';
 
 /** Shown in the chat when one visitor asks too much, too fast. */
 const TOO_MANY =
@@ -80,10 +84,6 @@ function readHistory(raw: unknown): Turn[] {
     }));
 }
 
-function fail(status: number, message: string) {
-  return Response.json({ message }, { status });
-}
-
 /**
  * Answers one chat question with OpenAI, streamed back as plain text. The
  * prompt is the rules, then everything in Prismic's `ask_answer` and
@@ -110,7 +110,9 @@ export async function POST(request: Request) {
     return fail(413, `Keep questions under ${MAX_QUESTION} characters.`);
   }
 
-  if (await isRateLimited(request)) return fail(429, TOO_MANY);
+  if (await isRateLimited(request, RATE_LIMIT_KEY, 'Ask Vinny')) {
+    return fail(429, TOO_MANY);
+  }
 
   const material = await getAskMaterial();
   const openai = new OpenAI();
@@ -144,23 +146,7 @@ export async function POST(request: Request) {
     return fail(502, 'The answer service is unavailable.');
   }
 
-  const encoder = new TextEncoder();
-  const answer = new ReadableStream<Uint8Array>({
-    async start(controller) {
-      try {
-        for (let text = first; text; text = await nextText(events)) {
-          controller.enqueue(encoder.encode(text));
-        }
-        controller.close();
-      } catch (error) {
-        console.error('Ask Vinny: stream failed', describe(error));
-        controller.error(error);
-      }
-    },
-    async cancel() {
-      await events.return?.();
-    },
-  });
+  const answer = textStream(events, first, 'Ask Vinny');
 
   return new Response(answer, {
     headers: {
@@ -168,63 +154,4 @@ export async function POST(request: Request) {
       'Cache-Control': 'no-store',
     },
   });
-}
-
-/**
- * The next piece of answer text, skipping the stream's other events, or
- * `''` once it ends. Throws if OpenAI reports a failure mid-stream.
- */
-async function nextText(
-  events: AsyncIterator<OpenAI.Responses.ResponseStreamEvent>
-): Promise<string> {
-  for (;;) {
-    const { done, value } = await events.next();
-    if (done) return '';
-    if (value.type === 'response.output_text.delta' && value.delta) {
-      return value.delta;
-    }
-    if (value.type === 'error' || value.type === 'response.failed') {
-      throw new Error(`OpenAI stream: ${value.type}`);
-    }
-  }
-}
-
-/**
- * Whether this visitor is over the Firewall rule. Checked only when
- * deployed (it needs Vercel's edge), and it fails open: if the check itself
- * breaks, the question still goes through and the spending cap still holds.
- */
-async function isRateLimited(request: Request): Promise<boolean> {
-  if (!process.env.VERCEL) return false;
-  try {
-    const { rateLimited, error } = await checkRateLimit(RATE_LIMIT_ID, {
-      request,
-      timeout: 1500,
-    });
-    if (error === 'not-found') {
-      console.error('Ask Vinny: Firewall rule ask-vinny is missing');
-    }
-    return rateLimited;
-  } catch (error) {
-    console.error('Ask Vinny: rate limit check failed', describe(error));
-    return false;
-  }
-}
-
-/** OpenAI's tokens-per-minute limit, as a 429 or an in-stream error. */
-function isOpenAIRateLimit(error: unknown): boolean {
-  const { status, message } = (error ?? {}) as {
-    status?: number;
-    message?: string;
-  };
-  return status === 429 || /rate limit/i.test(message ?? '');
-}
-
-/** An error's status and message for the server log (never the key). */
-function describe(error: unknown): string {
-  const { status, message } = (error ?? {}) as {
-    status?: number;
-    message?: string;
-  };
-  return [status, message || String(error)].filter(Boolean).join(' ');
 }

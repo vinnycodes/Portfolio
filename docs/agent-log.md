@@ -31,6 +31,125 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - One StevensNotes conversation, kept for the tab
+
+### What
+
+- The conversation moved out of `StevensNotes.tsx` into
+  `lib/stevens-notes/conversation.ts`, a small store read with
+  `useSyncExternalStore`. The brief's StevensNotes and the expanded one
+  share it: a question asked in the brief keeps streaming into the
+  expanded view, earlier turns included.
+- Finished turns are kept in sessionStorage, so a refresh or opening
+  /stevensnotes keeps the thread for that tab. Nothing is stored on the
+  server.
+- Each screen still does its own motion from the turns' phases
+  (searching, settling, writing, done): a screen that opens partway jumps
+  the dial to where things are instead of replaying the spin. The
+  Envision and Build stills render the sample answer locally, so stepping
+  back through the brief can't wipe the conversation, and the Ship demo
+  types its question only if the visitor hasn't asked anything yet.
+- The /stevensnotes description and its link-preview card no longer say
+  "sample notes".
+
+### Pitfalls
+
+- The store has to read sessionStorage lazily (on first subscribe), and
+  the server snapshot stays empty, or hydration wouldn't match.
+
+---
+
+## 2026-12-22 - StevensNotes rate limit
+
+### What
+
+- StevensNotes uses the site's one Firewall rule (`ask-vinny`) with its
+  own count: `lib/openai-stream.ts` passes `rateLimitKey` as the feature
+  and the visitor's IP (`stevens-notes:<ip>`, `ask-vinny:<ip>`), so each
+  feature allows 20 questions per 10 minutes per visitor and neither
+  uses up the other. Over the limit, StevensNotes shows "You've asked a
+  lot quickly. Try again in a few minutes."
+
+### Learnings
+
+- Hobby allows one rate-limit rule (a second needs Pro), but
+  `checkRateLimit` takes a `rateLimitKey` (defaulting to the IP), so one
+  rule can keep separate counts. No dashboard change was needed.
+
+### Pitfalls
+
+- Ask Vinny's counts are now keyed `ask-vinny:<ip>` instead of the bare
+  IP, so existing counts start again once this deploys.
+- Untested locally: the check only runs on Vercel.
+
+---
+
+## 2026-12-22 - StevensNotes as a conversation
+
+### What
+
+- Questions post into a running conversation: the question flies from
+  the box (or the chip) into the answer area as a bubble, the box clears,
+  and earlier answers stay above. The newest question is followed to the
+  top while its answer streams in, as Ask Vinny does.
+- Each answer ends with three follow-ups drawn from what it said; they
+  replace the starter chips. The last three turns go along with each
+  question, and a follow-up is searched together with the question before
+  it, so "how long does it take?" still finds the breakup episodes.
+- Fuller answers: the model gets 20 passages (still at most two per
+  episode) and is asked for every distinct idea, usually four to seven
+  guests, in about 100 to 180 words. It may credit Steven where he's
+  clearly the one speaking, and says which views are his and which are
+  guests'.
+- Prismic release "StevensNotes: real DOAC data footnote" changes the
+  brief's footnote; not published.
+
+### Pitfalls
+
+- The answer area was keyed on the input's text, so every keystroke
+  remounted it and replayed its entrance (the flash). Turns are now keyed
+  by id.
+- Scrolling a new question to the top right after it's asked fails:
+  there isn't enough content under it yet. It keeps following while the
+  answer grows.
+
+---
+
+## 2026-12-22 - StevensNotes answers from every episode
+
+### What
+
+- `/api/stevens-notes` finds the ten best passages (`lib/stevens-notes/search.ts`)
+  and streams an answer citing them: a heading, the answer with `[n]`,
+  then a short quote from each cited passage. The passages go out first
+  as one line of JSON; `lib/stevens-notes/answer.ts` reads the rest.
+- Search merges meaning search and full-text search (any of the
+  question's words) by reciprocal rank fusion, at most two passages per
+  episode.
+- The StevensNotes page asks the route for every question, chips
+  included; the dial counts 556 episodes and rests on a topic when the
+  question matches one. Each note links to its episode at that minute.
+  The Envision and Build stills keep the fixture answer.
+- Ask Vinny's stream, Firewall and logging helpers moved to
+  `lib/openai-stream.ts` so both routes share them.
+
+### Learnings
+
+- A quote is shown only if it's really in the passage (compared on
+  letters and digits); otherwise the note shows the passage's opening
+  words, so nothing is put in a guest's mouth.
+
+### Pitfalls
+
+- `websearch_to_tsquery` needs every word, so a whole question matched
+  nothing; the words are OR-ed instead. A function in `FROM` can't take a
+  `::` cast straight after it, hence `CAST(… AS tsquery)`.
+- Sponsor reads ("go to the diary.com…") rank for vague questions; the
+  rules tell the model to ignore them. Episode titles aren't searched, so
+  a phrase only in a title ("7-11-4") isn't found yet.
+
+---
+
 ## 2026-12-22 - StevensNotes: passages in Neon
 
 ### What

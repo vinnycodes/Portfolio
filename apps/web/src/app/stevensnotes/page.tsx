@@ -8,7 +8,7 @@ import { STEVENS_NOTES_CARD } from '@/lib/og';
 import { cn } from '@/lib/cn';
 
 const DESCRIPTION =
-  'Ask what you’re stuck on and get an answer from sample notes, with the episode and minute behind each line. A concept I built for the Monday brief.';
+  'Ask what you’re stuck on and get an answer from every episode of The Diary Of A CEO, with the episode and minute behind each line. A concept I built for the Monday brief.';
 
 export const metadata: Metadata = {
   title: 'StevensNotes',
