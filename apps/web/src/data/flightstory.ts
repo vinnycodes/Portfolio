@@ -7,8 +7,6 @@ import type {
   HeroButton,
   HighlightContent,
   HighlightScene,
-  RichParagraph,
-  RichSpan,
 } from '@/types/content';
 
 import {
@@ -25,38 +23,16 @@ import {
   toSections,
   toSideProject,
   verified,
+  rich,
 } from './prismic';
+
+export { rich };
 
 /*
  * Turns the FlightStory document (customtypes/flightstory, slices prefixed
  * fs_) into the FlightStory page's content. The About and FAQ slices are
  * shared with Home, so {@link toHome} maps them.
  */
-
-/** A rich text span as one of ours; spans we don't render are dropped. */
-function span(node: prismic.RTInlineNode): RichSpan | undefined {
-  const { start, end } = node;
-  switch (node.type) {
-    case 'strong':
-    case 'em':
-      return { type: node.type, start, end };
-    case 'hyperlink': {
-      const href = prismic.asLink(node.data) ?? undefined;
-      return href ? { type: 'link', start, end, href } : undefined;
-    }
-    default:
-      return undefined;
-  }
-}
-
-/** Rich text as paragraphs that keep their bold, italic and links. */
-export function rich(field: prismic.RichTextField): RichParagraph[] {
-  return list(field).flatMap((node) => {
-    if (!('text' in node) || !node.text) return [];
-    const spans = node.spans.flatMap((s) => span(s) ?? []);
-    return [{ text: node.text, spans }];
-  });
-}
 
 /**
  * A hero button from a Prismic Link field: its text is the label and its

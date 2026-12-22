@@ -26,7 +26,11 @@ describe('toSections', () => {
           primary: {
             heading: 'Overview',
             body: [
-              { type: 'paragraph', text: 'First', spans: [] },
+              {
+                type: 'paragraph',
+                text: 'First',
+                spans: [{ type: 'strong', start: 0, end: 5 }],
+              },
               { type: 'paragraph', text: '', spans: [] },
             ],
           },
@@ -56,7 +60,13 @@ describe('toSections', () => {
     );
 
     expect(sections).toEqual([
-      { type: 'narrative', heading: 'Overview', body: ['First'] },
+      {
+        type: 'narrative',
+        heading: 'Overview',
+        body: [
+          { text: 'First', spans: [{ type: 'strong', start: 0, end: 5 }] },
+        ],
+      },
       { type: 'list', heading: '', items: ['One'] },
       {
         type: 'metrics',

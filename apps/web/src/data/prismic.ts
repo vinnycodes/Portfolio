@@ -10,6 +10,8 @@ import type {
   PortfolioContent,
   ProjectContent,
   ProjectImage,
+  RichParagraph,
+  RichSpan,
 } from '@/types/content';
 
 /*
@@ -45,6 +47,31 @@ export const column = <K extends string>(rows: readonly Row<K>[], key: K) =>
 /** Label and value rows, as project details and metrics use. */
 const pairs = (rows: readonly Row<'label' | 'value'>[]) =>
   list(rows).map((row) => ({ label: text(row.label), value: text(row.value) }));
+
+/** A rich text span as one of ours; spans we don't render are dropped. */
+function span(node: prismic.RTInlineNode): RichSpan | undefined {
+  const { start, end } = node;
+  switch (node.type) {
+    case 'strong':
+    case 'em':
+      return { type: node.type, start, end };
+    case 'hyperlink': {
+      const href = prismic.asLink(node.data) ?? undefined;
+      return href ? { type: 'link', start, end, href } : undefined;
+    }
+    default:
+      return undefined;
+  }
+}
+
+/** Rich text as paragraphs that keep their bold, italic and links. */
+export function rich(field: prismic.RichTextField): RichParagraph[] {
+  return list(field).flatMap((node) => {
+    if (!('text' in node) || !node.text) return [];
+    const spans = node.spans.flatMap((s) => span(s) ?? []);
+    return [{ text: node.text, spans }];
+  });
+}
 
 /** Each rich text paragraph as plain text. */
 const paragraphs = (field: prismic.RichTextField) =>
@@ -106,7 +133,7 @@ export function toSections(
         return {
           type: 'narrative',
           heading,
-          body: paragraphs(slice.primary.body),
+          body: rich(slice.primary.body),
         };
       case 'list':
         return {

@@ -4,6 +4,28 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - Case study text keeps links, bold and italics
+
+### What
+
+- The Narrative slice's Body allowed plain paragraphs only, so case study
+  text couldn't link or emphasise anything. It now allows `strong`, `em`
+  and `hyperlink` (model pushed to Prismic in `2b1c25e`).
+- `rich()` and its span mapping moved from `data/flightstory.ts` to
+  `data/prismic.ts`, so case studies use the same mapping the FlightStory
+  page does (flightstory.ts re-exports it). Narrative `body` is now
+  `RichParagraph[]`, and `CaseStudy.tsx` renders it with `RichText`, with
+  links underlined.
+- Book notes, story fixtures and the mapper test moved to the new shape;
+  the test covers a bold span.
+
+### Pitfalls
+
+- Until this code is deployed, formatting added in Prismic is dropped
+  (the old code reads plain text), but nothing breaks.
+
+---
+
 ## 2026-12-22 - The Lab slice says what its fields are for
 
 ### What

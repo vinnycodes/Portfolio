@@ -8,23 +8,33 @@ const draftCaseStudy: readonly CaseStudySection[] = [
     type: 'narrative',
     heading: 'Overview',
     body: [
-      'Add a short summary of the project, the team and what success looked like.',
+      {
+        text: 'Add a short summary of the project, the team and what success looked like.',
+        spans: [],
+      },
     ],
   },
   {
     type: 'narrative',
     heading: 'The problem',
-    body: ['Describe what was broken or missing, and who it affected.'],
+    body: [
+      {
+        text: 'Describe what was broken or missing, and who it affected.',
+        spans: [],
+      },
+    ],
   },
   {
     type: 'narrative',
     heading: 'Approach',
-    body: ['Walk through the decisions you made and why.'],
+    body: [{ text: 'Walk through the decisions you made and why.', spans: [] }],
   },
   {
     type: 'narrative',
     heading: 'Outcome',
-    body: ['Add results, numbers and what you would do next.'],
+    body: [
+      { text: 'Add results, numbers and what you would do next.', spans: [] },
+    ],
   },
 ];
 

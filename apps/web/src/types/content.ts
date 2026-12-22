@@ -91,7 +91,8 @@ export type CaseStudySection =
   | {
       type: 'narrative';
       heading: string;
-      body: readonly string[];
+      /** Paragraphs, with bold, italic and links from Prismic. */
+      body: readonly RichParagraph[];
     }
   | {
       type: 'list';

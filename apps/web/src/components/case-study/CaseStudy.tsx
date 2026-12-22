@@ -4,6 +4,7 @@ import type { CSSProperties, ComponentProps } from 'react';
 import { PixelArt } from '@/components/sections/Play/PixelArt';
 import { HighlightArt } from '@/components/sections/Work/HighlightArt';
 import { ProjectShot, focal } from '@/components/sections/Work/ProjectShot';
+import { RichText } from '@/components/ui/RichText';
 import { Tag } from '@/components/ui/Tag';
 import type { CaseStudyContent, CaseStudyEntry } from '@/data/case-studies';
 import { cn } from '@/lib/cn';
@@ -70,11 +71,12 @@ function Media({ study }: { study: CaseStudyContent }) {
 /** Body of one section, under its heading. */
 function SectionBody({ section }: { section: CaseStudySection }) {
   if (section.type === 'narrative') {
-    return section.body.map((text) => (
-      <p key={text} className="my-4 leading-[1.65]">
-        {text}
-      </p>
-    ));
+    return (
+      <RichText
+        paragraphs={section.body}
+        className="my-4 leading-[1.65] [&_a]:underline"
+      />
+    );
   }
   if (section.type === 'list') {
     return (

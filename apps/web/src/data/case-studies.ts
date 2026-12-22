@@ -151,13 +151,13 @@ export function toCaseStudies(
         {
           type: 'narrative',
           heading: 'Why I picked it up',
-          body: [book.why],
+          body: [{ text: book.why, spans: [] }],
         },
         { type: 'list', heading: 'Key lessons', items: book.lessons },
         {
           type: 'narrative',
           heading: 'How I am applying it',
-          body: [book.applying],
+          body: [{ text: book.applying, spans: [] }],
         },
       ],
       gallery: [],
