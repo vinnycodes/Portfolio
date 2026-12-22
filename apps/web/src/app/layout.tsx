@@ -15,6 +15,7 @@ import { PrismicPreview } from '@prismicio/next';
 import { Cursor } from '@/components/ui/Cursor';
 import { InlineScript } from '@/components/ui/InlineScript';
 import { repositoryName } from '@/lib/prismic';
+import { HERO_CARD } from '@/lib/og';
 import { SITE_ORIGIN } from '@/lib/routes';
 import { revealInitScript } from '@/lib/reveal';
 import { shortcutsInitScript } from '@/lib/shortcuts';
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   title: { default: TITLE, template: '%s · Vinny Builds' },
   description: DESCRIPTION,
   // The link card in Slack, LinkedIn, iMessage and email. The image is
-  // opengraph-image.tsx beside this file; pages with their own replace it.
+  // app/og; StevensNotes names its own.
   openGraph: {
     type: 'website',
     siteName: 'Vinny Builds',
@@ -38,11 +39,13 @@ export const metadata: Metadata = {
     url: '/',
     title: TITLE,
     description: DESCRIPTION,
+    images: [HERO_CARD],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
+    images: [HERO_CARD],
   },
   // Kept out of search results until the content is real; next.config.ts
   // sends the same as a header.

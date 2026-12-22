@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { StevensNotesPage } from '@/components/sections/Brief/StevensNotesPage';
 import { buttonClasses } from '@/components/ui/Button';
 import { getPortfolioContent } from '@/data/portfolio';
+import { STEVENS_NOTES_CARD } from '@/lib/og';
 import { cn } from '@/lib/cn';
 
 const DESCRIPTION =
@@ -18,11 +19,13 @@ export const metadata: Metadata = {
     url: '/stevensnotes',
     title: 'StevensNotes, a concept by Vinny',
     description: DESCRIPTION,
+    images: [STEVENS_NOTES_CARD],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'StevensNotes, a concept by Vinny',
     description: DESCRIPTION,
+    images: [STEVENS_NOTES_CARD],
   },
 };
 

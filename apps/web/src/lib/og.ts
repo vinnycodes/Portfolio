@@ -1,9 +1,8 @@
 import type { ImageResponseOptions } from 'next/server';
 
 /**
- * Shared by the share images (app/opengraph-image.tsx and the ones beside
- * the StevensNotes and case-study pages): their size, the site's colors as
- * plain values, and the fonts.
+ * Shared by the share images (app/og): their size, the site's colors as
+ * plain values, the fonts, and the cards pages name in their metadata.
  *
  * The images are drawn by `ImageResponse`, which reads only inline styles
  * and TTF or OTF fonts, so they can't use Tailwind, the SCSS tokens or the
@@ -13,15 +12,25 @@ import type { ImageResponseOptions } from 'next/server';
 /** The size every link card expects. */
 export const OG_SIZE = { width: 1200, height: 630 };
 
-/**
- * The hero card (app/opengraph-image.tsx), for pages that set their own
- * card text: setting `openGraph` replaces the parent's whole card, image
- * included, so they name it again. StevensNotes has its own image.
+/*
+ * The images are plain routes named in metadata, not opengraph-image
+ * files: on Vercel previews Next points those files at the deployment's
+ * own *.vercel.app address, which is behind Vercel's login, so link cards
+ * couldn't load them. Named here, they resolve against `metadataBase`.
  */
+
+/** The hero card (app/og/route.tsx): every page but StevensNotes. */
 export const HERO_CARD = {
-  url: '/opengraph-image',
+  url: '/og',
   ...OG_SIZE,
   alt: 'I turn ideas into products. Vinny Nyamu, for the Senior Engineer (Fullstack) role at FlightStory.',
+};
+
+/** StevensNotes' own card (app/og/stevensnotes/route.tsx). */
+export const STEVENS_NOTES_CARD = {
+  url: '/og/stevensnotes',
+  ...OG_SIZE,
+  alt: 'StevensNotes: what are you stuck on? A concept by Vinny Nyamu.',
 };
 
 export const OG_COLORS = {

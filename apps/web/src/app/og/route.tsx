@@ -1,12 +1,11 @@
 import { ImageResponse } from 'next/og';
 
 import { getPortfolioContent } from '@/data/portfolio';
-import { HERO_CARD, OG_COLORS, OG_DOTS, OG_SIZE, ogFonts } from '@/lib/og';
+import { OG_COLORS, OG_DOTS, OG_SIZE, ogFonts } from '@/lib/og';
 import type { FlightStoryTarget } from '@/types/content';
 
-export const alt = HERO_CARD.alt;
-export const size = OG_SIZE;
-export const contentType = 'image/png';
+/** Built once, and again when a Prismic publish clears the cache. */
+export const dynamic = 'force-static';
 
 /** Each hero card's place and look, as on the page (FlightHero.module.scss). */
 const CARDS: Record<
@@ -41,12 +40,13 @@ function portraitUrl(src: string) {
 }
 
 /**
- * The link card for the FlightStory page, and for any page without its own:
+ * The link card image (/og) for the FlightStory page and every page but
+ * StevensNotes, named in their metadata as `HERO_CARD` (lib/og.ts):
  * the hero's stacked headline, its four cards and who it's for. The words
  * come from the hero in Prismic, so the card changes when the hero does.
  * Inline styles only: `ImageResponse` doesn't read classes (see lib/og.ts).
  */
-export default async function Image() {
+export async function GET() {
   const [{ flightStory, profile }, fonts] = await Promise.all([
     getPortfolioContent(),
     ogFonts(),
@@ -118,6 +118,7 @@ export default async function Image() {
               </div>
             ))}
             {card.target === 'about' && profile.portrait ? (
+              // eslint-disable-next-line @next/next/no-img-element -- ImageResponse draws plain img, not next/image
               <img
                 src={portraitUrl(profile.portrait.src)}
                 alt=""
@@ -190,6 +191,6 @@ export default async function Image() {
         </div>
       </div>
     </div>,
-    { ...size, fonts }
+    { ...OG_SIZE, fonts }
   );
 }

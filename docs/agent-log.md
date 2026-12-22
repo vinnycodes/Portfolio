@@ -11,11 +11,12 @@ Running log of decisions, learnings, and pitfalls encountered during development
 - Title "Vinny Nyamu for FlightStory" and a FlightStory description in
   `app/layout.tsx`, with Open Graph and Twitter card tags, and
   `metadataBase` set to `SITE_ORIGIN` (lib/routes.ts).
-- Share images, drawn with `ImageResponse`:
-  - `app/opengraph-image.tsx`: the hero's stacked headline, its four cards
+- Share images, drawn with `ImageResponse` in plain routes and named in
+  metadata as `HERO_CARD` and `STEVENS_NOTES_CARD` (lib/og.ts):
+  - `app/og/route.tsx`: the hero's stacked headline, its four cards
     (portrait included) and "Vinny Nyamu, for FlightStory". Words come
     from the hero in Prismic. Every page uses it except StevensNotes.
-  - `app/stevensnotes/opengraph-image.tsx`: the demo's dark screen, its
+  - `app/og/stevensnotes/route.tsx`: the demo's dark screen, its
     question and the dial.
 - Case studies keep their own title and intro on the card, with the
   hero's image (`HERO_CARD`).
@@ -36,9 +37,12 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ### Pitfalls
 
-- Without `metadataBase`, Vercel previews use their `*.vercel.app`
-  address, which is behind Vercel Authentication, so Slack and LinkedIn
-  couldn't load the image.
+- `opengraph-image` files ignore `metadataBase` on Vercel previews: Next
+  points them at the branch's `*.vercel.app` address, which is behind
+  Vercel Authentication (a 302 to its login), so link cards showed no
+  image. Plain routes named in metadata resolve against `metadataBase`
+  (`https://flightstory.vinnybuilds.com/og`). Check the live tags after a
+  deploy, not only in dev, where image URLs always show localhost.
 - Case-study cards show their intro as text under the image, so a
   placeholder intro shows there too until it's filled in.
 

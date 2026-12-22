@@ -1,11 +1,8 @@
 import { ImageResponse } from 'next/og';
-
 import { OG_SIZE, ogFonts } from '@/lib/og';
 
-export const alt =
-  'StevensNotes: what are you stuck on? A concept by Vinny Nyamu.';
-export const size = OG_SIZE;
-export const contentType = 'image/png';
+/** Built once; it doesn't depend on any content. */
+export const dynamic = 'force-static';
 
 /** The demo's own colors (StevensNotes.module.scss). */
 const INK = '#141414';
@@ -14,10 +11,11 @@ const GREY = '#a6a6a6';
 const LINE = '#333';
 
 /**
- * The link card for /stevensnotes, drawn like the demo itself: its dark
+ * The link card image (/og/stevensnotes) for /stevensnotes, named in its
+ * metadata as `STEVENS_NOTES_CARD` (lib/og.ts), drawn like the demo itself: its dark
  * screen, Anton headings and the dial. Inline styles only (see lib/og.ts).
  */
-export default async function Image() {
+export async function GET() {
   const fonts = await ogFonts();
   const anton = { fontFamily: 'Anton', fontWeight: 400 } as const;
 
@@ -139,6 +137,6 @@ export default async function Image() {
         words
       </div>
     </div>,
-    { ...size, fonts }
+    { ...OG_SIZE, fonts }
   );
 }
