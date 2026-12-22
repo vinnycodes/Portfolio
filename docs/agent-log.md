@@ -4,6 +4,103 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - "Show me StevensNotes" in the chats
+
+### What
+
+- Once StevensNotes comes up in the latest question or answer, both chats
+  lead their suggestions with "Show me StevensNotes". It doesn't ask
+  anything: it takes the visitor to the Monday brief, jumps to the Ship
+  step (where StevensNotes runs live) and scrolls the window into view.
+  The chat window closes so it doesn't cover the demo.
+- It travels as a window event (`lib/show-stevens-notes.ts`): the chats
+  send it, `MondayBrief` and `AskChat` listen, so neither needs to know
+  how the other works.
+
+### Learnings
+
+- Going to the brief's own Ship step, rather than opening the full-screen
+  StevensNotes overlay, keeps the visitor on the page and shows the demo
+  in the context it was built for.
+
+### Pitfalls
+
+- The footer FAQ marks a question as "asked here" so it can scroll to the
+  answer. The chip adds no answer, so it must not set that mark, or the
+  next question asked in the chat window would pull the page to the FAQ.
+
+---
+
+## 2026-12-22 - StevensNotes: passages in Neon
+
+### What
+
+- `src/lib/stevens-notes/chunk.ts` cuts an episode into passages of
+  about a minute (100–220 words, 30 words of overlap, breaking at a
+  change of speaker where marked). All 556 episodes make about 90,500.
+- `src/lib/stevens-notes/embed.ts` turns text into 512-number vectors
+  with OpenAI's `text-embedding-3-small`, under StevensNotes' own key.
+- Neon Postgres from the Vercel Marketplace, with pgvector 0.8.7.
+  `scripts/stevens-notes/schema.ts` creates `episodes` and `passages`;
+  `scripts/stevens-notes/index.ts` loads them and builds the meaning
+  index. New dependency: `@neondatabase/serverless`.
+- Decision recorded in ADR 011.
+
+### Learnings
+
+- A first test search ("How should I ask my boss for a raise?") found
+  Simon Sinek's answer at 52:17, so the passages and vectors line up.
+- Building the HNSW index once after loading is much faster than
+  keeping it up to date row by row, so a test run's index was dropped
+  before the full load.
+
+### Pitfalls
+
+- Four episodes embedded at once ran past OpenAI's 1 million tokens per
+  minute, and the client gave up after its default two retries. Retrying
+  more (ten times, three at once) still ran over, since all three kept
+  sending. The load now paces itself to 800,000 tokens a minute, keeping
+  a running count of the last minute's requests.
+- Building the meaning index with 512MB of working memory ran Neon's
+  free compute out of memory. It now uses 128MB and spills to disk. Each episode is saved in one transaction, so a stopped run
+  leaves no half-loaded episodes and simply resumes.
+
+---
+
+## 2026-12-22 - StevensNotes: cleaning the DOAC captions
+
+### What
+
+- `src/lib/stevens-notes/captions.ts` turns a YouTube caption file into
+  clean lines, each with its start second, and reads the title and
+  YouTube id from the file name. Tested in `captions.test.ts`.
+- `scripts/stevens-notes/clean-captions.ts` runs it over a folder and
+  writes one JSON per episode outside the repo. All 556 episodes: 11.25
+  million words, in 7 seconds.
+- `tsconfig.json` allows `.ts` import paths, so Node runs the script
+  directly.
+- Plan for the search and answers: `docs/plans/stevens-notes-rag-plan.md`.
+
+### Learnings
+
+- The repo we looked at (video-blog-suggester-yt) never had to clean
+  captions: it downloads SRT through the YouTube API as the channel's
+  owner. Downloaded auto-captions repeat every line (once with word
+  timings, once without), so only the timed lines are kept. Five
+  episodes have plain captions instead, joined cue by cue.
+
+### Pitfalls
+
+- Newer auto-captions mark each change of speaker with `>>` (149 of 556
+  episodes, about 300 per episode), stored encoded as `&gt;&gt;`, which
+  a first search for `>>` missed. They never say who is speaking. Older
+  auto-captions also lack punctuation (218 episodes) or capitals (80);
+  that comes from YouTube, not the cleaning.
+- Caption cues are padded with lines of one space; editors strip them
+  from test fixtures, so the test writes them out explicitly.
+
+---
+
 ## 2026-12-22 - The chat window opens out of its button
 
 ### What
@@ -41,33 +138,6 @@ Running log of decisions, learnings, and pitfalls encountered during development
 - The report download card's icon was an SVG string long enough to fail
   `classnames.test.ts`, which flags long string literals. It's now built
   with DOM calls (`downloadIcon()` in `AnswerText.tsx`).
-
----
-
-## 2026-12-22 - "Show me StevensNotes" in the chats
-
-### What
-
-- Once StevensNotes comes up in the latest question or answer, both chats
-  lead their suggestions with "Show me StevensNotes". It doesn't ask
-  anything: it takes the visitor to the Monday brief, jumps to the Ship
-  step (where StevensNotes runs live) and scrolls the window into view.
-  The chat window closes so it doesn't cover the demo.
-- It travels as a window event (`lib/show-stevens-notes.ts`): the chats
-  send it, `MondayBrief` and `AskChat` listen, so neither needs to know
-  how the other works.
-
-### Learnings
-
-- Going to the brief's own Ship step, rather than opening the full-screen
-  StevensNotes overlay, keeps the visitor on the page and shows the demo
-  in the context it was built for.
-
-### Pitfalls
-
-- The footer FAQ marks a question as "asked here" so it can scroll to the
-  answer. The chip adds no answer, so it must not set that mark, or the
-  next question asked in the chat window would pull the page to the FAQ.
 
 ---
 

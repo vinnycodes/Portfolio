@@ -18,6 +18,7 @@
     "preview": "next start"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@prismicio/client": "7.23.1",
     "@prismicio/next": "3.0.0",
     "@vercel/analytics": "^2.0.1",
