@@ -1,0 +1,152 @@
+{
+  "id": "fs_hero",
+  "type": "SharedSlice",
+  "name": "FS Hero",
+  "description": "Giant statement with a cycling last word, then the introduction",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "kicker": {
+          "type": "Text",
+          "config": {
+            "label": "Kicker",
+            "placeholder": "I TURN"
+          }
+        },
+        "lines": {
+          "type": "Group",
+          "config": {
+            "label": "Statement lines",
+            "repeat": true,
+            "fields": {
+              "line": {
+                "type": "Text",
+                "config": {
+                  "label": "Line",
+                  "placeholder": "IDEAS"
+                }
+              }
+            }
+          }
+        },
+        "last_words": {
+          "type": "Group",
+          "config": {
+            "label": "Last word (cycles on click)",
+            "repeat": true,
+            "fields": {
+              "word": {
+                "type": "Text",
+                "config": {
+                  "label": "Word",
+                  "placeholder": "PRODUCTS"
+                }
+              }
+            }
+          }
+        },
+        "headline_before": {
+          "type": "Text",
+          "config": {
+            "label": "Introduction start",
+            "placeholder": "I’m Vinny Nyamu, a"
+          }
+        },
+        "headline_words": {
+          "type": "Group",
+          "config": {
+            "label": "Introduction words (cycle on click)",
+            "repeat": true,
+            "fields": {
+              "word": {
+                "type": "Text",
+                "config": {
+                  "label": "Word",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "headline_after": {
+          "type": "Text",
+          "config": {
+            "label": "Introduction end",
+            "placeholder": "obsessed with the art of building."
+          }
+        },
+        "lede": {
+          "type": "Text",
+          "config": {
+            "label": "Lede",
+            "placeholder": ""
+          }
+        },
+        "primary_label": {
+          "type": "Text",
+          "config": {
+            "label": "Main button",
+            "placeholder": "Try a Monday brief"
+          }
+        },
+        "secondary_label": {
+          "type": "Text",
+          "config": {
+            "label": "Second button",
+            "placeholder": "See the work"
+          }
+        },
+        "location": {
+          "type": "Text",
+          "config": {
+            "label": "Location",
+            "placeholder": "Los Angeles"
+          }
+        },
+        "cards": {
+          "type": "Group",
+          "config": {
+            "label": "Floating cards (the picture comes from the section)",
+            "repeat": true,
+            "fields": {
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Label",
+                  "placeholder": "BRIEFS"
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption",
+                  "placeholder": ""
+                }
+              },
+              "target": {
+                "type": "Select",
+                "config": {
+                  "label": "Links to",
+                  "options": [
+                    "about",
+                    "brief",
+                    "work",
+                    "play"
+                  ],
+                  "default_value": "brief"
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

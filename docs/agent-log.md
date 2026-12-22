@@ -4,6 +4,17 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - FlightStory Page Models
+
+**What:** The `flightstory` branch gets its own Prismic models for a one-off version of the site at flightstory.vinnybuilds.com. `flightstory` is a single page type that replaces Home on this branch. Its slices are prefixed `fs_` (Hero, Why FlightStory, Monday brief, Work, Role, Culture, What we could build next), followed by the shared About and FAQ. `fs_project` holds the four Meltwater highlights, each shown under its parent Project. The demos' sample data (briefs, StevensNotes notes) stays in code.
+
+**Learnings:** Separate, prefixed models keep the two branches apart. A plain `prismic push` only creates and updates, so pushing from `v3` never removes the FlightStory models, and nothing shared was changed.
+
+**Pitfalls:**
+
+- Running `prismic pull` on this branch before its models are pushed deletes them locally.
+- The hero cards store only the section they link to; the picture comes from that section in code.
+
 ## 2026-12-21 - Current Notes and Inspiration Pages
 
 **What:** Play's bottom row is three matching cards: Current inspiration, Current notes and Current reads. Each lists a few rows and opens its page as a case study (`/inspiration`, `/notes`, `/reading`); each note opens at `/notes/:uid`. The pages' titles and intros come from the Current documents in Prismic. A read with no notes (why, lessons or applying) gets no page and links straight to its link. The case study's book grid became a general list of entries, and inspiration groups render as a new `links` section.

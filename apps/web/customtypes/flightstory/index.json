@@ -1,0 +1,46 @@
+{
+  "id": "flightstory",
+  "label": "FlightStory",
+  "format": "page",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": {
+          "choices": {
+            "fs_hero": {
+              "type": "SharedSlice"
+            },
+            "fs_why": {
+              "type": "SharedSlice"
+            },
+            "fs_brief": {
+              "type": "SharedSlice"
+            },
+            "fs_work": {
+              "type": "SharedSlice"
+            },
+            "fs_role": {
+              "type": "SharedSlice"
+            },
+            "fs_culture": {
+              "type": "SharedSlice"
+            },
+            "fs_concept": {
+              "type": "SharedSlice"
+            },
+            "about": {
+              "type": "SharedSlice"
+            },
+            "faq": {
+              "type": "SharedSlice"
+            }
+          }
+        }
+      }
+    }
+  }
+}

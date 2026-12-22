@@ -273,6 +273,145 @@ interface CurrentReadsDocumentData {
  */
 export type CurrentReadsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<CurrentReadsDocumentData>, "current_reads", Lang>;
 
+type FlightstoryDocumentDataSlicesSlice = FsHeroSlice | FsWhySlice | FsBriefSlice | FsWorkSlice | FsRoleSlice | FsCultureSlice | FsConceptSlice | AboutSlice | FaqSlice
+
+/**
+ * Content for FlightStory documents
+ */
+interface FlightstoryDocumentData {
+	/**
+	 * Slice Zone field in *FlightStory*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: flightstory.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<FlightstoryDocumentDataSlicesSlice>;
+}
+
+/**
+ * FlightStory document from Prismic
+ *
+ * - **API ID**: `flightstory`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type FlightstoryDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<FlightstoryDocumentData>, "flightstory", Lang>;
+
+/**
+ * Item in *FS Project → Tags*
+ */
+export interface FsProjectDocumentDataTagsItem {
+	/**
+	 * Tag field in *FS Project → Tags*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_project.tags[].tag
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tag: prismic.KeyTextField;
+}
+
+type FsProjectDocumentDataSlicesSlice = NarrativeSlice | ListSlice | MetricsSlice | GallerySlice
+
+/**
+ * Content for FS Project documents
+ */
+interface FsProjectDocumentData {
+	/**
+	 * Title field in *FS Project*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_project.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Summary field in *FS Project*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_project.summary
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	summary: prismic.KeyTextField;
+	
+	/**
+	 * Shown under project field in *FS Project*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_project.parent
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	parent: prismic.ContentRelationshipField<"project">;
+	
+	/**
+	 * Illustration field in *FS Project*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: cache-first
+	 * - **API ID Path**: fs_project.scene
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	scene: prismic.SelectField<"cache-first" | "monorepo" | "connected" | "standards", "filled">;
+	
+	/**
+	 * Tags field in *FS Project*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_project.tags[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	tags: prismic.GroupField<Simplify<FsProjectDocumentDataTagsItem>>;
+	
+	/**
+	 * Case study transition field in *FS Project*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: circle
+	 * - **API ID Path**: fs_project.transition
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	transition: prismic.SelectField<"circle" | "curtain" | "wipe" | "columns" | "slices" | "typewriter" | "stack" | "slide-over" | "cube" | "carousel" | "peel" | "expand", "filled">;/**
+	 * Slice Zone field in *FS Project*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_project.slices[]
+	 * - **Tab**: Case study
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<FsProjectDocumentDataSlicesSlice>;
+}
+
+/**
+ * FS Project document from Prismic
+ *
+ * - **API ID**: `fs_project`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type FsProjectDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<FsProjectDocumentData>, "fs_project", Lang>;
+
 /**
  * Content for Globals documents
  */
@@ -828,7 +967,7 @@ interface SideProjectDocumentData {
  */
 export type SideProjectDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<SideProjectDocumentData>, "side_project", Lang>;
 
-export type AllDocumentTypes = CurrentInspirationDocument | CurrentNotesDocument | CurrentReadsDocument | GlobalsDocument | HomepageDocument | NoteDocument | ProjectDocument | ReadDocument | SideProjectDocument;
+export type AllDocumentTypes = CurrentInspirationDocument | CurrentNotesDocument | CurrentReadsDocument | FlightstoryDocument | FsProjectDocument | GlobalsDocument | HomepageDocument | NoteDocument | ProjectDocument | ReadDocument | SideProjectDocument;
 
 /**
  * Item in *About → Default → Primary → Experience (most recent first)*
@@ -1045,6 +1184,778 @@ type FaqSliceVariation = FaqSliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type FaqSlice = prismic.SharedSlice<"faq", FaqSliceVariation>;
+
+/**
+ * Primary content in *FS Monday brief → Default → Primary*
+ */
+export interface FsBriefSliceDefaultPrimary {
+	/**
+	 * Title field in *FS Monday brief → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: The Monday brief
+	 * - **API ID Path**: fs_brief.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Intro field in *FS Monday brief → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_brief.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Footnote field in *FS Monday brief → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_brief.default.primary.footnote
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	footnote: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for FS Monday brief Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsBriefSliceDefault = prismic.SharedSliceVariation<"default", Simplify<FsBriefSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *FS Monday brief*
+ */
+type FsBriefSliceVariation = FsBriefSliceDefault
+
+/**
+ * FS Monday brief Shared Slice
+ *
+ * - **API ID**: `fs_brief`
+ * - **Description**: The interactive brief demo; its sample briefs are in code
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsBriefSlice = prismic.SharedSlice<"fs_brief", FsBriefSliceVariation>;
+
+/**
+ * Item in *FS What we could build next → Default → Primary → Plan*
+ */
+export interface FsConceptSliceDefaultPrimaryPlanItem {
+	/**
+	 * Label field in *FS What we could build next → Default → Primary → Plan*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: First version
+	 * - **API ID Path**: fs_concept.default.primary.plan[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *FS What we could build next → Default → Primary → Plan*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_concept.default.primary.plan[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Item in *FS What we could build next → Default → Primary → Side projects*
+ */
+export interface FsConceptSliceDefaultPrimarySideProjectsItem {
+	/**
+	 * Side project field in *FS What we could build next → Default → Primary → Side projects*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_concept.default.primary.side_projects[].side_project
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	side_project: prismic.ContentRelationshipField<"side_project">;
+}
+
+/**
+ * Primary content in *FS What we could build next → Default → Primary*
+ */
+export interface FsConceptSliceDefaultPrimary {
+	/**
+	 * Title field in *FS What we could build next → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: What we could build next
+	 * - **API ID Path**: fs_concept.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Concept name field in *FS What we could build next → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: StevensNotes
+	 * - **API ID Path**: fs_concept.default.primary.name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Intro (bold the concept name) field in *FS What we could build next → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_concept.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	intro: prismic.RichTextField;
+	
+	/**
+	 * Plan field in *FS What we could build next → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_concept.default.primary.plan[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	plan: prismic.GroupField<Simplify<FsConceptSliceDefaultPrimaryPlanItem>>;
+	
+	/**
+	 * Disclaimer field in *FS What we could build next → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_concept.default.primary.disclaimer
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	disclaimer: prismic.KeyTextField;
+	
+	/**
+	 * Side projects title field in *FS What we could build next → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_concept.default.primary.side_projects_title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	side_projects_title: prismic.KeyTextField;
+	
+	/**
+	 * Side projects field in *FS What we could build next → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_concept.default.primary.side_projects[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	side_projects: prismic.GroupField<Simplify<FsConceptSliceDefaultPrimarySideProjectsItem>>;
+}
+
+/**
+ * Default variation for FS What we could build next Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsConceptSliceDefault = prismic.SharedSliceVariation<"default", Simplify<FsConceptSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *FS What we could build next*
+ */
+type FsConceptSliceVariation = FsConceptSliceDefault
+
+/**
+ * FS What we could build next Shared Slice
+ *
+ * - **API ID**: `fs_concept`
+ * - **Description**: A concept demo (its sample notes are in code), then side projects
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsConceptSlice = prismic.SharedSlice<"fs_concept", FsConceptSliceVariation>;
+
+/**
+ * Item in *FS Culture questions → Default → Primary → Questions*
+ */
+export interface FsCultureSliceDefaultPrimaryQuestionsItem {
+	/**
+	 * Question field in *FS Culture questions → Default → Primary → Questions*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_culture.default.primary.questions[].question
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	question: prismic.KeyTextField;
+	
+	/**
+	 * Answer field in *FS Culture questions → Default → Primary → Questions*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_culture.default.primary.questions[].answer
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	answer: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *FS Culture questions → Default → Primary*
+ */
+export interface FsCultureSliceDefaultPrimary {
+	/**
+	 * Title field in *FS Culture questions → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Culture questions
+	 * - **API ID Path**: fs_culture.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Intro field in *FS Culture questions → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_culture.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Questions field in *FS Culture questions → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_culture.default.primary.questions[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	questions: prismic.GroupField<Simplify<FsCultureSliceDefaultPrimaryQuestionsItem>>;
+}
+
+/**
+ * Default variation for FS Culture questions Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsCultureSliceDefault = prismic.SharedSliceVariation<"default", Simplify<FsCultureSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *FS Culture questions*
+ */
+type FsCultureSliceVariation = FsCultureSliceDefault
+
+/**
+ * FS Culture questions Shared Slice
+ *
+ * - **API ID**: `fs_culture`
+ * - **Description**: Questions whose answers sit behind paper walls
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsCultureSlice = prismic.SharedSlice<"fs_culture", FsCultureSliceVariation>;
+
+/**
+ * Item in *FS Hero → Default → Primary → Statement lines*
+ */
+export interface FsHeroSliceDefaultPrimaryLinesItem {
+	/**
+	 * Line field in *FS Hero → Default → Primary → Statement lines*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: IDEAS
+	 * - **API ID Path**: fs_hero.default.primary.lines[].line
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	line: prismic.KeyTextField;
+}
+
+/**
+ * Item in *FS Hero → Default → Primary → Last word (cycles on click)*
+ */
+export interface FsHeroSliceDefaultPrimaryLastWordsItem {
+	/**
+	 * Word field in *FS Hero → Default → Primary → Last word (cycles on click)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: PRODUCTS
+	 * - **API ID Path**: fs_hero.default.primary.last_words[].word
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	word: prismic.KeyTextField;
+}
+
+/**
+ * Item in *FS Hero → Default → Primary → Introduction words (cycle on click)*
+ */
+export interface FsHeroSliceDefaultPrimaryHeadlineWordsItem {
+	/**
+	 * Word field in *FS Hero → Default → Primary → Introduction words (cycle on click)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_hero.default.primary.headline_words[].word
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	word: prismic.KeyTextField;
+}
+
+/**
+ * Item in *FS Hero → Default → Primary → Floating cards (the picture comes from the section)*
+ */
+export interface FsHeroSliceDefaultPrimaryCardsItem {
+	/**
+	 * Label field in *FS Hero → Default → Primary → Floating cards (the picture comes from the section)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: BRIEFS
+	 * - **API ID Path**: fs_hero.default.primary.cards[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Caption field in *FS Hero → Default → Primary → Floating cards (the picture comes from the section)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_hero.default.primary.cards[].caption
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	caption: prismic.KeyTextField;
+	
+	/**
+	 * Links to field in *FS Hero → Default → Primary → Floating cards (the picture comes from the section)*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: brief
+	 * - **API ID Path**: fs_hero.default.primary.cards[].target
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	target: prismic.SelectField<"about" | "brief" | "work" | "play", "filled">;
+}
+
+/**
+ * Primary content in *FS Hero → Default → Primary*
+ */
+export interface FsHeroSliceDefaultPrimary {
+	/**
+	 * Kicker field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: I TURN
+	 * - **API ID Path**: fs_hero.default.primary.kicker
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	kicker: prismic.KeyTextField;
+	
+	/**
+	 * Statement lines field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_hero.default.primary.lines[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	lines: prismic.GroupField<Simplify<FsHeroSliceDefaultPrimaryLinesItem>>;
+	
+	/**
+	 * Last word (cycles on click) field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_hero.default.primary.last_words[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	last_words: prismic.GroupField<Simplify<FsHeroSliceDefaultPrimaryLastWordsItem>>;
+	
+	/**
+	 * Introduction start field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: I’m Vinny Nyamu, a
+	 * - **API ID Path**: fs_hero.default.primary.headline_before
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	headline_before: prismic.KeyTextField;
+	
+	/**
+	 * Introduction words (cycle on click) field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_hero.default.primary.headline_words[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	headline_words: prismic.GroupField<Simplify<FsHeroSliceDefaultPrimaryHeadlineWordsItem>>;
+	
+	/**
+	 * Introduction end field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: obsessed with the art of building.
+	 * - **API ID Path**: fs_hero.default.primary.headline_after
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	headline_after: prismic.KeyTextField;
+	
+	/**
+	 * Lede field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_hero.default.primary.lede
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	lede: prismic.KeyTextField;
+	
+	/**
+	 * Main button field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Try a Monday brief
+	 * - **API ID Path**: fs_hero.default.primary.primary_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	primary_label: prismic.KeyTextField;
+	
+	/**
+	 * Second button field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: See the work
+	 * - **API ID Path**: fs_hero.default.primary.secondary_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	secondary_label: prismic.KeyTextField;
+	
+	/**
+	 * Location field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Los Angeles
+	 * - **API ID Path**: fs_hero.default.primary.location
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	location: prismic.KeyTextField;
+	
+	/**
+	 * Floating cards (the picture comes from the section) field in *FS Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_hero.default.primary.cards[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	cards: prismic.GroupField<Simplify<FsHeroSliceDefaultPrimaryCardsItem>>;
+}
+
+/**
+ * Default variation for FS Hero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsHeroSliceDefault = prismic.SharedSliceVariation<"default", Simplify<FsHeroSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *FS Hero*
+ */
+type FsHeroSliceVariation = FsHeroSliceDefault
+
+/**
+ * FS Hero Shared Slice
+ *
+ * - **API ID**: `fs_hero`
+ * - **Description**: Giant statement with a cycling last word, then the introduction
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsHeroSlice = prismic.SharedSlice<"fs_hero", FsHeroSliceVariation>;
+
+/**
+ * Item in *FS Role fit → Default → Primary → Rows*
+ */
+export interface FsRoleSliceDefaultPrimaryRowsItem {
+	/**
+	 * Requirement field in *FS Role fit → Default → Primary → Rows*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_role.default.primary.rows[].heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Where I’ve done it field in *FS Role fit → Default → Primary → Rows*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_role.default.primary.rows[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	text: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *FS Role fit → Default → Primary*
+ */
+export interface FsRoleSliceDefaultPrimary {
+	/**
+	 * Title field in *FS Role fit → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: The role, line by line
+	 * - **API ID Path**: fs_role.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Intro field in *FS Role fit → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_role.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Rows field in *FS Role fit → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_role.default.primary.rows[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	rows: prismic.GroupField<Simplify<FsRoleSliceDefaultPrimaryRowsItem>>;
+}
+
+/**
+ * Default variation for FS Role fit Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsRoleSliceDefault = prismic.SharedSliceVariation<"default", Simplify<FsRoleSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *FS Role fit*
+ */
+type FsRoleSliceVariation = FsRoleSliceDefault
+
+/**
+ * FS Role fit Shared Slice
+ *
+ * - **API ID**: `fs_role`
+ * - **Description**: What the posting asks for, and where it has been done
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsRoleSlice = prismic.SharedSlice<"fs_role", FsRoleSliceVariation>;
+
+/**
+ * Item in *FS Why FlightStory → Default → Primary → Eras*
+ */
+export interface FsWhySliceDefaultPrimaryErasItem {
+	/**
+	 * Label field in *FS Why FlightStory → Default → Primary → Eras*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: 1930s
+	 * - **API ID Path**: fs_why.default.primary.eras[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Name field in *FS Why FlightStory → Default → Primary → Eras*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_why.default.primary.eras[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Text field in *FS Why FlightStory → Default → Primary → Eras*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_why.default.primary.eras[].text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	text: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *FS Why FlightStory → Default → Primary*
+ */
+export interface FsWhySliceDefaultPrimary {
+	/**
+	 * Title field in *FS Why FlightStory → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Why FlightStory
+	 * - **API ID Path**: fs_why.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Quote field in *FS Why FlightStory → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_why.default.primary.quote
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	quote: prismic.KeyTextField;
+	
+	/**
+	 * Eras field in *FS Why FlightStory → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_why.default.primary.eras[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	eras: prismic.GroupField<Simplify<FsWhySliceDefaultPrimaryErasItem>>;
+}
+
+/**
+ * Default variation for FS Why FlightStory Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsWhySliceDefault = prismic.SharedSliceVariation<"default", Simplify<FsWhySliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *FS Why FlightStory*
+ */
+type FsWhySliceVariation = FsWhySliceDefault
+
+/**
+ * FS Why FlightStory Shared Slice
+ *
+ * - **API ID**: `fs_why`
+ * - **Description**: A quote over a row of eras
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsWhySlice = prismic.SharedSlice<"fs_why", FsWhySliceVariation>;
+
+/**
+ * Item in *FS Work → Default → Primary → Projects*
+ */
+export interface FsWorkSliceDefaultPrimaryProjectsItem {
+	/**
+	 * Project field in *FS Work → Default → Primary → Projects*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_work.default.primary.projects[].project
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	project: prismic.ContentRelationshipField<"project">;
+}
+
+/**
+ * Item in *FS Work → Default → Primary → Highlights (each shows under its parent project)*
+ */
+export interface FsWorkSliceDefaultPrimaryHighlightsItem {
+	/**
+	 * FS Project field in *FS Work → Default → Primary → Highlights (each shows under its parent project)*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_work.default.primary.highlights[].highlight
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	highlight: prismic.ContentRelationshipField<"fs_project">;
+}
+
+/**
+ * Primary content in *FS Work → Default → Primary*
+ */
+export interface FsWorkSliceDefaultPrimary {
+	/**
+	 * Title field in *FS Work → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Work
+	 * - **API ID Path**: fs_work.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Intro field in *FS Work → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_work.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Projects field in *FS Work → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_work.default.primary.projects[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	projects: prismic.GroupField<Simplify<FsWorkSliceDefaultPrimaryProjectsItem>>;
+	
+	/**
+	 * Highlights (each shows under its parent project) field in *FS Work → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: fs_work.default.primary.highlights[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	highlights: prismic.GroupField<Simplify<FsWorkSliceDefaultPrimaryHighlightsItem>>;
+}
+
+/**
+ * Default variation for FS Work Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsWorkSliceDefault = prismic.SharedSliceVariation<"default", Simplify<FsWorkSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *FS Work*
+ */
+type FsWorkSliceVariation = FsWorkSliceDefault
+
+/**
+ * FS Work Shared Slice
+ *
+ * - **API ID**: `fs_work`
+ * - **Description**: Projects in order, each with its FS Project highlights as cards
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FsWorkSlice = prismic.SharedSlice<"fs_work", FsWorkSliceVariation>;
 
 /**
  * Item in *Gallery → Default → Primary → Images*
@@ -1608,6 +2519,13 @@ declare module "@prismicio/client" {
 			CurrentReadsDocument,
 			CurrentReadsDocumentData,
 			CurrentReadsDocumentDataReadsItem,
+			FlightstoryDocument,
+			FlightstoryDocumentData,
+			FlightstoryDocumentDataSlicesSlice,
+			FsProjectDocument,
+			FsProjectDocumentData,
+			FsProjectDocumentDataTagsItem,
+			FsProjectDocumentDataSlicesSlice,
 			GlobalsDocument,
 			GlobalsDocumentData,
 			HomepageDocument,
@@ -1639,6 +2557,45 @@ declare module "@prismicio/client" {
 			FaqSliceDefaultPrimary,
 			FaqSliceVariation,
 			FaqSliceDefault,
+			FsBriefSlice,
+			FsBriefSliceDefaultPrimary,
+			FsBriefSliceVariation,
+			FsBriefSliceDefault,
+			FsConceptSlice,
+			FsConceptSliceDefaultPrimaryPlanItem,
+			FsConceptSliceDefaultPrimarySideProjectsItem,
+			FsConceptSliceDefaultPrimary,
+			FsConceptSliceVariation,
+			FsConceptSliceDefault,
+			FsCultureSlice,
+			FsCultureSliceDefaultPrimaryQuestionsItem,
+			FsCultureSliceDefaultPrimary,
+			FsCultureSliceVariation,
+			FsCultureSliceDefault,
+			FsHeroSlice,
+			FsHeroSliceDefaultPrimaryLinesItem,
+			FsHeroSliceDefaultPrimaryLastWordsItem,
+			FsHeroSliceDefaultPrimaryHeadlineWordsItem,
+			FsHeroSliceDefaultPrimaryCardsItem,
+			FsHeroSliceDefaultPrimary,
+			FsHeroSliceVariation,
+			FsHeroSliceDefault,
+			FsRoleSlice,
+			FsRoleSliceDefaultPrimaryRowsItem,
+			FsRoleSliceDefaultPrimary,
+			FsRoleSliceVariation,
+			FsRoleSliceDefault,
+			FsWhySlice,
+			FsWhySliceDefaultPrimaryErasItem,
+			FsWhySliceDefaultPrimary,
+			FsWhySliceVariation,
+			FsWhySliceDefault,
+			FsWorkSlice,
+			FsWorkSliceDefaultPrimaryProjectsItem,
+			FsWorkSliceDefaultPrimaryHighlightsItem,
+			FsWorkSliceDefaultPrimary,
+			FsWorkSliceVariation,
+			FsWorkSliceDefault,
 			GallerySlice,
 			GallerySliceDefaultPrimaryImagesItem,
 			GallerySliceDefaultPrimary,

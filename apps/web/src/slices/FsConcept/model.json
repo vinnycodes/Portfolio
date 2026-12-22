@@ -1,0 +1,96 @@
+{
+  "id": "fs_concept",
+  "type": "SharedSlice",
+  "name": "FS What we could build next",
+  "description": "A concept demo (its sample notes are in code), then side projects",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "What we could build next"
+          }
+        },
+        "name": {
+          "type": "Text",
+          "config": {
+            "label": "Concept name",
+            "placeholder": "StevensNotes"
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro (bold the concept name)",
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "plan": {
+          "type": "Group",
+          "config": {
+            "label": "Plan",
+            "repeat": true,
+            "fields": {
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Label",
+                  "placeholder": "First version"
+                }
+              },
+              "text": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Text",
+                  "multi": "paragraph,strong,em,hyperlink"
+                }
+              }
+            }
+          }
+        },
+        "disclaimer": {
+          "type": "Text",
+          "config": {
+            "label": "Disclaimer",
+            "placeholder": ""
+          }
+        },
+        "side_projects_title": {
+          "type": "Text",
+          "config": {
+            "label": "Side projects title",
+            "placeholder": ""
+          }
+        },
+        "side_projects": {
+          "type": "Group",
+          "config": {
+            "label": "Side projects",
+            "repeat": true,
+            "fields": {
+              "side_project": {
+                "type": "Link",
+                "config": {
+                  "label": "Side project",
+                  "select": "document",
+                  "customtypes": [
+                    "side_project"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

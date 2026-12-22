@@ -1,0 +1,71 @@
+{
+  "id": "fs_work",
+  "type": "SharedSlice",
+  "name": "FS Work",
+  "description": "Projects in order, each with its FS Project highlights as cards",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "Work"
+          }
+        },
+        "intro": {
+          "type": "Text",
+          "config": {
+            "label": "Intro",
+            "placeholder": ""
+          }
+        },
+        "projects": {
+          "type": "Group",
+          "config": {
+            "label": "Projects",
+            "repeat": true,
+            "fields": {
+              "project": {
+                "type": "Link",
+                "config": {
+                  "label": "Project",
+                  "select": "document",
+                  "customtypes": [
+                    "project"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "highlights": {
+          "type": "Group",
+          "config": {
+            "label": "Highlights (each shows under its parent project)",
+            "repeat": true,
+            "fields": {
+              "highlight": {
+                "type": "Link",
+                "config": {
+                  "label": "FS Project",
+                  "select": "document",
+                  "customtypes": [
+                    "fs_project"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

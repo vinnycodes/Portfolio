@@ -1,9 +1,10 @@
 {
   "repositoryName": "u9hlwc49",
   "routes": [
-    { "type": "homepage", "path": "/" },
+    { "type": "flightstory", "path": "/" },
     { "type": "project", "path": "/work/:uid" },
     { "type": "side_project", "path": "/work/:uid" },
+    { "type": "fs_project", "path": "/work/:uid" },
     { "type": "current_reads", "path": "/reading" },
     { "type": "read", "path": "/reading/:uid" },
     { "type": "current_notes", "path": "/notes" },

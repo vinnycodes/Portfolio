@@ -1,0 +1,40 @@
+{
+  "id": "fs_brief",
+  "type": "SharedSlice",
+  "name": "FS Monday brief",
+  "description": "The interactive brief demo; its sample briefs are in code",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "The Monday brief"
+          }
+        },
+        "intro": {
+          "type": "Text",
+          "config": {
+            "label": "Intro",
+            "placeholder": ""
+          }
+        },
+        "footnote": {
+          "type": "Text",
+          "config": {
+            "label": "Footnote",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}
