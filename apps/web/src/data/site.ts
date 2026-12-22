@@ -52,8 +52,13 @@ export const SITE: SiteSettings = {
 };
 
 /** The FAQ chat's fixed lines; the heading copy comes from Prismic. */
-export const FAQ_CHAT: Pick<FaqContent, 'greeting' | 'fallback'> = {
+export const FAQ_CHAT: Pick<
+  FaqContent,
+  'greeting' | 'fallback' | 'disclosure' | 'email'
+> = {
   greeting: 'Hi, I can answer questions about Vinny’s work and background.',
   fallback:
     'I couldn’t answer that just now. Try again in a moment, or email Vinny directly.',
+  disclosure: 'Answers are written by AI from Vinny’s own words.',
+  email: SITE.email,
 };

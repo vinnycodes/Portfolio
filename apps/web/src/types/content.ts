@@ -252,6 +252,10 @@ export interface FaqContent {
   greeting: string;
   /** Reply to a typed question that matches no entry. */
   fallback: string;
+  /** The note under the chat saying answers are written by AI. */
+  disclosure: string;
+  /** Where "Email Vinny" writes to. */
+  email: string;
   /** Answered questions; each is also offered as a suggestion. */
   entries: readonly FaqEntry[];
 }

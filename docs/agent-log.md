@@ -4,6 +4,33 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - Email Vinny and the AI note
+
+### What
+
+- `components/ask/EmailVinny.tsx` puts one line under both chats (the
+  chat window and the footer FAQ): "Answers are written by AI from
+  Vinny's own words." followed by an "Email Vinny" link.
+- The link is a `mailto:` to the site's email, filled in with the latest
+  question and the chat's answer, so a visitor can send it as is or add
+  to it. Before any question, it opens with the subject "A question for
+  Vinny". Long answers are cut at 1,200 characters to keep the link
+  within what mail apps accept.
+- The line's text and the address are in `FAQ_CHAT` (`data/site.ts`),
+  next to the greeting and fallback.
+
+### Learnings
+
+- The bot's rules already sent visitors to "the Email Vinny button", so
+  this closes that loop without changing the prompt.
+
+### Pitfalls
+
+- A component prop named `content` clashes with the `content` attribute
+  on a paragraph's props, so `EmailVinny` omits it from the spread type.
+
+---
+
 ## 2026-12-22 - Ask Vinny rate limit
 
 ### What

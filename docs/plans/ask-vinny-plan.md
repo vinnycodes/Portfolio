@@ -1,6 +1,6 @@
 # Ask Vinny: plan
 
-**Status:** In progress: steps 1–4 done (the Firewall rule is set in the dashboard)
+**Status:** Done: steps 1–6 (CultureTest answer to come)
 **Date:** 2026-12-21
 
 Ask Vinny is the floating chat button and the footer FAQ, which already

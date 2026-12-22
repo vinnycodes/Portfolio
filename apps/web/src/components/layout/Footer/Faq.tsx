@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 
 import { AnswerText } from '@/components/ask/AnswerText';
 import { useConversation } from '@/components/ask/AskProvider';
+import { EmailVinny } from '@/components/ask/EmailVinny';
 import { SuggestedQuestions } from '@/components/ask/SuggestedQuestions';
 import { Reveal } from '@/components/ui/Reveal';
 import { RevealText } from '@/components/ui/RevealText';
@@ -19,6 +20,8 @@ import styles from './Faq.module.scss';
  * A suggested question goes away once asked (the design keeps them all).
  * The FAQ ends the page, so a new answer would land off screen: the log
  * keeps room for one, and scrolls it into view when that isn't enough.
+ * Under the box, {@link EmailVinny} says answers are written by AI and
+ * offers an email instead (not in the design).
  * The block reveals when it scrolls into view (design: #faq .si/.rv).
  */
 export function Faq({ content }: { content: FaqContent }) {
@@ -99,6 +102,12 @@ export function Faq({ content }: { content: FaqContent }) {
             Ask
           </button>
         </form>
+        <EmailVinny
+          content={content}
+          log={conversation.log}
+          data-reveal-block="4"
+          className="prtfo-meta mt-2.5 px-1"
+        />
         <SuggestedQuestions
           questions={conversation.suggestions}
           onAsk={ask}

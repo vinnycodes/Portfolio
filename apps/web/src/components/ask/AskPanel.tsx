@@ -8,11 +8,13 @@ import type { FaqContent } from '@/types/content';
 import styles from './AskPanel.module.scss';
 import type { Conversation } from './AskProvider';
 import { AnswerText } from './AnswerText';
+import { EmailVinny } from './EmailVinny';
 import { SuggestedQuestions } from './SuggestedQuestions';
 
 /**
  * The chat window (design: #ask): a greeting, the conversation, suggested
- * questions and a text box. It doesn't block the page behind it.
+ * questions, a text box, and the AI note with "Email Vinny" ({@link
+ * EmailVinny}, not in the design). It doesn't block the page behind it.
  *
  * @param id - For the button's `aria-controls`.
  * @param onClose - Escape or the × button.
@@ -124,6 +126,11 @@ export function AskPanel({
           Ask
         </button>
       </form>
+      <EmailVinny
+        content={content}
+        log={log}
+        className="prtfo-meta -mt-1.5 px-4 pb-3"
+      />
     </div>
   );
 }
