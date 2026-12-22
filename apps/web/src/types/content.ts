@@ -430,7 +430,7 @@ export interface LabContent {
 
 /** The illustrations for Meltwater's highlights. */
 export type HighlightScene =
-  'cache-first' | 'monorepo' | 'connected' | 'standards';
+  'cache-first' | 'monorepo' | 'connected' | 'standards' | 'summit';
 
 /** One piece of a project's work, with a case study of its own. */
 export interface HighlightContent extends ReviewableContent, HasCaseStudy {

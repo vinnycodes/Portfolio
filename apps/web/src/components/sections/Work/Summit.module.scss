@@ -1,0 +1,143 @@
+// The Meltwater Summit scene's motion (HighlightArt.tsx, SummitScene):
+// three climbers reach the peak, its flag unfurls, each city's flag turns
+// to the shared colour and the ticket goes from early bird to regular, on
+// a 7s stepped loop. Per-element keyframes on SVG children can't be
+// utilities (ADR 008). With reduced motion it rests on the last frame.
+
+@use 'scss' as *;
+
+@layer components {
+  .early {
+    opacity: 0;
+  }
+
+  @include motion-enabled {
+    .climber,
+    .summitFlag,
+    .shared,
+    .early,
+    .regular {
+      animation: 7s infinite;
+    }
+
+    .climber {
+      animation-timing-function: steps(10);
+    }
+
+    .fromLeft {
+      animation-name: climb-left;
+    }
+
+    .fromRight {
+      animation-name: climb-right;
+    }
+
+    .fromFront {
+      animation-name: climb-front;
+      animation-timing-function: steps(7);
+    }
+
+    .summitFlag {
+      transform-box: fill-box;
+      transform-origin: left;
+      animation-name: unfurl;
+      animation-timing-function: steps(4);
+    }
+
+    .shared {
+      animation-name: share;
+      animation-timing-function: steps(1);
+    }
+
+    .early {
+      animation-name: early;
+      animation-timing-function: steps(1);
+    }
+
+    .regular {
+      animation-name: regular;
+      animation-timing-function: steps(1);
+    }
+  }
+
+  @keyframes climb-left {
+    0%,
+    6% {
+      transform: translate(-30px, 30px);
+    }
+
+    46%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes climb-right {
+    0%,
+    6% {
+      transform: translate(30px, 30px);
+    }
+
+    46%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes climb-front {
+    0%,
+    18% {
+      transform: translateY(21px);
+    }
+
+    46%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes unfurl {
+    0%,
+    50% {
+      transform: scaleX(0);
+    }
+
+    58%,
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes share {
+    0% {
+      opacity: 0;
+    }
+
+    62%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes early {
+    0% {
+      opacity: 1;
+    }
+
+    72%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes regular {
+    0% {
+      opacity: 0;
+    }
+
+    72%,
+    100% {
+      opacity: 1;
+    }
+  }
+}

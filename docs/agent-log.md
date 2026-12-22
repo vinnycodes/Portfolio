@@ -4,6 +4,39 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - Meltwater Summit gets its own scene
+
+### What
+
+- New `summit` pixel scene in `Work/HighlightArt.tsx`, converted from
+  the redesign's preview: three climbers reach one peak, its flag
+  unfurls, New York, Asia and London's flags turn to the shared colour,
+  and the ticket goes from early bird to regular, on a 7s stepped loop.
+  Its motion is in `Work/Summit.module.scss`; with reduced motion it
+  rests on the last frame.
+- The FS Project Illustration select gains "summit" (`3b9e2cf`, pushed
+  to Prismic). A release sets Meltwater Summit to it.
+- An unknown scene now falls back to cache-first instead of breaking the
+  page, so a Prismic value can arrive before the code that draws it.
+
+### Pitfalls
+
+- Deploy this code before publishing the release; the fallback only
+  helps builds that already have it.
+
+---
+
+## 2026-12-22 - Ask Vinny sends résumé requests to email
+
+### What
+
+- A visitor asking Ask Vinny for the résumé or CV (again) is told Vinny
+  is happy to send it and pointed to the "Email Vinny" button. A rule in
+  `api/ask/route.ts`; no résumé is hosted or linked anywhere, by choice
+  (it carries a phone number).
+
+---
+
 ## 2026-12-22 - Empty list pages 404
 
 ### What
