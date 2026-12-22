@@ -1,4 +1,5 @@
 import { Section } from '@/components/layout/Section';
+import { MockWindow } from '@/components/ui/MockWindow';
 import { RichText } from '@/components/ui/RichText';
 import type { ConceptContent, SideProjectContent } from '@/types/content';
 
@@ -29,17 +30,9 @@ export function Concept({ content, sideProjects }: ConceptProps) {
         </b>
         <RichText paragraphs={content.intro} />
       </div>
-      <div className={styles.window}>
-        <div className={styles.chrome}>
-          <i />
-          <i />
-          <i />
-          <span className="ml-2 text-caption text-text-muted">
-            {content.name}, concept demo
-          </span>
-        </div>
+      <MockWindow url={`${content.name}, concept demo`}>
         <StevensNotes />
-      </div>
+      </MockWindow>
       <p className="mt-5 text-caption text-text-muted">{content.disclaimer}</p>
       <dl className={styles.plan}>
         {content.plan.map((row) => (

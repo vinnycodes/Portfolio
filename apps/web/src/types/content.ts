@@ -19,7 +19,7 @@ export interface ImageContent {
 }
 
 export interface NavigationItem extends LinkContent {
-  id: 'home' | 'work' | 'play' | 'about' | 'contact';
+  id: 'home' | 'brief' | 'work' | 'role' | 'play' | 'about' | 'contact';
   shortcut?: string;
 }
 
@@ -28,6 +28,8 @@ export interface BrandContent {
   prefix: string;
   /** Gradient-highlighted part, e.g. "Builds". */
   accent: string;
+  /** Muted words after the cursor, e.g. "for FlightStory"; hidden on small screens. */
+  suffix?: string;
   /** Decorative emoji before the wordmark (hidden from assistive tech). */
   emoji: string;
 }

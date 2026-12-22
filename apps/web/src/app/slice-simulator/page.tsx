@@ -9,7 +9,12 @@ import type { Metadata } from 'next';
 import { SectionBlock } from '@/components/case-study/CaseStudy';
 import { Faq } from '@/components/layout/Footer/Faq';
 import { About } from '@/components/sections/About';
-import { Hero } from '@/components/sections/Hero';
+import { Brief } from '@/components/sections/Brief';
+import { Concept } from '@/components/sections/Concept';
+import { Culture } from '@/components/sections/Culture';
+import { FlightHero } from '@/components/sections/FlightHero';
+import { Role } from '@/components/sections/Role';
+import { Why } from '@/components/sections/Why';
 import { Work } from '@/components/sections/Work';
 import { getSimulatedContent } from '@/data/portfolio';
 import { toSections } from '@/data/prismic';
@@ -46,6 +51,7 @@ export default async function SliceSimulatorPage({
     PAGE_SLICES.has(slice.slice_type)
   ) as Content.FlightstoryDocument['data']['slices'];
   const content = await getSimulatedContent(page);
+  const fs = content.flightStory;
 
   return (
     <SliceSimulator background="var(--color-canvas)">
@@ -53,28 +59,38 @@ export default async function SliceSimulatorPage({
         switch (slice.slice_type) {
           case 'fs_hero':
             return (
-              <Hero
+              <FlightHero
                 key={slice.id}
+                hero={fs.hero}
                 profile={content.profile}
                 site={content.site}
-                visitors={[]}
               />
             );
+          case 'fs_why':
+            return <Why key={slice.id} content={fs.why} />;
+          case 'fs_brief':
+            return <Brief key={slice.id} content={fs.brief} />;
           case 'fs_work':
             return (
               <Work
                 key={slice.id}
                 copy={content.work}
                 projects={content.projects}
+                highlights={fs.highlights}
               />
             );
-          // Drawn once their FlightStory components exist.
-          case 'fs_why':
-          case 'fs_brief':
           case 'fs_role':
+            return <Role key={slice.id} content={fs.role} />;
           case 'fs_culture':
+            return <Culture key={slice.id} content={fs.culture} />;
           case 'fs_concept':
-            return null;
+            return (
+              <Concept
+                key={slice.id}
+                content={fs.concept}
+                sideProjects={content.sideProjects}
+              />
+            );
           case 'about':
             return (
               <About

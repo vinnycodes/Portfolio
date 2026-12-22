@@ -1,0 +1,31 @@
+// MockWindow — the window's frame, shadow and dotted bar (design: .mwin,
+// .lh). Text is utilities in the component.
+
+@use 'scss' as *;
+
+@layer components {
+  .window {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-surface-solid);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: 1rem;
+    box-shadow: 0 30px 70px -36px rgb(124 92 255 / 55%);
+  }
+
+  .bar {
+    display: flex;
+    gap: space(1.5);
+    align-items: center;
+    padding: space(2.5) space(3.5);
+    border-bottom: var(--border-thin) solid var(--color-border);
+
+    i {
+      flex: none;
+      width: 0.625rem;
+      height: 0.625rem;
+      background: var(--color-border-strong);
+      border-radius: 50%;
+    }
+  }
+}

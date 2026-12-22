@@ -54,6 +54,11 @@ export function Header({ site }: { site: SiteSettings }) {
             <span className={styles.accent}>{brand.accent}</span>
           </span>
           <span className={styles.cursor} aria-hidden="true" />
+          {brand.suffix ? (
+            <span className="ml-0.5 text-ui font-normal tracking-normal whitespace-nowrap text-text-muted max-layout:hidden">
+              {brand.suffix}
+            </span>
+          ) : null}
         </Link>
 
         <HeaderNav items={navItems} shortcuts={site.navigation} />

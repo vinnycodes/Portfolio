@@ -1,30 +1,32 @@
 import { About } from '@/components/sections/About';
+import { Brief } from '@/components/sections/Brief';
 import { Concept } from '@/components/sections/Concept';
 import { Culture } from '@/components/sections/Culture';
-import { Hero } from '@/components/sections/Hero';
+import { FlightHero } from '@/components/sections/FlightHero';
 import { Role } from '@/components/sections/Role';
 import { Why } from '@/components/sections/Why';
 import { Work } from '@/components/sections/Work';
 import { getPortfolioContent } from '@/data/portfolio';
-import { getRecentVisitors } from '@/data/visitors';
 
 /**
- * The FlightStory page: hero, why FlightStory, work with Meltwater's
+ * The FlightStory page: hero, why FlightStory, the Monday brief, work with Meltwater's
  * highlights, the role line by line, culture questions, the StevensNotes
  * concept with side projects, then the story. Title and description are
  * the site's own (app/layout.tsx).
  */
 export default async function HomeRoute() {
-  const [content, visitors] = await Promise.all([
-    getPortfolioContent(),
-    getRecentVisitors(),
-  ]);
+  const content = await getPortfolioContent();
   const { flightStory } = content;
 
   return (
     <>
-      <Hero profile={content.profile} site={content.site} visitors={visitors} />
+      <FlightHero
+        hero={flightStory.hero}
+        profile={content.profile}
+        site={content.site}
+      />
       <Why content={flightStory.why} />
+      <Brief content={flightStory.brief} />
       <Work
         copy={content.work}
         projects={content.projects}

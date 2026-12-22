@@ -1,0 +1,267 @@
+// FlightHero — what utilities can't say cleanly (ADR 008): the full-bleed
+// stage sized from one unit (--z), the staggered headline lines, and the
+// four cards (design: .hero, .stage4, .fc, .f1–.f4). Each card is placed,
+// tilted and colored by its target, floats on a loop, straightens on
+// hover, and drifts with the pointer (--px, --py) and scroll (--sc) at its
+// own depth (--k, --sp). Type sizes are utilities in the components.
+
+@use 'scss' as *;
+
+@layer components {
+  .hero {
+    --z: min(13.4vw, 20.5svh, 15rem);
+
+    position: relative;
+    overflow-x: clip;
+
+    @include below($breakpoint-layout) {
+      --z: min(15.4vw, 20svh);
+    }
+  }
+
+  .stage {
+    position: relative;
+    padding: calc(var(--z) * 0.2) 6vw 0;
+
+    @include below($breakpoint-layout) {
+      padding: space(6.5) 5vw 10vw;
+    }
+  }
+
+  .title {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .kicker {
+    display: block;
+    margin: 0 0 0.1em 0.16em;
+    color: var(--color-text-muted);
+    opacity: 0.75;
+  }
+
+  // A headline word; faint while particles draw it (data-atoms).
+  .atom {
+    display: inline-block;
+    transition: opacity 0.9s;
+
+    .title[data-atoms] & {
+      opacity: 0.3;
+    }
+  }
+
+  // The last word takes clicks through the title's pointer-events: none.
+  .word {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: opacity 0.3s;
+
+    &:focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 4px;
+    }
+  }
+
+  .line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .indent {
+    margin-left: 2.5em;
+
+    @include below($breakpoint-layout) {
+      margin-left: 1.7em;
+    }
+  }
+
+  .last {
+    margin-left: 0.95em;
+
+    @include below($breakpoint-layout) {
+      margin-left: 0.2em;
+    }
+  }
+
+  .card {
+    position: absolute;
+    z-index: 1;
+    width: calc(var(--z) * 1.36);
+    aspect-ratio: 1;
+    color: var(--color-white);
+    text-decoration: none;
+    transform: translate3d(
+      calc(var(--px, 0) * var(--k) * 1px),
+      calc(var(--py, 0) * var(--k) * 1px),
+      0
+    );
+    will-change: transform;
+
+    > span {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 7%;
+      overflow: hidden;
+      rotate: var(--r);
+      background: var(--c);
+      transition:
+        rotate 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        scale 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: float var(--d) ease-in-out infinite alternate;
+    }
+
+    &:is(:hover, :focus-visible) > span {
+      scale: 1.08;
+      rotate: 0deg;
+    }
+
+    &:focus-visible {
+      outline: 0;
+
+      > span {
+        outline: 3px solid var(--color-text);
+        outline-offset: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 0 calc(var(--sc, 0) * var(--sp) * 1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none;
+
+      > span {
+        animation: none;
+      }
+    }
+
+    @include below($breakpoint-layout) {
+      width: 25vw;
+    }
+
+    &[data-target='about'] {
+      --c: var(--color-ink);
+      --r: 5deg;
+      --k: 22;
+      --d: 5.5s;
+      --sp: 0.16;
+
+      top: calc(var(--z) * 0.22);
+      right: 5vw;
+
+      .label {
+        color: var(--color-amber);
+      }
+
+      @include below($breakpoint-layout) {
+        top: space(3);
+        right: 4vw;
+      }
+    }
+
+    &[data-target='brief'] {
+      --c: var(--color-fs-violet);
+      --r: -10deg;
+      --k: -16;
+      --d: 6.5s;
+      --sp: -0.22;
+
+      top: calc(var(--z) * 1.5);
+      left: -3vw;
+
+      .label:nth-child(even) {
+        margin-left: 14%;
+      }
+
+      @include below($breakpoint-layout) {
+        top: calc(var(--z) * 2.35);
+      }
+    }
+
+    &[data-target='work'] {
+      --c: #ff3d7f;
+      --r: -5deg;
+      --k: 12;
+      --d: 4.8s;
+      --sp: 0.12;
+
+      top: calc(var(--z) * 1.02);
+      left: 42vw;
+
+      @include below($breakpoint-layout) {
+        left: 29vw;
+      }
+    }
+
+    &[data-target='play'] {
+      --c: var(--color-fs-orange);
+      --r: 0deg;
+      --k: -24;
+      --d: 6s;
+      --sp: -0.34;
+
+      top: calc(var(--z) * 2.02);
+      right: 14vw;
+      color: var(--color-ink);
+
+      .label {
+        margin-top: auto;
+      }
+
+      @include below($breakpoint-layout) {
+        top: calc(var(--z) * 2.5);
+        right: 3vw;
+      }
+    }
+  }
+
+  :root[data-theme='dark'] .card[data-target='about'] {
+    --c: #2b2937;
+  }
+
+  // The pixel scene inside the work and next cards.
+  .art {
+    display: block;
+    width: 100%;
+    margin: auto 0;
+
+    svg {
+      width: 100%;
+      max-height: none;
+      border-radius: 0;
+    }
+  }
+
+  .below {
+    position: relative;
+    z-index: 16;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: space(12);
+    align-items: start;
+    max-width: 70rem;
+    padding: calc(var(--z) * 0.36) space(6) space(14);
+    margin: 0 auto;
+
+    @include below($breakpoint-layout) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: space(3.5);
+      padding-top: space(8);
+    }
+  }
+
+  @keyframes float {
+    from {
+      translate: 0 -9px;
+    }
+
+    to {
+      translate: 6px 11px;
+    }
+  }
+}

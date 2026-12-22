@@ -4,6 +4,39 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - FlightStory Brief and Hero
+
+### What
+
+- The Monday brief: pick one of three sample briefs and step from
+  Steven's bullet points to first questions, a wireframe, named parts, a
+  live page whose form reports to payments, CRM, email and the warehouse,
+  then a week of results with a keep-or-drop call. It plays itself up to
+  the live page once in view, until the visitor takes over. The sample
+  data stays in code.
+- `FlightHero` replaces the hero on this page: the headline as giant
+  staggered type with a last word that changes on click, four cards that
+  float, drift with the pointer and scroll, and jump to sections, then the
+  intro, two calls to action and the location. The original `Hero` stays
+  for its stories.
+- The headline's words start as particles: `startParticles` gained a words
+  mode instead of a second engine, so the atoms and the home hero's orb share
+  one field that streams to the right edge on scroll.
+- The nav follows the design (Home, Brief, Work, Role, Next, Story) and the
+  logo reads "for FlightStory" on wide screens.
+- `MockWindow` is the shared browser frame for the brief and StevensNotes.
+- The slice simulator draws every FlightStory section.
+
+### Learnings
+
+- The hero sizes everything from one unit, `--z`, so the type and cards
+  scale together.
+
+### Pitfalls
+
+- Tailwind's `before:` utilities give the element a `::before` box, which
+  becomes a grid item; the brief's part names are real elements instead.
+
 ## 2026-12-21 - FlightStory Sections
 
 ### What
@@ -34,8 +67,7 @@ Running log of decisions, learnings, and pitfalls encountered during development
   still owns that node until the wall unmounts.
 - Global `h3` styles set the serif; headings meant to be sans need
   `font-sans`.
-- Still to come: the Monday brief demo, the hero redesign, and case-study
-  pages for the highlights under `/work/[slug]`.
+- Still to come: case-study pages for the highlights under `/work/[slug]`.
 
 ## 2026-12-21 - FlightStory Loader
 

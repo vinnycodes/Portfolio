@@ -10,10 +10,25 @@
  * covers them. With reduced motion the orb is a still picture that scrolls
  * away with the hero, redrawn only when something about it changes.
  *
+ * With `words` (design: the FlightStory hero's atoms), `anchor` is a
+ * heading and the particles start as its `[data-atom]` words instead of
+ * an orb: more of them, mostly in the text color, with the extras leaving
+ * as the field forms. The heading gets `data-atoms` while its words are
+ * made of particles (style the real words faint then), and `data-slow`,
+ * with the extras dropped, if the device can't keep up. A `particles:word`
+ * event on a word element ({@link ParticleWordEvent}) moves that word's
+ * particles into new text before it changes. Under reduced motion nothing
+ * is drawn in this mode and the words stay as they are.
+ *
  * @returns A cleanup function that stops the loop and removes the canvases.
  */
-export function startParticles(aura: HTMLElement): (() => void) | undefined {
+export function startParticles(
+  anchor: HTMLElement,
+  { words = false }: { words?: boolean } = {}
+): (() => void) | undefined {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (words && still) return undefined;
+  const aura = anchor;
 
   function canvas(z: number) {
     const c = document.createElement('canvas');
@@ -75,7 +90,34 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
     sprG.push(sprite(64, 0.5, rgb));
   }
 
+  /** A solid dot in the current text color, for particles in words. */
+  let ink = document.createElement('canvas');
+  let inkColor = '';
+  function updateInk() {
+    const c = getComputedStyle(document.documentElement)
+      .getPropertyValue('--color-text')
+      .trim();
+    if (c === inkColor) return;
+    inkColor = c;
+    ink = document.createElement('canvas');
+    ink.width = ink.height = 16;
+    const x = ink.getContext('2d');
+    if (!x) return;
+    x.fillStyle = c;
+    x.beginPath();
+    x.arc(8, 8, 7.5, 0, 6.283);
+    x.fill();
+  }
+
   interface Particle {
+    /** Words mode: leaves as the field forms. */
+    extra: boolean;
+    /** Words mode: drawn in a brand color while part of a word. */
+    hue: boolean;
+    /** Words mode: place in a word (page coordinates) and dot size there. */
+    wx: number;
+    wy: number;
+    sz: number;
     u: number;
     st: number;
     k: number;
@@ -109,7 +151,7 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
   let hvs = 0;
   let rects: Rect[] = [];
   let rectsAt = 0;
-  const P: Particle[] = [];
+  let P: Particle[] = [];
   let W = 0;
   let H = 0;
   let D = 1;
@@ -123,6 +165,97 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
   let raf = 0;
   /** What the still picture was last drawn for. */
   let drawnFor = '';
+  let sLast = scrollY;
+  /** Words mode: whether the device fell behind, and its frame time. */
+  let slow = false;
+  let frameAvg = 16;
+  let prevFrame = 0;
+  /** Words mode: each word element's first particle and count. */
+  let ranges = new Map<Element, [number, number]>();
+
+  /** `n` evenly spread points inside `text` set where `el` is. */
+  function fillWord(text: string, el: Element, n: number) {
+    const cs = getComputedStyle(anchor);
+    const r = el.getBoundingClientRect();
+    const c = document.createElement('canvas');
+    const x = c.getContext('2d', { willReadFrequently: true });
+    if (!x) return { p: [] as number[][], s: 2 };
+    const font = `800 ${cs.fontSize} ${cs.fontFamily}`;
+    x.font = font;
+    const m = x.measureText(text);
+    const w = Math.ceil(m.width) + 4;
+    const h = Math.ceil(r.height);
+    c.width = w;
+    c.height = h;
+    x.font = font;
+    const a = m.fontBoundingBoxAscent;
+    x.fillText(text, 0, (h - (a + m.fontBoundingBoxDescent)) / 2 + a);
+    const data = x.getImageData(0, 0, w, h).data;
+    const inked = (px: number, py: number) => {
+      px |= 0;
+      py |= 0;
+      return (
+        px >= 0 &&
+        py >= 0 &&
+        px < w &&
+        py < h &&
+        data[(py * w + px) * 4 + 3] > 120
+      );
+    };
+    let area = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 120) area++;
+    if (!area) return { p: [], s: 2 };
+    const step = Math.sqrt(area / n);
+    const pts: number[][] = [];
+    for (let py = step / 2, row = 0; py < h; py += step * 0.92, row++)
+      for (let px = (row % 2) * (step / 2); px < w; px += step)
+        if (inked(px, py)) pts.push([px, py]);
+    for (let i = pts.length - 1; i > 0; i--) {
+      const k = (Math.random() * (i + 1)) | 0;
+      [pts[i], pts[k]] = [pts[k], pts[i]];
+    }
+    const base = pts.length;
+    while (pts.length < n && base) pts.push(pts[(Math.random() * base) | 0]);
+    pts.length = Math.min(n, pts.length);
+    return {
+      p: pts.map(([px, py]) => [px + r.left + scrollX, py + r.top + scrollY]),
+      s: step * 0.6,
+    };
+  }
+
+  function place(el: Element, text: string) {
+    const range = ranges.get(el);
+    if (!range) return;
+    const f = fillWord(text, el, range[1]);
+    f.p.forEach(([px, py], i) => {
+      const q = P[range[0] + i];
+      if (q) {
+        q.wx = px;
+        q.wy = py;
+        q.sz = f.s;
+      }
+    });
+  }
+
+  /** Shares the particles between the words by length, then places them. */
+  function setType() {
+    const els = Array.from(anchor.querySelectorAll('[data-atom]'));
+    const len = (el: Element) => el.textContent?.length ?? 0;
+    const total = els.reduce((sum, el) => sum + len(el), 0) || 1;
+    let from = 0;
+    ranges = new Map(
+      els.map((el, i) => {
+        const n =
+          i === els.length - 1
+            ? P.length - from
+            : Math.round((P.length * len(el)) / total);
+        const range: [number, number] = [from, n];
+        from += n;
+        return [el, range];
+      })
+    );
+    els.forEach((el) => place(el, el.textContent ?? ''));
+  }
 
   const ease = (x: number) => x * x * (3 - 2 * x);
 
@@ -139,14 +272,21 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
     bx = ar.left + ar.width / 2;
     by = ar.top + scrollY + ar.height / 2;
     R0 = ar.width * 0.4;
+    if (words && P.length) setType();
   }
 
   layout();
-  const count = W < 820 ? 1100 : 2100;
+  const keep = W < 820 ? 1100 : 2100;
+  const count = words ? (W < 820 ? 2600 : 5600) : keep;
   for (let i = 0; i < count; i++) {
     const a = Math.random() * 6.2832;
     const u = (a / 6.2832 + 200 / 360) % 1;
     P.push({
+      extra: i >= keep,
+      hue: Math.random() < 0.07,
+      wx: 0,
+      wy: 0,
+      sz: 2,
       u: Math.random(),
       st: i % 2,
       k: Math.random(),
@@ -168,6 +308,22 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
       z: 0.6 + Math.random() * 0.8,
     });
   }
+
+  if (words) {
+    // Shuffled, so the particles that stay for the field come from every word.
+    for (let i = P.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      [P[i], P[j]] = [P[j], P[i]];
+    }
+    setType();
+    void document.fonts?.ready.then(layout);
+  }
+
+  function onWord(event: Event) {
+    const { detail } = event as ParticleWordEvent;
+    if (event.target instanceof Element) place(event.target, detail);
+  }
+  anchor.addEventListener('particles:word', onWord);
 
   function visibleRects(selector: string) {
     return Array.from(document.querySelectorAll(selector))
@@ -246,7 +402,24 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
       }
     }
 
-    const op: GlobalCompositeOperation = dark ? 'lighter' : 'source-over';
+    if (words) {
+      // A device that can't keep up keeps only the field's particles.
+      if (prevFrame && now - prevFrame < 400)
+        frameAvg += (now - prevFrame - frameAvg) * 0.02;
+      prevFrame = now;
+      if (!slow && t > 5 && frameAvg > 60) {
+        slow = true;
+        P = P.filter((q) => !q.extra);
+        anchor.toggleAttribute('data-slow', true);
+      }
+      anchor.toggleAttribute('data-atoms', !slow && sy < H * 0.12 && t > 1.5);
+      updateInk();
+    }
+    const dsy = sy - sLast;
+    sLast = sy;
+
+    const op: GlobalCompositeOperation =
+      dark && (!words || e > 0.5) ? 'lighter' : 'source-over';
     for (const x of [xb, xf]) {
       x.setTransform(D, 0, 0, D, 0, 0);
       x.clearRect(0, 0, W, H);
@@ -254,8 +427,10 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
     }
 
     for (const q of P) {
-      const tx0 = cx + Math.cos(q.a) * q.r * R;
-      const ty0 = cy + Math.sin(q.a) * q.r * R;
+      if (words && q.extra && e > 0.97) continue;
+      if (words) q.y -= dsy * (1 - e);
+      const tx0 = words ? q.wx : cx + Math.cos(q.a) * q.r * R;
+      const ty0 = words ? q.wy - sy : cy + Math.sin(q.a) * q.r * R;
       const bw = (mob ? W * 0.3 : W * 0.23) * (1 + 0.55 * hvs);
       const hz = q.f ? 1 : -1;
       const hxx =
@@ -269,7 +444,7 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
         Math.sin(t * 0.22 * q.z + q.ph) * 26 * (1 + hvs);
       let tx = tx0 + (hxx - tx0) * e;
       let ty = ty0 + (hyy - ty0) * e;
-      let depth = e > 0.5 ? hz : q.f ? 1 : -1;
+      let depth = e > 0.5 ? hz : q.f || words ? 1 : -1;
       if (!still && q.away > t) {
         tx = q.ax + Math.sin(t * 3 + q.ph) * 3;
         ty = q.ay + Math.cos(t * 2.6 + q.ph) * 3;
@@ -281,8 +456,10 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
         q.y = ty;
       } else {
         const go = t > q.d * 0.9;
-        const ex = Math.cos(t * 0.5 + q.ph) * 3.5;
-        const ey = Math.sin(t * 0.43 + q.ph * 1.3) * 3.5;
+        // Words hold still enough to read, then loosen into the field.
+        const jitter = words ? 0.9 + 2.6 * e : 3.5;
+        const ex = Math.cos(t * (words ? 1.1 : 0.5) + q.ph) * jitter;
+        const ey = Math.sin(t * (words ? 0.9 : 0.43) + q.ph * 1.3) * jitter;
         if (go) {
           const k2 = Math.min(1, (t - q.d * 0.9) / 1.6);
           const ks = 0.05 * (1 - e) * k2;
@@ -352,6 +529,27 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
       const x = depth > 0 ? xf : xb;
       const al = depth > 0 ? 0.55 : 0.85;
       const sz = q.s * (depth > 0 ? 1.25 : 1) * (1 + 0.35 * hvs * e);
+      if (words) {
+        // In a word: an ink (or brand-colored) dot sized to fill the letter.
+        const inWord = Math.max(0, 1 - e * 1.7);
+        if (inWord > 0) {
+          const z = q.sz * (q.hue ? 1.7 : 1);
+          x.globalAlpha = inWord * o;
+          x.drawImage(q.hue ? sprS[q.b] : ink, q.x - z, q.y - z, z * 2, z * 2);
+        }
+        // In the field: a brand-colored dot; the extras fade out.
+        if (e > 0 && !(q.extra && e > 0.9)) {
+          x.globalAlpha = al * o * Math.min(1, e * 1.5) * (q.extra ? 1 - e : 1);
+          x.drawImage(
+            sprS[q.b],
+            q.x - sz * 1.2,
+            q.y - sz * 1.2,
+            sz * 2.4,
+            sz * 2.4
+          );
+        }
+        continue;
+      }
       x.globalAlpha = al * o;
       x.drawImage(
         sprS[q.b],
@@ -398,6 +596,8 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
 
   return () => {
     cancelAnimationFrame(raf);
+    anchor.removeEventListener('particles:word', onWord);
+    anchor.removeAttribute('data-atoms');
     removeEventListener('pointermove', onPointerMove);
     document.removeEventListener('pointerleave', onPointerLeave);
     removeEventListener('resize', layout);
@@ -406,3 +606,9 @@ export function startParticles(aura: HTMLElement): (() => void) | undefined {
     cf.remove();
   };
 }
+
+/**
+ * Sent on a `[data-atom]` word to move its particles into new text (the
+ * detail) before the word itself changes.
+ */
+export type ParticleWordEvent = CustomEvent<string>;

@@ -8,7 +8,12 @@ import type { FaqContent, SiteSettings } from '@/types/content';
 export const SITE: SiteSettings = {
   status: 'verified',
   name: 'Vinny Nyamu',
-  brand: { prefix: 'Vinny', accent: 'Builds', emoji: '🧑🏿‍💻' },
+  brand: {
+    prefix: 'Vinny',
+    accent: 'Builds',
+    emoji: '🧑🏿‍💻',
+    suffix: 'for FlightStory',
+  },
   title: 'Vinny Nyamu · Portfolio',
   description:
     'Selected work, experiments, and the ideas shaping what comes next.',
@@ -18,9 +23,11 @@ export const SITE: SiteSettings = {
   email: 'vincenyamu@gmail.com',
   navigation: [
     { id: 'home', label: 'Home', href: '#home', shortcut: 'h' },
+    { id: 'brief', label: 'Brief', href: '#brief', shortcut: 'b' },
     { id: 'work', label: 'Work', href: '#work', shortcut: 'w' },
-    { id: 'play', label: 'Play', href: '#play', shortcut: 'p' },
-    { id: 'about', label: 'About', href: '#about', shortcut: 'a' },
+    { id: 'role', label: 'Role', href: '#role', shortcut: 'r' },
+    { id: 'play', label: 'Next', href: '#play', shortcut: 'p' },
+    { id: 'about', label: 'Story', href: '#about', shortcut: 'a' },
     { id: 'contact', label: 'Contact', href: '#contact', shortcut: 'c' },
   ],
   contactHeadline: {

@@ -1,8 +1,7 @@
 // StevensNotes concept — what utilities can't say cleanly (ADR 008): the
-// mock browser window and the dark StevensNotes screen inside it (design:
-// .mwin.snbox, .snk), whose children are styled from here because they
-// are many and stateful (busy spinner, staggered answer, pen underline,
-// the dial's spin). Type sizes and weights are utilities in the components.
+// dark StevensNotes screen inside the mock window (design: .snbox .snk),
+// whose children are styled from here because they are many and stateful
+// (busy spinner, staggered answer, pen underline, the dial's spin). Type sizes and weights are utilities in the components.
 
 @use 'scss' as *;
 
@@ -13,30 +12,6 @@ $grey: #a6a6a6;
 $line: #333;
 
 @layer components {
-  .window {
-    position: relative;
-    overflow: hidden;
-    background: var(--color-surface-solid);
-    border: var(--border-thin) solid var(--color-border);
-    border-radius: 1rem;
-    box-shadow: 0 30px 70px -36px rgb(124 92 255 / 55%);
-  }
-
-  .chrome {
-    display: flex;
-    gap: space(1.5);
-    align-items: center;
-    padding: space(2.5) space(3.5);
-    border-bottom: var(--border-thin) solid var(--color-border);
-
-    i {
-      width: 0.625rem;
-      height: 0.625rem;
-      background: var(--color-border-strong);
-      border-radius: 50%;
-    }
-  }
-
   .screen {
     display: flex;
     flex-direction: column;
