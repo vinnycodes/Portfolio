@@ -4,6 +4,33 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - "Show me StevensNotes" in the chats
+
+### What
+
+- Once StevensNotes comes up in the latest question or answer, both chats
+  lead their suggestions with "Show me StevensNotes". It doesn't ask
+  anything: it takes the visitor to the Monday brief, jumps to the Ship
+  step (where StevensNotes runs live) and scrolls the window into view.
+  The chat window closes so it doesn't cover the demo.
+- It travels as a window event (`lib/show-stevens-notes.ts`): the chats
+  send it, `MondayBrief` and `AskChat` listen, so neither needs to know
+  how the other works.
+
+### Learnings
+
+- Going to the brief's own Ship step, rather than opening the full-screen
+  StevensNotes overlay, keeps the visitor on the page and shows the demo
+  in the context it was built for.
+
+### Pitfalls
+
+- The footer FAQ marks a question as "asked here" so it can scroll to the
+  answer. The chip adds no answer, so it must not set that mark, or the
+  next question asked in the chat window would pull the page to the FAQ.
+
+---
+
 ## 2026-12-22 - The FAQ flight covers only what's on screen
 
 ### What

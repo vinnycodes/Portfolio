@@ -7,6 +7,7 @@ import { ExpandIcon } from '@/components/ui/Icon';
 import { MockWindow } from '@/components/ui/MockWindow';
 import { cn } from '@/lib/cn';
 import { STEVENS_NOTES_HREF } from '@/lib/routes';
+import { onShowStevensNotes } from '@/lib/show-stevens-notes';
 
 import {
   answeredSystems,
@@ -40,6 +41,9 @@ const SYSTEM_MS = 380;
  * On Ship a button in the address bar opens StevensNotes on a page of its
  * own, over this one like a case study ({@link STEVENS_NOTES_HREF}). Not
  * in the design; added so the live demo can be tried at full size.
+ *
+ * The chats' "Show me StevensNotes" brings it here too: it jumps to Ship
+ * and scrolls the window into view ({@link onShowStevensNotes}).
  */
 export function MondayBrief() {
   const [step, setStep] = useState(0);
@@ -130,6 +134,22 @@ export function MondayBrief() {
       clearTimeout(timer);
     };
   }, []);
+
+  // "Show me StevensNotes" from a chat: straight to Ship, in view.
+  useEffect(
+    () =>
+      onShowStevensNotes(() => {
+        auto.current = false;
+        goOnItsOwn(SHIP);
+        windowRef.current?.scrollIntoView({
+          block: 'center',
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+        });
+      }),
+    []
+  );
 
   useEffect(() => clearTimers, []);
 

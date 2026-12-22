@@ -10,6 +10,7 @@ import { SuggestedQuestions } from '@/components/ask/SuggestedQuestions';
 import { Reveal } from '@/components/ui/Reveal';
 import { RevealText } from '@/components/ui/RevealText';
 import { cn } from '@/lib/cn';
+import { SHOW_STEVENS_NOTES } from '@/lib/show-stevens-notes';
 import type { FaqContent } from '@/types/content';
 
 import styles from './Faq.module.scss';
@@ -70,7 +71,8 @@ export function Faq({ content }: { content: FaqContent }) {
 
   function ask(question: string) {
     if (!question.trim() || conversation.busy) return;
-    askedHere.current = true;
+    // "Show me StevensNotes" adds no answer, so there'd be nothing to scroll to.
+    askedHere.current = question !== SHOW_STEVENS_NOTES;
     conversation.ask(question);
     setDraft('');
   }

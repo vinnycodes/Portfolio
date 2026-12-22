@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { SparkIcon } from '@/components/ui/Icon';
+import { onShowStevensNotes } from '@/lib/show-stevens-notes';
 import { cn } from '@/lib/cn';
 import type { FaqContent } from '@/types/content';
 
@@ -38,6 +39,9 @@ export function AskChat({ content }: { content: FaqContent }) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const blobRef = useRef<HTMLDivElement>(null);
+
+  // Out of the way of the Monday brief when "Show me StevensNotes" goes there.
+  useEffect(() => onShowStevensNotes(() => setOpen(false)), []);
 
   useEffect(() => {
     const faq = document.getElementById('faq');

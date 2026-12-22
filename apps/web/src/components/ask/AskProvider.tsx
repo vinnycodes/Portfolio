@@ -3,6 +3,7 @@
 import { createContext, use, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
+import { SHOW_STEVENS_NOTES, showStevensNotes } from '@/lib/show-stevens-notes';
 import type { FaqContent } from '@/types/content';
 
 import { splitNext } from './split-next';
@@ -57,7 +58,9 @@ const AskContext = createContext<Conversation | null>(null);
  * streams into the log. The model ends each answer with up to three
  * follow-ups drawn from what was just asked, which lead the suggestions,
  * so they move with the conversation. If the route fails, the answer is
- * the fallback line.
+ * the fallback line. When StevensNotes comes up, "Show me StevensNotes"
+ * leads the suggestions; it goes to the Monday brief's Ship step instead
+ * of asking ({@link showStevensNotes}).
  *
  * @see app/api/ask/route.ts
  */
@@ -67,9 +70,16 @@ function useAskConversation(content: FaqContent): Conversation {
   const controller = useRef<AbortController>(null);
   const asked = new Set(log.map(({ question }) => question.toLowerCase()));
   const starters = content.entries.map(({ question }) => question);
+  // Once StevensNotes comes up, offer to show it before anything else.
+  const latest = log.findLast(({ pending }) => !pending);
+  const show = /stevens ?notes/i.test(
+    `${latest?.question ?? ''} ${latest?.answer ?? ''}`
+  )
+    ? [SHOW_STEVENS_NOTES]
+    : [];
   const suggestions = [
     ...new Set(
-      [...followUps, ...starters].filter(
+      [...show, ...followUps, ...starters].filter(
         (question) => !asked.has(question.toLowerCase())
       )
     ),
@@ -134,6 +144,7 @@ function useAskConversation(content: FaqContent): Conversation {
     ask(raw) {
       const question = raw.trim();
       if (!question || busy) return;
+      if (question === SHOW_STEVENS_NOTES) return showStevensNotes();
       const id = log.length;
       const match = content.entries.find(
         (entry) => entry.question.toLowerCase() === question.toLowerCase()
