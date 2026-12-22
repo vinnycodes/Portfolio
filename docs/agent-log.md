@@ -4,6 +4,17 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - Prismic Model Follows the Page
+
+**What:** The Prismic model now mirrors the page. Home is a page type made of Hero, Work, Play, About and FAQ slices; Work and Play link to Project and Side project pages with content relationships, in the order listed, and Play picks the featured side project and links the Current reads, Current notes and Current inspiration pages. Read and Note are page types of their own. Globals holds only the contact button's text; the other settings and the FAQ chat's fixed lines are back in code (`data/site.ts`). `/slice-simulator` draws edited slices with the site's own components for the Page Builder's live previews.
+
+**Learnings:** Model the page the editor sees, section by section, not the data types behind it. Content relationships give ordering for free, and page types get live previews.
+
+**Pitfalls:**
+
+- Destructuring `slice.primary` before a `switch` on `slice_type` loses TypeScript's narrowing; read `slice.primary` inside each case.
+- Regenerating models from a script overwrites a slice's `imageUrl`; keep the screenshot links (restore them from git) when a slice itself doesn't change.
+
 ## 2026-12-21 - Content From Prismic
 
 **What:** The site reads its content from the Prismic repository `u9hlwc49`. The models live in `apps/web/customtypes/` and `src/slices/` and are pushed with the `prismic` CLI. `data/prismic.ts` maps documents to `types/content.ts`, so components never see Prismic's fields. A type with no published documents still shows the mock. Drafts preview through `api/preview`, and publishing clears the `prismic` cache tag through `api/revalidate`. FAQ answers stay out of Prismic because the AI FAQ will answer them.

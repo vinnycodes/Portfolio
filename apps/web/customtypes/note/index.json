@@ -1,0 +1,47 @@
+{
+  "id": "note",
+  "status": true,
+  "label": "Note",
+  "repeatable": true,
+  "format": "page",
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "URL slug"
+        }
+      },
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Title",
+          "placeholder": ""
+        }
+      },
+      "body": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Body",
+          "multi": "paragraph,heading3,strong,em,hyperlink,list-item,o-list-item"
+        }
+      },
+      "link": {
+        "type": "Link",
+        "config": {
+          "label": "Link or source",
+          "select": "web",
+          "allowTargetBlank": true
+        }
+      },
+      "image": {
+        "type": "Image",
+        "config": {
+          "label": "Image",
+          "constraint": {},
+          "thumbnails": []
+        }
+      }
+    }
+  }
+}

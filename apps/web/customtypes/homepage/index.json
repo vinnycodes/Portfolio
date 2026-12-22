@@ -5,195 +5,28 @@
   "repeatable": false,
   "format": "page",
   "json": {
-    "Hero": {
-      "headline_before": {
-        "type": "Text",
+    "Main": {
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
         "config": {
-          "label": "Headline start",
-          "placeholder": "I’m Vinny Nyamu, a"
-        }
-      },
-      "headline_words": {
-        "type": "Group",
-        "config": {
-          "label": "Headline words (cycle on click)",
-          "repeat": true,
-          "fields": {
-            "word": {
-              "type": "Text",
-              "config": {
-                "label": "Word",
-                "placeholder": ""
-              }
-            }
-          }
-        }
-      },
-      "headline_after": {
-        "type": "Text",
-        "config": {
-          "label": "Headline end",
-          "placeholder": ""
-        }
-      },
-      "introduction": {
-        "type": "Text",
-        "config": {
-          "label": "Introduction",
-          "placeholder": ""
-        }
-      }
-    },
-    "Work": {
-      "work_title": {
-        "type": "Text",
-        "config": {
-          "label": "Title",
-          "placeholder": "Work"
-        }
-      },
-      "work_intro": {
-        "type": "Text",
-        "config": {
-          "label": "Intro",
-          "placeholder": ""
-        }
-      }
-    },
-    "Play": {
-      "play_title": {
-        "type": "Text",
-        "config": {
-          "label": "Title",
-          "placeholder": "Play"
-        }
-      },
-      "play_intro": {
-        "type": "Text",
-        "config": {
-          "label": "Intro",
-          "placeholder": ""
-        }
-      },
-      "featured_title": {
-        "type": "Text",
-        "config": {
-          "label": "Featured project title",
-          "placeholder": ""
-        }
-      },
-      "featured_state": {
-        "type": "Text",
-        "config": {
-          "label": "Featured project status",
-          "placeholder": "Ongoing"
-        }
-      },
-      "featured_prompt": {
-        "type": "Text",
-        "config": {
-          "label": "Featured project prompt",
-          "placeholder": ""
-        }
-      },
-      "featured_scene": {
-        "type": "Select",
-        "config": {
-          "label": "Featured project illustration",
-          "options": ["peer-to-peer", "retrieval", "pipeline"],
-          "default_value": "pipeline"
-        }
-      },
-      "featured_notes": {
-        "type": "Group",
-        "config": {
-          "label": "Featured project notes",
-          "repeat": true,
-          "fields": {
-            "label": {
-              "type": "Text",
-              "config": {
-                "label": "Label",
-                "placeholder": ""
-              }
+          "choices": {
+            "hero": {
+              "type": "SharedSlice"
             },
-            "note": {
-              "type": "Text",
-              "config": {
-                "label": "Note",
-                "placeholder": ""
-              }
+            "work": {
+              "type": "SharedSlice"
+            },
+            "play": {
+              "type": "SharedSlice"
+            },
+            "about": {
+              "type": "SharedSlice"
+            },
+            "faq": {
+              "type": "SharedSlice"
             }
           }
-        }
-      }
-    },
-    "About": {
-      "about_title": {
-        "type": "Text",
-        "config": {
-          "label": "Title",
-          "placeholder": "Story"
-        }
-      },
-      "about_intro": {
-        "type": "Text",
-        "config": {
-          "label": "Lead line",
-          "placeholder": ""
-        }
-      },
-      "story": {
-        "type": "StructuredText",
-        "config": {
-          "label": "Story",
-          "placeholder": "",
-          "multi": "paragraph"
-        }
-      },
-      "portrait": {
-        "type": "Image",
-        "config": {
-          "label": "Portrait",
-          "constraint": {},
-          "thumbnails": []
-        }
-      }
-    },
-    "FAQ": {
-      "faq_eyebrow": {
-        "type": "Text",
-        "config": {
-          "label": "Eyebrow",
-          "placeholder": "Infinite FAQ"
-        }
-      },
-      "faq_title": {
-        "type": "Text",
-        "config": {
-          "label": "Title",
-          "placeholder": ""
-        }
-      },
-      "faq_intro": {
-        "type": "Text",
-        "config": {
-          "label": "Intro",
-          "placeholder": ""
-        }
-      },
-      "faq_greeting": {
-        "type": "Text",
-        "config": {
-          "label": "Chat greeting",
-          "placeholder": ""
-        }
-      },
-      "faq_fallback": {
-        "type": "Text",
-        "config": {
-          "label": "Reply when there is no answer",
-          "placeholder": ""
         }
       }
     }

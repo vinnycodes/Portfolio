@@ -125,86 +125,31 @@ export function toSections(
   });
 }
 
+/** Linked documents by id, for resolving content relationships. */
+export type Linked = ReadonlyMap<string, prismic.PrismicDocument>;
+
 /**
- * Site settings from Globals. Navigation stays in code (its ids are the
- * page's sections) and comes from `site` with anything left empty.
+ * The document a content relationship points to, if it is published and
+ * of type `T`; an unpublished or deleted link resolves to nothing.
  */
-export function toSite(
-  { data }: Content.GlobalsDocument,
-  site: PortfolioContent['site']
-): PortfolioContent['site'] {
-  return {
-    ...site,
-    ...verified,
-    name: text(data.name),
-    brand: {
-      prefix: text(data.brand_prefix),
-      accent: text(data.brand_accent),
-      emoji: text(data.brand_emoji),
-    },
-    title: text(data.site_title),
-    description: text(data.site_description),
-    location: text(data.location),
-    timeZone: data.time_zone || site.timeZone,
-    email: text(data.email),
-    contactHeadline:
-      headline(data.contact_before, data.contact_words, data.contact_after) ??
-      site.contactHeadline,
-    socialLinks: list(data.social_links).flatMap((row) => {
-      const href = url(row.link);
-      const platform = row.platform === 'GitHub' ? 'github' : 'linkedin';
-      return href
-        ? [{ label: row.platform, platform, href, external: true }]
-        : [];
-    }),
-  };
+function follow<T extends prismic.PrismicDocument>(
+  field: prismic.ContentRelationshipField | undefined,
+  linked: Linked,
+  type: T['type']
+): T | undefined {
+  if (!field || !prismic.isFilled.contentRelationship(field)) return undefined;
+  const doc = linked.get(field.id);
+  return doc?.type === type ? (doc as T) : undefined;
 }
 
-/** The parts of the page the Home document fills. */
-export type HomeContent = Pick<
-  PortfolioContent,
-  'profile' | 'work' | 'play' | 'about' | 'featuredSideProject'
-> & { faq: Omit<PortfolioContent['faq'], 'entries'> };
-
-/** The Home document; an empty headline keeps `profile`'s. */
-export function toHome(
-  { data }: Content.HomepageDocument,
-  profile: PortfolioContent['profile']
-): HomeContent {
-  return {
-    profile: {
-      ...verified,
-      headline:
-        headline(
-          data.headline_before,
-          data.headline_words,
-          data.headline_after
-        ) ?? profile.headline,
-      introduction: text(data.introduction),
-      story: paragraphs(data.story),
-      portrait: image(data.portrait),
-    },
-    work: { title: text(data.work_title), intro: optional(data.work_intro) },
-    play: { title: text(data.play_title), intro: optional(data.play_intro) },
-    about: { title: text(data.about_title), intro: optional(data.about_intro) },
-    featuredSideProject: {
-      title: text(data.featured_title),
-      state: text(data.featured_state),
-      prompt: text(data.featured_prompt),
-      scene: (data.featured_scene ?? 'pipeline') as PixelScene,
-      notes: list(data.featured_notes).map((row) => ({
-        label: text(row.label),
-        note: text(row.note),
-      })),
-    },
-    faq: {
-      eyebrow: text(data.faq_eyebrow),
-      title: text(data.faq_title),
-      intro: text(data.faq_intro),
-      greeting: text(data.faq_greeting),
-      fallback: text(data.faq_fallback),
-    },
-  };
+/** The documents a column of relationships points to, in the order listed. */
+function followAll<T extends prismic.PrismicDocument, K extends string>(
+  rows: readonly Record<K, prismic.ContentRelationshipField>[] | undefined,
+  key: K,
+  linked: Linked,
+  type: T['type']
+): T[] {
+  return list(rows).flatMap((row) => follow<T>(row[key], linked, type) ?? []);
 }
 
 /** A project, opening as a case study, an external link or an archive. */
@@ -253,10 +198,27 @@ export function toSideProject({
   };
 }
 
-export function toBook({
+/** The side project picked as featured, as Play's wide card with notes. */
+export function toFeatured({
+  data,
+}: Content.SideProjectDocument): PortfolioContent['featuredSideProject'] {
+  return {
+    title: text(data.title),
+    state: text(data.state),
+    prompt: text(data.prompt),
+    scene: (data.scene ?? 'pipeline') as PixelScene,
+    notes: list(data.notes).map((row) => ({
+      label: text(row.label),
+      note: text(row.note),
+    })),
+  };
+}
+
+/** A book, with notes or only a link to read more. */
+export function toRead({
   uid,
   data,
-}: Content.BookDocument): PortfolioContent['reading'][number] {
+}: Content.ReadDocument): PortfolioContent['reading'][number] {
   return {
     ...verified,
     slug: uid,
@@ -270,29 +232,154 @@ export function toBook({
   };
 }
 
-export function toTimelineEntry({
-  data,
-}: Content.TimelineEntryDocument): PortfolioContent['experience'][number] {
-  const { title, subtitle, period } = data;
-  return {
-    ...verified,
-    title: text(title),
-    subtitle: text(subtitle),
-    period: text(period),
-  };
-}
-
+/** Current inspiration's groups of links, dropping rows without a URL. */
 export function toInspiration({
   data,
-}: Content.InspirationGroupDocument): PortfolioContent['inspiration'][number] {
-  return {
+}: Content.CurrentInspirationDocument): PortfolioContent['inspiration'] {
+  return list(data.groups).map((group) => ({
     ...verified,
-    heading: text(data.heading),
-    items: list(data.links).flatMap((row) => {
+    heading: text(group.heading),
+    items: list(group.links).flatMap((row) => {
       const href = url(row.link);
       return href
         ? [{ label: text(row.label) || href, href, external: true }]
         : [];
     }),
-  };
+  }));
+}
+
+/** What the Home document's slices fill; each slice is optional. */
+export type HomeContent = Partial<
+  Pick<
+    PortfolioContent,
+    | 'profile'
+    | 'work'
+    | 'projects'
+    | 'play'
+    | 'sideProjects'
+    | 'featuredSideProject'
+    | 'reading'
+    | 'inspiration'
+    | 'about'
+    | 'experience'
+    | 'awards'
+  > & { faq: Pick<PortfolioContent['faq'], 'eyebrow' | 'title' | 'intro'> }
+>;
+
+const timeline = (
+  rows: readonly Row<'title' | 'subtitle' | 'period'>[]
+): PortfolioContent['experience'] =>
+  list(rows).map((row) => ({
+    ...verified,
+    title: text(row.title),
+    subtitle: text(row.subtitle),
+    period: text(row.period),
+  }));
+
+/**
+ * The Home document's slices as the page's sections. Linked documents
+ * come from `linked`; a section whose slice is missing is left out, and
+ * the hero's headline falls back to `profile`'s when it has no words.
+ */
+export function toHome(
+  { data }: Content.HomepageDocument,
+  linked: Linked,
+  profile: PortfolioContent['profile']
+): HomeContent {
+  const home: HomeContent = {};
+  let hero: Partial<PortfolioContent['profile']> = {};
+  let about: Partial<PortfolioContent['profile']> = {};
+
+  for (const slice of list(data.slices)) {
+    switch (slice.slice_type) {
+      case 'hero':
+        hero = {
+          headline:
+            headline(
+              slice.primary.headline_before,
+              slice.primary.headline_words,
+              slice.primary.headline_after
+            ) ?? profile.headline,
+          introduction: text(slice.primary.introduction),
+        };
+        break;
+      case 'work':
+        home.work = {
+          title: text(slice.primary.title),
+          intro: optional(slice.primary.intro),
+        };
+        home.projects = followAll<Content.ProjectDocument, 'project'>(
+          slice.primary.projects,
+          'project',
+          linked,
+          'project'
+        ).map(toProject);
+        break;
+      case 'play': {
+        home.play = {
+          title: text(slice.primary.title),
+          intro: optional(slice.primary.intro),
+        };
+        home.sideProjects = followAll<
+          Content.SideProjectDocument,
+          'side_project'
+        >(
+          slice.primary.side_projects,
+          'side_project',
+          linked,
+          'side_project'
+        ).map(toSideProject);
+        const featured = follow<Content.SideProjectDocument>(
+          slice.primary.featured,
+          linked,
+          'side_project'
+        );
+        if (featured) home.featuredSideProject = toFeatured(featured);
+        const reads = follow<Content.CurrentReadsDocument>(
+          slice.primary.reads,
+          linked,
+          'current_reads'
+        );
+        if (reads) {
+          home.reading = followAll<Content.ReadDocument, 'read'>(
+            reads.data.reads,
+            'read',
+            linked,
+            'read'
+          ).map(toRead);
+        }
+        const inspiration = follow<Content.CurrentInspirationDocument>(
+          slice.primary.inspiration,
+          linked,
+          'current_inspiration'
+        );
+        if (inspiration) home.inspiration = toInspiration(inspiration);
+        break;
+      }
+      case 'about':
+        home.about = {
+          title: text(slice.primary.title),
+          intro: optional(slice.primary.intro),
+        };
+        about = {
+          story: paragraphs(slice.primary.story),
+          portrait: image(slice.primary.portrait),
+        };
+        home.experience = timeline(slice.primary.experience);
+        home.awards = timeline(slice.primary.awards);
+        break;
+      case 'faq':
+        home.faq = {
+          eyebrow: text(slice.primary.eyebrow),
+          title: text(slice.primary.title),
+          intro: text(slice.primary.description),
+        };
+        break;
+    }
+  }
+
+  if (Object.keys(hero).length || Object.keys(about).length) {
+    home.profile = { ...profile, ...verified, ...hero, ...about };
+  }
+  return home;
 }

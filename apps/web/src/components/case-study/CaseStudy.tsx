@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ComponentProps } from 'react';
 
 import { PixelArt } from '@/components/sections/Play/PixelArt';
 import { ProjectShot, focal } from '@/components/sections/Work/ProjectShot';
@@ -93,6 +93,28 @@ function SectionBody({ section }: { section: CaseStudySection }) {
     );
   }
   return <Gallery images={section.images} />;
+}
+
+/**
+ * One case-study section: its heading over its body. The slice simulator
+ * (app/slice-simulator) draws Prismic's case-study slices with it too.
+ */
+export function SectionBlock({
+  section,
+  as: Subheading = 'h3',
+  ...props
+}: ComponentProps<'section'> & {
+  section: CaseStudySection;
+  as?: 'h2' | 'h3';
+}) {
+  return (
+    <section {...props}>
+      <Subheading className="mt-9 mb-2 font-sans text-caption font-semibold tracking-[0.08em] text-text-muted uppercase">
+        {section.heading}
+      </Subheading>
+      <SectionBody section={section} />
+    </section>
+  );
 }
 
 /** Screenshot grid; the first spans both columns (design: .cxr). */
@@ -198,12 +220,12 @@ export function CaseStudy({
       </header>
 
       {study.sections.map((section, i) => (
-        <section key={section.heading} {...rise(i + 3)}>
-          <Subheading className="mt-9 mb-2 font-sans text-caption font-semibold tracking-[0.08em] text-text-muted uppercase">
-            {section.heading}
-          </Subheading>
-          <SectionBody section={section} />
-        </section>
+        <SectionBlock
+          key={section.heading}
+          section={section}
+          as={Subheading}
+          {...rise(i + 3)}
+        />
       ))}
 
       {study.books ? (

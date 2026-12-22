@@ -1,23 +1,13 @@
 import * as prismic from '@prismicio/client';
+import type { Content } from '@prismicio/client';
 import { cache } from 'react';
 
 import { createClient } from '@/lib/prismic';
 import type { PortfolioContent } from '@/types/content';
 
 import { mockPortfolioContent as mock } from './mock/portfolio';
-import {
-  toBook,
-  toHome,
-  toInspiration,
-  toProject,
-  toSideProject,
-  toSite,
-  toTimelineEntry,
-} from './prismic';
-
-/** A list from Prismic, or the mock's until that type has documents. */
-const orMock = <T>(items: T[], fallback: readonly T[]) =>
-  items.length > 0 ? items : fallback;
+import { type HomeContent, type Linked, toHome } from './prismic';
+import { FAQ_CHAT, SITE } from './site';
 
 /** A singleton, or undefined until it is created and published. */
 async function single<T>(request: Promise<T>): Promise<T | undefined> {
@@ -29,51 +19,66 @@ async function single<T>(request: Promise<T>): Promise<T | undefined> {
   }
 }
 
+/** Every type the Home slices link to, so relationships resolve locally. */
+const LINKED_TYPES = [
+  'project',
+  'side_project',
+  'read',
+  'current_reads',
+  'current_inspiration',
+] as const;
+
+/** Published documents the Home slices can link to, by id. */
+const getLinked = cache(async (): Promise<Linked> => {
+  const docs = await createClient().dangerouslyGetAll({
+    filters: [prismic.filter.any('document.type', [...LINKED_TYPES])],
+  });
+  return new Map(docs.map((doc) => [doc.id, doc]));
+});
+
+/** Sections from Prismic over the mock, with the settings kept in code. */
+function assemble(home: HomeContent, contactLabel?: string): PortfolioContent {
+  const { faq, ...sections } = home;
+  return {
+    ...mock,
+    ...sections,
+    site: { ...SITE, contactLabel: contactLabel || SITE.contactLabel },
+    faq: { ...mock.faq, ...FAQ_CHAT, ...faq },
+  };
+}
+
 /**
- * All the site's content, from Prismic. Until a type has published
- * documents its part comes from the mock, so content can be filled in a
- * piece at a time. FAQ answers stay in the mock until the AI FAQ replaces
- * them.
+ * All the site's content. The Home document's slices give each section,
+ * following their links to projects, side projects, reads and
+ * inspiration; Globals gives the contact button's text. Settings and the
+ * FAQ chat's fixed lines are in code (data/site.ts). Until a section is
+ * filled in Prismic it shows the mock, and FAQ answers stay in the mock
+ * until the AI FAQ replaces them.
  *
  * @see {@link ./prismic.ts} for how documents become these shapes.
  */
 export const getPortfolioContent = cache(
   async (): Promise<PortfolioContent> => {
     const client = createClient();
-    const [
-      globals,
-      home,
-      projects,
-      sideProjects,
-      books,
-      timeline,
-      inspiration,
-    ] = await Promise.all([
+    const [globals, home, linked] = await Promise.all([
       single(client.getSingle('globals')),
       single(client.getSingle('homepage')),
-      client.getAllByType('project'),
-      client.getAllByType('side_project'),
-      client.getAllByType('book'),
-      client.getAllByType('timeline_entry'),
-      client.getAllByType('inspiration_group'),
+      getLinked(),
     ]);
-    const homeContent = home && toHome(home, mock.profile);
-    const kind = (k: string) => timeline.filter((doc) => doc.data.kind === k);
-
-    return {
-      ...mock,
-      ...homeContent,
-      site: globals ? toSite(globals, mock.site) : mock.site,
-      faq: { ...mock.faq, ...homeContent?.faq },
-      projects: orMock(projects.map(toProject), mock.projects),
-      sideProjects: orMock(sideProjects.map(toSideProject), mock.sideProjects),
-      reading: orMock(books.map(toBook), mock.reading),
-      experience: orMock(
-        kind('Experience').map(toTimelineEntry),
-        mock.experience
-      ),
-      awards: orMock(kind('Award').map(toTimelineEntry), mock.awards),
-      inspiration: orMock(inspiration.map(toInspiration), mock.inspiration),
-    };
+    return assemble(
+      home ? toHome(home, linked, mock.profile) : {},
+      globals?.data.contact_label ?? undefined
+    );
   }
 );
+
+/**
+ * Content for slices being edited in Prismic's Page Builder, which sends
+ * them to app/slice-simulator before they are saved.
+ */
+export async function getSimulatedContent(
+  slices: Content.HomepageDocument['data']['slices']
+): Promise<PortfolioContent> {
+  const home = { data: { slices } } as Content.HomepageDocument;
+  return assemble(toHome(home, await getLinked(), mock.profile));
+}

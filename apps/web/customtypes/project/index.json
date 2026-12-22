@@ -3,7 +3,7 @@
   "status": true,
   "label": "Project",
   "repeatable": true,
-  "format": "custom",
+  "format": "page",
   "json": {
     "Main": {
       "uid": {
@@ -37,7 +37,11 @@
         "type": "Select",
         "config": {
           "label": "Opens as",
-          "options": ["Case study", "External link", "Archived"],
+          "options": [
+            "Case study",
+            "External link",
+            "Archived"
+          ],
           "default_value": "Case study"
         }
       },
@@ -118,7 +122,11 @@
               "type": "Select",
               "config": {
                 "label": "Focal point",
-                "options": ["center", "top", "bottom"],
+                "options": [
+                  "center",
+                  "top",
+                  "bottom"
+                ],
                 "default_value": "center"
               }
             }

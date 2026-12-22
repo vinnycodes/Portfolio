@@ -1,0 +1,92 @@
+{
+  "id": "play",
+  "type": "SharedSlice",
+  "name": "Play",
+  "description": "Side projects, the featured one, and the reads, notes and inspiration cards",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "Play"
+          }
+        },
+        "intro": {
+          "type": "Text",
+          "config": {
+            "label": "Intro",
+            "placeholder": ""
+          }
+        },
+        "featured": {
+          "type": "Link",
+          "config": {
+            "label": "Featured side project",
+            "select": "document",
+            "customtypes": [
+              "side_project"
+            ]
+          }
+        },
+        "side_projects": {
+          "type": "Group",
+          "config": {
+            "label": "Side projects",
+            "repeat": true,
+            "fields": {
+              "side_project": {
+                "type": "Link",
+                "config": {
+                  "label": "Side project",
+                  "select": "document",
+                  "customtypes": [
+                    "side_project"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "reads": {
+          "type": "Link",
+          "config": {
+            "label": "Current reads",
+            "select": "document",
+            "customtypes": [
+              "current_reads"
+            ]
+          }
+        },
+        "notes": {
+          "type": "Link",
+          "config": {
+            "label": "Current notes",
+            "select": "document",
+            "customtypes": [
+              "current_notes"
+            ]
+          }
+        },
+        "inspiration": {
+          "type": "Link",
+          "config": {
+            "label": "Current inspiration",
+            "select": "document",
+            "customtypes": [
+              "current_inspiration"
+            ]
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

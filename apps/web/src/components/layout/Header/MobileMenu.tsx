@@ -61,6 +61,7 @@ export function MobileMenu({
         <div className="mt-2 flex items-start gap-3 border-t border-text/12 p-2 pt-4">
           <ContactMenu
             inline
+            label={site.contactLabel}
             email={site.email}
             socialLinks={site.socialLinks}
           />

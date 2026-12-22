@@ -11,6 +11,8 @@ import type { SocialLink } from '@/types/content';
 import styles from './ContactMenu.module.scss';
 
 interface ContactMenuProps {
+  /** The button's text. */
+  label: string;
   email: string;
   socialLinks: readonly SocialLink[];
   /** Opens in place instead of as a dropdown, for use inside a menu. */
@@ -18,11 +20,12 @@ interface ContactMenuProps {
 }
 
 /**
- * "Let's work together" button revealing copy-email and social links.
+ * Contact button ("Let's work together") revealing copy-email and social links.
  * Escape (returning focus to the button) or an outside click closes it;
  * `inline`, the menu around it handles both.
  */
 export function ContactMenu({
+  label,
   email,
   socialLinks,
   inline = false,
@@ -79,7 +82,7 @@ export function ContactMenu({
         onClick={() => setOpen(!open)}
         className={cn(inline && 'h-11 w-full')}
       >
-        Let’s work together
+        {label}
       </Button>
 
       <div

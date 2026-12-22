@@ -1,0 +1,56 @@
+{
+  "id": "hero",
+  "type": "SharedSlice",
+  "name": "Hero",
+  "description": "The headline and introduction at the top of the page",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "headline_before": {
+          "type": "Text",
+          "config": {
+            "label": "Headline start",
+            "placeholder": "I’m Vinny Nyamu, a"
+          }
+        },
+        "headline_words": {
+          "type": "Group",
+          "config": {
+            "label": "Headline words (cycle on click)",
+            "repeat": true,
+            "fields": {
+              "word": {
+                "type": "Text",
+                "config": {
+                  "label": "Word",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "headline_after": {
+          "type": "Text",
+          "config": {
+            "label": "Headline end",
+            "placeholder": ""
+          }
+        },
+        "introduction": {
+          "type": "Text",
+          "config": {
+            "label": "Introduction",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

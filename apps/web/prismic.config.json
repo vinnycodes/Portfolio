@@ -4,6 +4,10 @@
     { "type": "homepage", "path": "/" },
     { "type": "project", "path": "/work/:uid" },
     { "type": "side_project", "path": "/work/:uid" },
-    { "type": "book", "path": "/reading/:uid" }
+    { "type": "current_reads", "path": "/reading" },
+    { "type": "read", "path": "/reading/:uid" },
+    { "type": "current_notes", "path": "/notes" },
+    { "type": "note", "path": "/notes/:uid" },
+    { "type": "current_inspiration", "path": "/inspiration" }
   ]
 }

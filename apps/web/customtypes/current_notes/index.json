@@ -1,0 +1,44 @@
+{
+  "id": "current_notes",
+  "status": true,
+  "label": "Current notes",
+  "repeatable": false,
+  "format": "page",
+  "json": {
+    "Main": {
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Title",
+          "placeholder": "Current notes"
+        }
+      },
+      "intro": {
+        "type": "Text",
+        "config": {
+          "label": "Intro",
+          "placeholder": ""
+        }
+      },
+      "notes": {
+        "type": "Group",
+        "config": {
+          "label": "Notes",
+          "repeat": true,
+          "fields": {
+            "note": {
+              "type": "Link",
+              "config": {
+                "label": "Note",
+                "select": "document",
+                "customtypes": [
+                  "note"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

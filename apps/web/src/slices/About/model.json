@@ -1,0 +1,109 @@
+{
+  "id": "about",
+  "type": "SharedSlice",
+  "name": "About",
+  "description": "Story, portrait, experience and awards",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": "Story"
+          }
+        },
+        "intro": {
+          "type": "Text",
+          "config": {
+            "label": "Lead line",
+            "placeholder": ""
+          }
+        },
+        "story": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Story",
+            "placeholder": "",
+            "multi": "paragraph"
+          }
+        },
+        "portrait": {
+          "type": "Image",
+          "config": {
+            "label": "Portrait",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "experience": {
+          "type": "Group",
+          "config": {
+            "label": "Experience (most recent first)",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": "Company or award"
+                }
+              },
+              "subtitle": {
+                "type": "Text",
+                "config": {
+                  "label": "Subtitle",
+                  "placeholder": "Role or organization"
+                }
+              },
+              "period": {
+                "type": "Text",
+                "config": {
+                  "label": "Period",
+                  "placeholder": "2024 – now"
+                }
+              }
+            }
+          }
+        },
+        "awards": {
+          "type": "Group",
+          "config": {
+            "label": "Awards",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": "Company or award"
+                }
+              },
+              "subtitle": {
+                "type": "Text",
+                "config": {
+                  "label": "Subtitle",
+                  "placeholder": "Role or organization"
+                }
+              },
+              "period": {
+                "type": "Text",
+                "config": {
+                  "label": "Period",
+                  "placeholder": "2024 – now"
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

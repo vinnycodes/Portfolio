@@ -1,0 +1,65 @@
+{
+  "id": "current_inspiration",
+  "status": true,
+  "label": "Current inspiration",
+  "repeatable": false,
+  "format": "page",
+  "json": {
+    "Main": {
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Title",
+          "placeholder": "Current inspiration"
+        }
+      },
+      "intro": {
+        "type": "Text",
+        "config": {
+          "label": "Intro",
+          "placeholder": ""
+        }
+      },
+      "groups": {
+        "type": "Group",
+        "config": {
+          "label": "Groups",
+          "repeat": true,
+          "fields": {
+            "heading": {
+              "type": "Text",
+              "config": {
+                "label": "Heading",
+                "placeholder": "Developers I follow"
+              }
+            },
+            "links": {
+              "type": "Group",
+              "config": {
+                "label": "Links",
+                "repeat": true,
+                "fields": {
+                  "label": {
+                    "type": "Text",
+                    "config": {
+                      "label": "Label",
+                      "placeholder": ""
+                    }
+                  },
+                  "link": {
+                    "type": "Link",
+                    "config": {
+                      "label": "Link",
+                      "select": "web",
+                      "allowTargetBlank": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

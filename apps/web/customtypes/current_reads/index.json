@@ -1,0 +1,44 @@
+{
+  "id": "current_reads",
+  "status": true,
+  "label": "Current reads",
+  "repeatable": false,
+  "format": "page",
+  "json": {
+    "Main": {
+      "title": {
+        "type": "Text",
+        "config": {
+          "label": "Title",
+          "placeholder": "Current reads"
+        }
+      },
+      "intro": {
+        "type": "Text",
+        "config": {
+          "label": "Intro",
+          "placeholder": ""
+        }
+      },
+      "reads": {
+        "type": "Group",
+        "config": {
+          "label": "Reads",
+          "repeat": true,
+          "fields": {
+            "read": {
+              "type": "Link",
+              "config": {
+                "label": "Read",
+                "select": "document",
+                "customtypes": [
+                  "read"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

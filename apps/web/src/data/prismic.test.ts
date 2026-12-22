@@ -2,13 +2,7 @@ import type { Content } from '@prismicio/client';
 import { describe, expect, it } from 'vitest';
 
 import { mockPortfolioContent as mock } from './mock/portfolio';
-import {
-  toHome,
-  toInspiration,
-  toProject,
-  toSections,
-  toSite,
-} from './prismic';
+import { toHome, toInspiration, toProject, toSections } from './prismic';
 
 /** A document with only the fields a mapper reads. */
 const doc = <T>(fields: object) => fields as T;
@@ -137,107 +131,127 @@ describe('toProject', () => {
   });
 });
 
-describe('toSite', () => {
-  it('keeps navigation and an empty headline from the fallback', () => {
-    const site = toSite(
-      doc<Content.GlobalsDocument>({
-        data: {
-          name: 'Vinny',
-          site_title: null,
-          site_description: null,
-          brand_prefix: 'Vinny',
-          brand_accent: 'Builds',
-          brand_emoji: null,
-          location: null,
-          time_zone: null,
-          email: null,
-          contact_before: 'Let’s',
-          contact_words: [{ word: null }],
-          contact_after: null,
-          social_links: [
-            { platform: 'GitHub', link: webLink('https://github.com/x') },
-            { platform: 'LinkedIn', link: emptyLink },
-          ],
-        },
-      }),
-      mock.site
-    );
-
-    expect(site.navigation).toBe(mock.site.navigation);
-    expect(site.contactHeadline).toBe(mock.site.contactHeadline);
-    expect(site.timeZone).toBe(mock.site.timeZone);
-    expect(site.socialLinks).toEqual([
-      {
-        label: 'GitHub',
-        platform: 'github',
-        href: 'https://github.com/x',
-        external: true,
-      },
-    ]);
-  });
+const relation = (id: string, type: string) => ({
+  link_type: 'Document',
+  id,
+  type,
+  tags: [],
+  lang: 'en-us',
+  isBroken: false,
+});
+const project = (id: string, uid: string) => ({
+  id,
+  uid,
+  type: 'project',
+  data: {
+    title: uid,
+    tagline: null,
+    summary: null,
+    meta: [],
+    images: [],
+    link: emptyLink,
+    transition: 'circle',
+    slices: [],
+    presentation: 'Case study',
+  },
 });
 
 describe('toHome', () => {
-  it('cycles the headline words and splits the story', () => {
-    const home = toHome(
-      doc<Content.HomepageDocument>({
-        data: {
-          headline_before: 'I’m a',
-          headline_words: [
-            { word: 'builder' },
-            { word: ' ' },
-            { word: 'coder' },
-          ],
-          headline_after: null,
-          introduction: 'Hi',
-          story: [
-            { type: 'paragraph', text: 'One', spans: [] },
-            { type: 'paragraph', text: 'Two', spans: [] },
-          ],
-          portrait: {},
-          work_title: 'Work',
-          work_intro: null,
-          play_title: 'Play',
-          play_intro: null,
-          about_title: 'Story',
-          about_intro: null,
-          featured_title: null,
-          featured_state: null,
-          featured_prompt: null,
-          featured_scene: 'pipeline',
-          featured_notes: [],
-          faq_eyebrow: null,
-          faq_title: null,
-          faq_intro: null,
-          faq_greeting: null,
-          faq_fallback: null,
-        },
-      }),
+  const slice = (slice_type: string, primary: object) => ({
+    slice_type,
+    primary,
+  });
+  const home = (slices: object[], linked: object[] = []) =>
+    toHome(
+      doc<Content.HomepageDocument>({ data: { slices } }),
+      new Map(linked.map((d) => [(d as { id: string }).id, d])) as never,
       mock.profile
     );
 
-    expect(home.profile.headline.words).toEqual(['builder', ' ', 'coder']);
-    expect(home.profile.story).toEqual(['One', 'Two']);
-    expect(home.profile.portrait).toBeUndefined();
-    expect(home.work).toEqual({ title: 'Work', intro: undefined });
+  it('lists linked projects in the order of the Work slice', () => {
+    const content = home(
+      [
+        slice('work', {
+          title: 'Work',
+          intro: null,
+          projects: [
+            { project: relation('b', 'project') },
+            { project: relation('missing', 'project') },
+            { project: relation('a', 'project') },
+          ],
+        }),
+      ],
+      [project('a', 'first'), project('b', 'second')]
+    );
+
+    expect(content.work).toEqual({ title: 'Work', intro: undefined });
+    expect(content.projects?.map((p) => p.slug)).toEqual(['second', 'first']);
+  });
+
+  it('fills the hero and about, keeping the mock headline without words', () => {
+    const content = home([
+      slice('hero', {
+        headline_before: 'I’m a',
+        headline_words: [{ word: null }],
+        headline_after: null,
+        introduction: 'Hi',
+      }),
+      slice('about', {
+        title: 'Story',
+        intro: null,
+        story: [
+          { type: 'paragraph', text: 'One', spans: [] },
+          { type: 'paragraph', text: 'Two', spans: [] },
+        ],
+        portrait: { ...image },
+        experience: [{ title: 'Meltwater', subtitle: 'Lead', period: '2024' }],
+        awards: [],
+      }),
+    ]);
+
+    expect(content.profile?.headline).toBe(mock.profile.headline);
+    expect(content.profile?.introduction).toBe('Hi');
+    expect(content.profile?.story).toEqual(['One', 'Two']);
+    expect(content.profile?.portrait?.src).toBe(image.url);
+    expect(content.experience?.[0]).toMatchObject({ title: 'Meltwater' });
+    expect(content.awards).toEqual([]);
+  });
+
+  it('leaves out sections without a slice', () => {
+    const content = home([
+      slice('faq', { eyebrow: 'FAQ', title: 'Ask', description: 'Hi' }),
+    ]);
+    expect(content.faq).toEqual({ eyebrow: 'FAQ', title: 'Ask', intro: 'Hi' });
+    expect(content.work).toBeUndefined();
+    expect(content.profile).toBeUndefined();
   });
 });
 
 describe('toInspiration', () => {
   it('drops links without a URL and labels bare ones with it', () => {
-    const group = toInspiration(
-      doc<Content.InspirationGroupDocument>({
+    const groups = toInspiration(
+      doc<Content.CurrentInspirationDocument>({
         data: {
-          heading: 'Developers',
-          links: [
-            { label: null, link: webLink('https://t3.gg') },
-            { label: 'Empty', link: emptyLink },
+          groups: [
+            {
+              heading: 'Developers',
+              links: [
+                { label: null, link: webLink('https://t3.gg') },
+                { label: 'Empty', link: emptyLink },
+              ],
+            },
           ],
         },
       })
     );
-    expect(group.items).toEqual([
-      { label: 'https://t3.gg', href: 'https://t3.gg', external: true },
+    expect(groups).toEqual([
+      {
+        status: 'verified',
+        heading: 'Developers',
+        items: [
+          { label: 'https://t3.gg', href: 'https://t3.gg', external: true },
+        ],
+      },
     ]);
   });
 });

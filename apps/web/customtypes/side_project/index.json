@@ -3,7 +3,7 @@
   "status": true,
   "label": "Side project",
   "repeatable": true,
-  "format": "custom",
+  "format": "page",
   "json": {
     "Main": {
       "uid": {
@@ -53,7 +53,11 @@
         "type": "Select",
         "config": {
           "label": "Illustration",
-          "options": ["peer-to-peer", "retrieval", "pipeline"],
+          "options": [
+            "peer-to-peer",
+            "retrieval",
+            "pipeline"
+          ],
           "default_value": "peer-to-peer"
         }
       },
@@ -76,6 +80,38 @@
             "expand"
           ],
           "default_value": "circle"
+        }
+      }
+    },
+    "Featured": {
+      "prompt": {
+        "type": "Text",
+        "config": {
+          "label": "Prompt (when featured)",
+          "placeholder": "Tap a piece to see what it does."
+        }
+      },
+      "notes": {
+        "type": "Group",
+        "config": {
+          "label": "Tappable notes (when featured)",
+          "repeat": true,
+          "fields": {
+            "label": {
+              "type": "Text",
+              "config": {
+                "label": "Label",
+                "placeholder": ""
+              }
+            },
+            "note": {
+              "type": "Text",
+              "config": {
+                "label": "Note",
+                "placeholder": ""
+              }
+            }
+          }
         }
       }
     },

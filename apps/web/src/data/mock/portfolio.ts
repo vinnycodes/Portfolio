@@ -1,5 +1,7 @@
 import type { CaseStudySection, PortfolioContent } from '@/types/content';
 
+import { FAQ_CHAT, SITE } from '../site';
+
 /** Placeholder case-study sections, as in the design, until each is written. */
 const draftCaseStudy: readonly CaseStudySection[] = [
   {
@@ -36,44 +38,7 @@ const draftBookNotes = {
 } as const;
 
 export const mockPortfolioContent = {
-  site: {
-    status: 'mock',
-    reviewNote: 'Confirm public positioning and social links.',
-    name: 'Vinny Nyamu',
-    brand: { prefix: 'Vinny', accent: 'Builds', emoji: '🧑🏿‍💻' },
-    title: 'Vinny Nyamu · Portfolio',
-    description:
-      'Selected work, experiments, and the ideas shaping what comes next.',
-    location: 'Los Angeles, CA',
-    timeZone: 'America/Los_Angeles',
-    email: 'vincenyamu@gmail.com',
-    navigation: [
-      { id: 'home', label: 'Home', href: '#home', shortcut: 'h' },
-      { id: 'work', label: 'Work', href: '#work', shortcut: 'w' },
-      { id: 'play', label: 'Play', href: '#play', shortcut: 'p' },
-      { id: 'about', label: 'About', href: '#about', shortcut: 'a' },
-      { id: 'contact', label: 'Contact', href: '#contact', shortcut: 'c' },
-    ],
-    contactHeadline: {
-      before: 'Let’s',
-      words: ['build', 'create', 'design', 'make'],
-      after: 'something great together.',
-    },
-    socialLinks: [
-      {
-        label: 'LinkedIn',
-        platform: 'linkedin',
-        href: 'https://www.linkedin.com/in/vincentnyamu/',
-        external: true,
-      },
-      {
-        label: 'GitHub',
-        platform: 'github',
-        href: 'https://github.com/vinnycodes',
-        external: true,
-      },
-    ],
-  },
+  site: SITE,
   profile: {
     status: 'mock',
     reviewNote: 'Rewrite and approve the final narrative before launch.',
@@ -365,9 +330,7 @@ export const mockPortfolioContent = {
     title: 'Ask about Vinny',
     intro:
       'Pick a question or ask your own. Every answer suggests the next one.',
-    greeting: 'Hi, I can answer questions about Vinny’s work and background.',
-    fallback:
-      'I don’t have an answer for that yet. Use the contact links to ask Vinny directly.',
+    ...FAQ_CHAT,
     entries: [
       {
         status: 'mock',

@@ -62,7 +62,11 @@ export function Header({ site }: { site: SiteSettings }) {
           <ThemeToggle />
         </div>
         <div data-reveal-block={after + 2} className="max-layout:hidden">
-          <ContactMenu email={site.email} socialLinks={site.socialLinks} />
+          <ContactMenu
+            label={site.contactLabel}
+            email={site.email}
+            socialLinks={site.socialLinks}
+          />
         </div>
         <div data-reveal-block={after + 1} className="layout:hidden">
           <MobileMenu items={navItems} site={site} />

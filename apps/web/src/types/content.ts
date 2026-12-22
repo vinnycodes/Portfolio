@@ -46,6 +46,8 @@ export interface SiteSettings extends ReviewableContent {
   location: string;
   /** IANA zone for the local time shown beside the location. */
   timeZone: string;
+  /** The header's contact button, e.g. "Let’s work together". */
+  contactLabel: string;
   email: string;
   /** Footer heading, e.g. "Let’s build something great together." */
   contactHeadline: HeadlineContent;

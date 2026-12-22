@@ -155,190 +155,246 @@ interface BookDocumentData {
 export type BookDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<BookDocumentData>, "book", Lang>;
 
 /**
- * Item in *Globals → Heading words (cycle on click)*
+ * Item in *Current inspiration → Groups → Links*
  */
-export interface GlobalsDocumentDataContactWordsItem {
+export interface CurrentInspirationDocumentDataGroupsLinksItem {
 	/**
-	 * Word field in *Globals → Heading words (cycle on click)*
+	 * Label field in *Current inspiration → Groups → Links*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: globals.contact_words[].word
+	 * - **API ID Path**: current_inspiration.groups[].links[].label
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
-	word: prismic.KeyTextField;
-}
-
-/**
- * Item in *Globals → Social links*
- */
-export interface GlobalsDocumentDataSocialLinksItem {
-	/**
-	 * Platform field in *Globals → Social links*
-	 *
-	 * - **Field Type**: Select
-	 * - **Placeholder**: *None*
-	 * - **Default Value**: LinkedIn
-	 * - **API ID Path**: globals.social_links[].platform
-	 * - **Documentation**: https://prismic.io/docs/fields/select
-	 */
-	platform: prismic.SelectField<"LinkedIn" | "GitHub", "filled">;
+	label: prismic.KeyTextField;
 	
 	/**
-	 * Link field in *Globals → Social links*
+	 * Link field in *Current inspiration → Groups → Links*
 	 *
 	 * - **Field Type**: Link
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: globals.social_links[].link
+	 * - **API ID Path**: current_inspiration.groups[].links[].link
 	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
 	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**
+ * Item in *Current inspiration → Groups*
+ */
+export interface CurrentInspirationDocumentDataGroupsItem {
+	/**
+	 * Heading field in *Current inspiration → Groups*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Developers I follow
+	 * - **API ID Path**: current_inspiration.groups[].heading
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	heading: prismic.KeyTextField;
+	
+	/**
+	 * Links field in *Current inspiration → Groups*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: current_inspiration.groups[].links[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	links: prismic.NestedGroupField<Simplify<CurrentInspirationDocumentDataGroupsLinksItem>>;
+}
+
+/**
+ * Content for Current inspiration documents
+ */
+interface CurrentInspirationDocumentData {
+	/**
+	 * Title field in *Current inspiration*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Current inspiration
+	 * - **API ID Path**: current_inspiration.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Intro field in *Current inspiration*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: current_inspiration.intro
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Groups field in *Current inspiration*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: current_inspiration.groups[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	groups: prismic.GroupField<Simplify<CurrentInspirationDocumentDataGroupsItem>>;
+}
+
+/**
+ * Current inspiration document from Prismic
+ *
+ * - **API ID**: `current_inspiration`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type CurrentInspirationDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<CurrentInspirationDocumentData>, "current_inspiration", Lang>;
+
+/**
+ * Item in *Current notes → Notes*
+ */
+export interface CurrentNotesDocumentDataNotesItem {
+	/**
+	 * Note field in *Current notes → Notes*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: current_notes.notes[].note
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	note: prismic.ContentRelationshipField<"note">;
+}
+
+/**
+ * Content for Current notes documents
+ */
+interface CurrentNotesDocumentData {
+	/**
+	 * Title field in *Current notes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Current notes
+	 * - **API ID Path**: current_notes.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Intro field in *Current notes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: current_notes.intro
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Notes field in *Current notes*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: current_notes.notes[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	notes: prismic.GroupField<Simplify<CurrentNotesDocumentDataNotesItem>>;
+}
+
+/**
+ * Current notes document from Prismic
+ *
+ * - **API ID**: `current_notes`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type CurrentNotesDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<CurrentNotesDocumentData>, "current_notes", Lang>;
+
+/**
+ * Item in *Current reads → Reads*
+ */
+export interface CurrentReadsDocumentDataReadsItem {
+	/**
+	 * Read field in *Current reads → Reads*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: current_reads.reads[].read
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	read: prismic.ContentRelationshipField<"read">;
+}
+
+/**
+ * Content for Current reads documents
+ */
+interface CurrentReadsDocumentData {
+	/**
+	 * Title field in *Current reads*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Current reads
+	 * - **API ID Path**: current_reads.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Intro field in *Current reads*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: current_reads.intro
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Reads field in *Current reads*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: current_reads.reads[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	reads: prismic.GroupField<Simplify<CurrentReadsDocumentDataReadsItem>>;
+}
+
+/**
+ * Current reads document from Prismic
+ *
+ * - **API ID**: `current_reads`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type CurrentReadsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<CurrentReadsDocumentData>, "current_reads", Lang>;
+
+/**
  * Content for Globals documents
  */
 interface GlobalsDocumentData {
 	/**
-	 * Full name field in *Globals*
+	 * Contact button text field in *Globals*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: Vinny Nyamu
-	 * - **API ID Path**: globals.name
-	 * - **Tab**: Site
+	 * - **Placeholder**: Let’s work together
+	 * - **API ID Path**: globals.contact_label
+	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
-	name: prismic.KeyTextField;
-	
-	/**
-	 * Site title field in *Globals*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Shown in search results and tabs
-	 * - **API ID Path**: globals.site_title
-	 * - **Tab**: Site
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	site_title: prismic.KeyTextField;
-	
-	/**
-	 * Site description field in *Globals*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: globals.site_description
-	 * - **Tab**: Site
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	site_description: prismic.KeyTextField;
-	
-	/**
-	 * Wordmark start field in *Globals*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Vinny
-	 * - **API ID Path**: globals.brand_prefix
-	 * - **Tab**: Site
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	brand_prefix: prismic.KeyTextField;
-	
-	/**
-	 * Wordmark highlight field in *Globals*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Builds
-	 * - **API ID Path**: globals.brand_accent
-	 * - **Tab**: Site
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	brand_accent: prismic.KeyTextField;
-	
-	/**
-	 * Wordmark emoji field in *Globals*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: globals.brand_emoji
-	 * - **Tab**: Site
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	brand_emoji: prismic.KeyTextField;
-	
-	/**
-	 * Location field in *Globals*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Los Angeles, CA
-	 * - **API ID Path**: globals.location
-	 * - **Tab**: Site
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	location: prismic.KeyTextField;
-	
-	/**
-	 * Time zone field in *Globals*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: America/Los_Angeles
-	 * - **API ID Path**: globals.time_zone
-	 * - **Tab**: Site
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	time_zone: prismic.KeyTextField;
-	
-	/**
-	 * Email field in *Globals*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: globals.email
-	 * - **Tab**: Site
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	email: prismic.KeyTextField;/**
-	 * Heading start field in *Globals*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Let’s
-	 * - **API ID Path**: globals.contact_before
-	 * - **Tab**: Contact
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	contact_before: prismic.KeyTextField;
-	
-	/**
-	 * Heading words (cycle on click) field in *Globals*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: globals.contact_words[]
-	 * - **Tab**: Contact
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	contact_words: prismic.GroupField<Simplify<GlobalsDocumentDataContactWordsItem>>;
-	
-	/**
-	 * Heading end field in *Globals*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: something great together.
-	 * - **API ID Path**: globals.contact_after
-	 * - **Tab**: Contact
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	contact_after: prismic.KeyTextField;
-	
-	/**
-	 * Social links field in *Globals*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: globals.social_links[]
-	 * - **Tab**: Contact
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	social_links: prismic.GroupField<Simplify<GlobalsDocumentDataSocialLinksItem>>;
+	contact_label: prismic.KeyTextField;
 }
 
 /**
@@ -352,284 +408,22 @@ interface GlobalsDocumentData {
  */
 export type GlobalsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<GlobalsDocumentData>, "globals", Lang>;
 
-/**
- * Item in *Home → Headline words (cycle on click)*
- */
-export interface HomepageDocumentDataHeadlineWordsItem {
-	/**
-	 * Word field in *Home → Headline words (cycle on click)*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.headline_words[].word
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	word: prismic.KeyTextField;
-}
-
-/**
- * Item in *Home → Featured project notes*
- */
-export interface HomepageDocumentDataFeaturedNotesItem {
-	/**
-	 * Label field in *Home → Featured project notes*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.featured_notes[].label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	label: prismic.KeyTextField;
-	
-	/**
-	 * Note field in *Home → Featured project notes*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.featured_notes[].note
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	note: prismic.KeyTextField;
-}
+type HomepageDocumentDataSlicesSlice = HeroSlice | WorkSlice | PlaySlice | AboutSlice | FaqSlice
 
 /**
  * Content for Home documents
  */
 interface HomepageDocumentData {
 	/**
-	 * Headline start field in *Home*
+	 * Slice Zone field in *Home*
 	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: I’m Vinny Nyamu, a
-	 * - **API ID Path**: homepage.headline_before
-	 * - **Tab**: Hero
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	headline_before: prismic.KeyTextField;
-	
-	/**
-	 * Headline words (cycle on click) field in *Home*
-	 *
-	 * - **Field Type**: Group
+	 * - **Field Type**: Slice Zone
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.headline_words[]
-	 * - **Tab**: Hero
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 * - **API ID Path**: homepage.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
 	 */
-	headline_words: prismic.GroupField<Simplify<HomepageDocumentDataHeadlineWordsItem>>;
-	
-	/**
-	 * Headline end field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.headline_after
-	 * - **Tab**: Hero
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	headline_after: prismic.KeyTextField;
-	
-	/**
-	 * Introduction field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.introduction
-	 * - **Tab**: Hero
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	introduction: prismic.KeyTextField;/**
-	 * Title field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Work
-	 * - **API ID Path**: homepage.work_title
-	 * - **Tab**: Work
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	work_title: prismic.KeyTextField;
-	
-	/**
-	 * Intro field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.work_intro
-	 * - **Tab**: Work
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	work_intro: prismic.KeyTextField;/**
-	 * Title field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Play
-	 * - **API ID Path**: homepage.play_title
-	 * - **Tab**: Play
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	play_title: prismic.KeyTextField;
-	
-	/**
-	 * Intro field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.play_intro
-	 * - **Tab**: Play
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	play_intro: prismic.KeyTextField;
-	
-	/**
-	 * Featured project title field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.featured_title
-	 * - **Tab**: Play
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	featured_title: prismic.KeyTextField;
-	
-	/**
-	 * Featured project status field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Ongoing
-	 * - **API ID Path**: homepage.featured_state
-	 * - **Tab**: Play
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	featured_state: prismic.KeyTextField;
-	
-	/**
-	 * Featured project prompt field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.featured_prompt
-	 * - **Tab**: Play
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	featured_prompt: prismic.KeyTextField;
-	
-	/**
-	 * Featured project illustration field in *Home*
-	 *
-	 * - **Field Type**: Select
-	 * - **Placeholder**: *None*
-	 * - **Default Value**: pipeline
-	 * - **API ID Path**: homepage.featured_scene
-	 * - **Tab**: Play
-	 * - **Documentation**: https://prismic.io/docs/fields/select
-	 */
-	featured_scene: prismic.SelectField<"peer-to-peer" | "retrieval" | "pipeline", "filled">;
-	
-	/**
-	 * Featured project notes field in *Home*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.featured_notes[]
-	 * - **Tab**: Play
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	featured_notes: prismic.GroupField<Simplify<HomepageDocumentDataFeaturedNotesItem>>;/**
-	 * Title field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Story
-	 * - **API ID Path**: homepage.about_title
-	 * - **Tab**: About
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	about_title: prismic.KeyTextField;
-	
-	/**
-	 * Lead line field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.about_intro
-	 * - **Tab**: About
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	about_intro: prismic.KeyTextField;
-	
-	/**
-	 * Story field in *Home*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.story
-	 * - **Tab**: About
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	story: prismic.RichTextField;
-	
-	/**
-	 * Portrait field in *Home*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.portrait
-	 * - **Tab**: About
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	portrait: prismic.ImageField<never>;/**
-	 * Eyebrow field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Infinite FAQ
-	 * - **API ID Path**: homepage.faq_eyebrow
-	 * - **Tab**: FAQ
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	faq_eyebrow: prismic.KeyTextField;
-	
-	/**
-	 * Title field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.faq_title
-	 * - **Tab**: FAQ
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	faq_title: prismic.KeyTextField;
-	
-	/**
-	 * Intro field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.faq_intro
-	 * - **Tab**: FAQ
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	faq_intro: prismic.KeyTextField;
-	
-	/**
-	 * Chat greeting field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.faq_greeting
-	 * - **Tab**: FAQ
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	faq_greeting: prismic.KeyTextField;
-	
-	/**
-	 * Reply when there is no answer field in *Home*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: homepage.faq_fallback
-	 * - **Tab**: FAQ
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	faq_fallback: prismic.KeyTextField;
+	slices: prismic.SliceZone<HomepageDocumentDataSlicesSlice>;
 }
 
 /**
@@ -705,6 +499,66 @@ interface InspirationGroupDocumentData {
  * @typeParam Lang - Language API ID of the document.
  */
 export type InspirationGroupDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<InspirationGroupDocumentData>, "inspiration_group", Lang>;
+
+/**
+ * Content for Note documents
+ */
+interface NoteDocumentData {
+	/**
+	 * Title field in *Note*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: note.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Body field in *Note*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: note.body
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	body: prismic.RichTextField;
+	
+	/**
+	 * Link or source field in *Note*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: note.link
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Image field in *Note*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: note.image
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	image: prismic.ImageField<never>;
+}
+
+/**
+ * Note document from Prismic
+ *
+ * - **API ID**: `note`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type NoteDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<NoteDocumentData>, "note", Lang>;
 
 /**
  * Item in *Project → Details*
@@ -885,6 +739,112 @@ interface ProjectDocumentData {
 export type ProjectDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ProjectDocumentData>, "project", Lang>;
 
 /**
+ * Item in *Read → Lessons*
+ */
+export interface ReadDocumentDataLessonsItem {
+	/**
+	 * Lesson field in *Read → Lessons*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: read.lessons[].lesson
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	lesson: prismic.KeyTextField;
+}
+
+/**
+ * Content for Read documents
+ */
+interface ReadDocumentData {
+	/**
+	 * Title field in *Read*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: read.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Author field in *Read*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: read.author
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	author: prismic.KeyTextField;
+	
+	/**
+	 * Link (used when there are no notes) field in *Read*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: read.link
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;/**
+	 * What it is about field in *Read*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: read.note
+	 * - **Tab**: Notes
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	note: prismic.KeyTextField;
+	
+	/**
+	 * Why I picked it up field in *Read*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: read.why
+	 * - **Tab**: Notes
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	why: prismic.KeyTextField;
+	
+	/**
+	 * Lessons field in *Read*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: read.lessons[]
+	 * - **Tab**: Notes
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	lessons: prismic.GroupField<Simplify<ReadDocumentDataLessonsItem>>;
+	
+	/**
+	 * How I am applying it field in *Read*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: read.applying
+	 * - **Tab**: Notes
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	applying: prismic.KeyTextField;
+}
+
+/**
+ * Read document from Prismic
+ *
+ * - **API ID**: `read`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ReadDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<ReadDocumentData>, "read", Lang>;
+
+/**
  * Item in *Side project → Tags*
  */
 export interface SideProjectDocumentDataTagsItem {
@@ -897,6 +857,31 @@ export interface SideProjectDocumentDataTagsItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	tag: prismic.KeyTextField;
+}
+
+/**
+ * Item in *Side project → Tappable notes (when featured)*
+ */
+export interface SideProjectDocumentDataNotesItem {
+	/**
+	 * Label field in *Side project → Tappable notes (when featured)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: side_project.notes[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Note field in *Side project → Tappable notes (when featured)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: side_project.notes[].note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	note: prismic.KeyTextField;
 }
 
 type SideProjectDocumentDataSlicesSlice = NarrativeSlice | ListSlice | MetricsSlice | GallerySlice
@@ -972,6 +957,26 @@ interface SideProjectDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
 	transition: prismic.SelectField<"circle" | "curtain" | "wipe" | "columns" | "slices" | "typewriter" | "stack" | "slide-over" | "cube" | "carousel" | "peel" | "expand", "filled">;/**
+	 * Prompt (when featured) field in *Side project*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Tap a piece to see what it does.
+	 * - **API ID Path**: side_project.prompt
+	 * - **Tab**: Featured
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	prompt: prismic.KeyTextField;
+	
+	/**
+	 * Tappable notes (when featured) field in *Side project*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: side_project.notes[]
+	 * - **Tab**: Featured
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	notes: prismic.GroupField<Simplify<SideProjectDocumentDataNotesItem>>;/**
 	 * Slice Zone field in *Side project*
 	 *
 	 * - **Field Type**: Slice Zone
@@ -1055,7 +1060,223 @@ interface TimelineEntryDocumentData {
  */
 export type TimelineEntryDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<TimelineEntryDocumentData>, "timeline_entry", Lang>;
 
-export type AllDocumentTypes = BookDocument | GlobalsDocument | HomepageDocument | InspirationGroupDocument | ProjectDocument | SideProjectDocument | TimelineEntryDocument;
+export type AllDocumentTypes = BookDocument | CurrentInspirationDocument | CurrentNotesDocument | CurrentReadsDocument | GlobalsDocument | HomepageDocument | InspirationGroupDocument | NoteDocument | ProjectDocument | ReadDocument | SideProjectDocument | TimelineEntryDocument;
+
+/**
+ * Item in *About → Default → Primary → Experience (most recent first)*
+ */
+export interface AboutSliceDefaultPrimaryExperienceItem {
+	/**
+	 * Title field in *About → Default → Primary → Experience (most recent first)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Company or award
+	 * - **API ID Path**: about.default.primary.experience[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Subtitle field in *About → Default → Primary → Experience (most recent first)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Role or organization
+	 * - **API ID Path**: about.default.primary.experience[].subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+	
+	/**
+	 * Period field in *About → Default → Primary → Experience (most recent first)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: 2024 – now
+	 * - **API ID Path**: about.default.primary.experience[].period
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	period: prismic.KeyTextField;
+}
+
+/**
+ * Item in *About → Default → Primary → Awards*
+ */
+export interface AboutSliceDefaultPrimaryAwardsItem {
+	/**
+	 * Title field in *About → Default → Primary → Awards*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Company or award
+	 * - **API ID Path**: about.default.primary.awards[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Subtitle field in *About → Default → Primary → Awards*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Role or organization
+	 * - **API ID Path**: about.default.primary.awards[].subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+	
+	/**
+	 * Period field in *About → Default → Primary → Awards*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: 2024 – now
+	 * - **API ID Path**: about.default.primary.awards[].period
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	period: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *About → Default → Primary*
+ */
+export interface AboutSliceDefaultPrimary {
+	/**
+	 * Title field in *About → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Story
+	 * - **API ID Path**: about.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Lead line field in *About → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Story field in *About → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about.default.primary.story
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	story: prismic.RichTextField;
+	
+	/**
+	 * Portrait field in *About → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about.default.primary.portrait
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	portrait: prismic.ImageField<never>;
+	
+	/**
+	 * Experience (most recent first) field in *About → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about.default.primary.experience[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	experience: prismic.GroupField<Simplify<AboutSliceDefaultPrimaryExperienceItem>>;
+	
+	/**
+	 * Awards field in *About → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about.default.primary.awards[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	awards: prismic.GroupField<Simplify<AboutSliceDefaultPrimaryAwardsItem>>;
+}
+
+/**
+ * Default variation for About Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AboutSliceDefault = prismic.SharedSliceVariation<"default", Simplify<AboutSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *About*
+ */
+type AboutSliceVariation = AboutSliceDefault
+
+/**
+ * About Shared Slice
+ *
+ * - **API ID**: `about`
+ * - **Description**: Story, portrait, experience and awards
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AboutSlice = prismic.SharedSlice<"about", AboutSliceVariation>;
+
+/**
+ * Primary content in *Faq → Default → Primary*
+ */
+export interface FaqSliceDefaultPrimary {
+	/**
+	 * Eyebrow field in *Faq → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Infinite FAQ
+	 * - **API ID Path**: faq.default.primary.eyebrow
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Title field in *Faq → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Ask about Vinny
+	 * - **API ID Path**: faq.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Description field in *Faq → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: faq.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	description: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for Faq Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FaqSliceDefault = prismic.SharedSliceVariation<"default", Simplify<FaqSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Faq*
+ */
+type FaqSliceVariation = FaqSliceDefault
+
+/**
+ * Faq Shared Slice
+ *
+ * - **API ID**: `faq`
+ * - **Description**: The Infinite FAQ heading in the footer
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FaqSlice = prismic.SharedSlice<"faq", FaqSliceVariation>;
 
 /**
  * Item in *Gallery → Default → Primary → Images*
@@ -1140,6 +1361,89 @@ type GallerySliceVariation = GallerySliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type GallerySlice = prismic.SharedSlice<"gallery", GallerySliceVariation>;
+
+/**
+ * Item in *Hero → Default → Primary → Headline words (cycle on click)*
+ */
+export interface HeroSliceDefaultPrimaryHeadlineWordsItem {
+	/**
+	 * Word field in *Hero → Default → Primary → Headline words (cycle on click)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.headline_words[].word
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	word: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *Hero → Default → Primary*
+ */
+export interface HeroSliceDefaultPrimary {
+	/**
+	 * Headline start field in *Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: I’m Vinny Nyamu, a
+	 * - **API ID Path**: hero.default.primary.headline_before
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	headline_before: prismic.KeyTextField;
+	
+	/**
+	 * Headline words (cycle on click) field in *Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.headline_words[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	headline_words: prismic.GroupField<Simplify<HeroSliceDefaultPrimaryHeadlineWordsItem>>;
+	
+	/**
+	 * Headline end field in *Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.headline_after
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	headline_after: prismic.KeyTextField;
+	
+	/**
+	 * Introduction field in *Hero → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hero.default.primary.introduction
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	introduction: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for Hero Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type HeroSliceDefault = prismic.SharedSliceVariation<"default", Simplify<HeroSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Hero*
+ */
+type HeroSliceVariation = HeroSliceDefault
+
+/**
+ * Hero Shared Slice
+ *
+ * - **API ID**: `hero`
+ * - **Description**: The headline and introduction at the top of the page
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
 
 /**
  * Item in *List → Default → Primary → Items*
@@ -1325,6 +1629,192 @@ type NarrativeSliceVariation = NarrativeSliceDefault
  */
 export type NarrativeSlice = prismic.SharedSlice<"narrative", NarrativeSliceVariation>;
 
+/**
+ * Item in *Play → Default → Primary → Side projects*
+ */
+export interface PlaySliceDefaultPrimarySideProjectsItem {
+	/**
+	 * Side project field in *Play → Default → Primary → Side projects*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: play.default.primary.side_projects[].side_project
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	side_project: prismic.ContentRelationshipField<"side_project">;
+}
+
+/**
+ * Primary content in *Play → Default → Primary*
+ */
+export interface PlaySliceDefaultPrimary {
+	/**
+	 * Title field in *Play → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Play
+	 * - **API ID Path**: play.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Intro field in *Play → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: play.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Featured side project field in *Play → Default → Primary*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: play.default.primary.featured
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	featured: prismic.ContentRelationshipField<"side_project">;
+	
+	/**
+	 * Side projects field in *Play → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: play.default.primary.side_projects[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	side_projects: prismic.GroupField<Simplify<PlaySliceDefaultPrimarySideProjectsItem>>;
+	
+	/**
+	 * Current reads field in *Play → Default → Primary*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: play.default.primary.reads
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	reads: prismic.ContentRelationshipField<"current_reads">;
+	
+	/**
+	 * Current notes field in *Play → Default → Primary*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: play.default.primary.notes
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	notes: prismic.ContentRelationshipField<"current_notes">;
+	
+	/**
+	 * Current inspiration field in *Play → Default → Primary*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: play.default.primary.inspiration
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	inspiration: prismic.ContentRelationshipField<"current_inspiration">;
+}
+
+/**
+ * Default variation for Play Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PlaySliceDefault = prismic.SharedSliceVariation<"default", Simplify<PlaySliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Play*
+ */
+type PlaySliceVariation = PlaySliceDefault
+
+/**
+ * Play Shared Slice
+ *
+ * - **API ID**: `play`
+ * - **Description**: Side projects, the featured one, and the reads, notes and inspiration cards
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PlaySlice = prismic.SharedSlice<"play", PlaySliceVariation>;
+
+/**
+ * Item in *Work → Default → Primary → Projects*
+ */
+export interface WorkSliceDefaultPrimaryProjectsItem {
+	/**
+	 * Project field in *Work → Default → Primary → Projects*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: work.default.primary.projects[].project
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	project: prismic.ContentRelationshipField<"project">;
+}
+
+/**
+ * Primary content in *Work → Default → Primary*
+ */
+export interface WorkSliceDefaultPrimary {
+	/**
+	 * Title field in *Work → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Work
+	 * - **API ID Path**: work.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Intro field in *Work → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: work.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	intro: prismic.KeyTextField;
+	
+	/**
+	 * Projects field in *Work → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: work.default.primary.projects[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	projects: prismic.GroupField<Simplify<WorkSliceDefaultPrimaryProjectsItem>>;
+}
+
+/**
+ * Default variation for Work Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type WorkSliceDefault = prismic.SharedSliceVariation<"default", Simplify<WorkSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Work*
+ */
+type WorkSliceVariation = WorkSliceDefault
+
+/**
+ * Work Shared Slice
+ *
+ * - **API ID**: `work`
+ * - **Description**: Projects, in the order listed
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type WorkSlice = prismic.SharedSlice<"work", WorkSliceVariation>;
+
 declare module "@prismicio/client" {
 	interface CreateClient {
 		(repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
@@ -1343,34 +1833,62 @@ declare module "@prismicio/client" {
 			BookDocument,
 			BookDocumentData,
 			BookDocumentDataLessonsItem,
+			CurrentInspirationDocument,
+			CurrentInspirationDocumentData,
+			CurrentInspirationDocumentDataGroupsLinksItem,
+			CurrentInspirationDocumentDataGroupsItem,
+			CurrentNotesDocument,
+			CurrentNotesDocumentData,
+			CurrentNotesDocumentDataNotesItem,
+			CurrentReadsDocument,
+			CurrentReadsDocumentData,
+			CurrentReadsDocumentDataReadsItem,
 			GlobalsDocument,
 			GlobalsDocumentData,
-			GlobalsDocumentDataContactWordsItem,
-			GlobalsDocumentDataSocialLinksItem,
 			HomepageDocument,
 			HomepageDocumentData,
-			HomepageDocumentDataHeadlineWordsItem,
-			HomepageDocumentDataFeaturedNotesItem,
+			HomepageDocumentDataSlicesSlice,
 			InspirationGroupDocument,
 			InspirationGroupDocumentData,
 			InspirationGroupDocumentDataLinksItem,
+			NoteDocument,
+			NoteDocumentData,
 			ProjectDocument,
 			ProjectDocumentData,
 			ProjectDocumentDataMetaItem,
 			ProjectDocumentDataImagesItem,
 			ProjectDocumentDataSlicesSlice,
+			ReadDocument,
+			ReadDocumentData,
+			ReadDocumentDataLessonsItem,
 			SideProjectDocument,
 			SideProjectDocumentData,
 			SideProjectDocumentDataTagsItem,
+			SideProjectDocumentDataNotesItem,
 			SideProjectDocumentDataSlicesSlice,
 			TimelineEntryDocument,
 			TimelineEntryDocumentData,
 			AllDocumentTypes,
+			AboutSlice,
+			AboutSliceDefaultPrimaryExperienceItem,
+			AboutSliceDefaultPrimaryAwardsItem,
+			AboutSliceDefaultPrimary,
+			AboutSliceVariation,
+			AboutSliceDefault,
+			FaqSlice,
+			FaqSliceDefaultPrimary,
+			FaqSliceVariation,
+			FaqSliceDefault,
 			GallerySlice,
 			GallerySliceDefaultPrimaryImagesItem,
 			GallerySliceDefaultPrimary,
 			GallerySliceVariation,
 			GallerySliceDefault,
+			HeroSlice,
+			HeroSliceDefaultPrimaryHeadlineWordsItem,
+			HeroSliceDefaultPrimary,
+			HeroSliceVariation,
+			HeroSliceDefault,
 			ListSlice,
 			ListSliceDefaultPrimaryItemsItem,
 			ListSliceDefaultPrimary,
@@ -1384,7 +1902,17 @@ declare module "@prismicio/client" {
 			NarrativeSlice,
 			NarrativeSliceDefaultPrimary,
 			NarrativeSliceVariation,
-			NarrativeSliceDefault
+			NarrativeSliceDefault,
+			PlaySlice,
+			PlaySliceDefaultPrimarySideProjectsItem,
+			PlaySliceDefaultPrimary,
+			PlaySliceVariation,
+			PlaySliceDefault,
+			WorkSlice,
+			WorkSliceDefaultPrimaryProjectsItem,
+			WorkSliceDefaultPrimary,
+			WorkSliceVariation,
+			WorkSliceDefault
 		}
 	}
 }
