@@ -22,6 +22,7 @@
   --breakpoint-*: initial;
   --breakpoint-compact: 32.5rem;
   --breakpoint-layout: 51.25rem;
+  --breakpoint-wide: 68rem;
 
   /* Typography — custom families and sizes. Each custom size carries its
      own leading/tracking so `text-display` is a complete type style. */

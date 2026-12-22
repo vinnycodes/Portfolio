@@ -21,6 +21,11 @@ export interface ImageContent {
 export interface NavigationItem extends LinkContent {
   id: 'home' | 'brief' | 'work' | 'role' | 'play' | 'about' | 'contact';
   shortcut?: string;
+  /**
+   * Leave it out of the header nav below the wide breakpoint, where the
+   * whole row doesn't fit. Its shortcut key still works.
+   */
+  wideOnly?: boolean;
 }
 
 export interface BrandContent {
@@ -28,7 +33,7 @@ export interface BrandContent {
   prefix: string;
   /** Gradient-highlighted part, e.g. "Builds". */
   accent: string;
-  /** Muted words after the cursor, e.g. "for FlightStory"; hidden on small screens. */
+  /** Muted words after the cursor, e.g. "for FlightStory"; wide screens only. */
   suffix?: string;
   /** Decorative emoji before the wordmark (hidden from assistive tech). */
   emoji: string;

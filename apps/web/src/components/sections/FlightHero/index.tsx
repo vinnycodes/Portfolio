@@ -1,5 +1,7 @@
 import { buttonClasses } from '@/components/ui/Button';
 import { MapPinIcon } from '@/components/ui/Icon';
+import { Reveal } from '@/components/ui/Reveal';
+import { RevealText } from '@/components/ui/RevealText';
 import { WordSwap } from '@/components/ui/WordSwap';
 import { cn } from '@/lib/cn';
 import type {
@@ -107,7 +109,9 @@ interface FlightHeroProps {
  * calls to action and where I am.
  *
  * The headline's words start as particles ({@link Stage}), which stream
- * to the right edge as the visitor scrolls.
+ * to the right edge as the visitor scrolls. The text under it plays on
+ * load as in the main hero: the sentence rises word by word, then the
+ * lede, buttons and location fade up.
  */
 export function FlightHero({ hero, profile, site }: FlightHeroProps) {
   const { headline } = profile;
@@ -154,13 +158,20 @@ export function FlightHero({ hero, profile, site }: FlightHeroProps) {
           <Card key={card.target} card={card} portrait={profile.portrait} />
         ))}
       </Stage>
-      <div className={styles.below}>
-        <p className="font-display text-[clamp(1.625rem,3vw,2.5rem)]/[1.1] tracking-[-0.01em]">
+      <Reveal trigger="load" className={styles.below}>
+        <RevealText
+          as="p"
+          base={2}
+          step={1.2}
+          className="font-display text-[clamp(1.625rem,3vw,2.5rem)]/[1.1] tracking-[-0.01em]"
+        >
           {headline.before} <WordSwap words={headline.words} /> {headline.after}
-        </p>
+        </RevealText>
         <div>
-          <p className="prtfo-description mt-1">{profile.introduction}</p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
+          <p data-reveal-block="6" className="prtfo-description mt-1">
+            {profile.introduction}
+          </p>
+          <div data-reveal-block="7" className="mt-5 flex flex-wrap gap-2.5">
             <a href="#brief" className={buttonClasses('solid')}>
               {hero.primaryLabel}
             </a>
@@ -168,13 +179,16 @@ export function FlightHero({ hero, profile, site }: FlightHeroProps) {
               {hero.secondaryLabel}
             </a>
           </div>
-          <p className="mt-5 inline-flex items-center gap-1.5 text-ui text-text-muted">
+          <p
+            data-reveal-block="8"
+            className="mt-5 inline-flex items-center gap-1.5 text-ui text-text-muted"
+          >
             <MapPinIcon size={16} className="flex-none text-text" />
             {hero.location || site.location}
             <LocalTime timeZone={site.timeZone} />
           </p>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

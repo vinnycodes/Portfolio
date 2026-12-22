@@ -128,3 +128,21 @@ export const socialIcons: Record<
   linkedin: LinkedInIcon,
   github: GitHubIcon,
 };
+
+/** Four corners pointing out: enter full screen. */
+export function ExpandIcon(props: IconProps) {
+  return (
+    <Svg {...stroke} {...props}>
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+    </Svg>
+  );
+}
+
+/** Four corners pointing in: leave full screen. */
+export function CollapseIcon(props: IconProps) {
+  return (
+    <Svg {...stroke} {...props}>
+      <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+    </Svg>
+  );
+}

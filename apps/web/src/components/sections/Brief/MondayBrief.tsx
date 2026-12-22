@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
+import { CollapseIcon, ExpandIcon } from '@/components/ui/Icon';
 import { MockWindow } from '@/components/ui/MockWindow';
 import { cn } from '@/lib/cn';
 
@@ -33,6 +34,11 @@ const SYSTEM_MS = 380;
  * with its parts named, live, and last a week of sample numbers. Under it,
  * each system picks up what the live demo does. It plays itself up to Ship
  * once it scrolls into view, until the visitor takes over. Nothing is sent.
+ *
+ * On Ship a button in the address bar opens the window full screen: the
+ * Fullscreen API where there is one, otherwise (iPhone) a layer over the
+ * page. Esc or the button closes it. Not in the design; added so the live
+ * demo can be tried at full size.
  */
 export function MondayBrief() {
   const [step, setStep] = useState(0);
@@ -45,6 +51,7 @@ export function MondayBrief() {
   const windowRef = useRef<HTMLDivElement>(null);
   const notes = useRef<NotesHandle>(null);
   const shipped = useRef(false);
+  const [full, setFull] = useState(false);
 
   const clearTimers = () => {
     timers.current.forEach(clearTimeout);
@@ -95,6 +102,36 @@ export function MondayBrief() {
       )
     );
   };
+
+  const toggleFull = () => {
+    if (full) {
+      setFull(false);
+      if (document.fullscreenElement) void document.exitFullscreen();
+      return;
+    }
+    setFull(true);
+    // If the browser refuses, the layer over the page stays as the fallback.
+    if (document.fullscreenEnabled)
+      windowRef.current?.requestFullscreen().catch(() => undefined);
+  };
+
+  // Closes when the browser leaves full screen (Esc, its own controls), or
+  // on Esc when it's the layer over the page.
+  useEffect(() => {
+    if (!full) return;
+    const onChange = () => {
+      if (!document.fullscreenElement) setFull(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !document.fullscreenElement) setFull(false);
+    };
+    document.addEventListener('fullscreenchange', onChange);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [full]);
 
   const goOnItsOwn = useEffectEvent((next: number) => go(next));
 
@@ -152,8 +189,23 @@ export function MondayBrief() {
         ))}
       </ol>
 
-      <div ref={windowRef}>
-        <MockWindow url={STEPS[step]!.url}>
+      <div ref={windowRef} className={full ? styles.full : undefined}>
+        <MockWindow
+          url={STEPS[step]!.url}
+          action={
+            step === SHIP ? (
+              <button
+                type="button"
+                aria-label={full ? 'Exit full screen' : 'Full screen'}
+                title={full ? 'Exit full screen' : 'Full screen'}
+                className="flex cursor-pointer text-text-muted"
+                onClick={toggleFull}
+              >
+                {full ? <CollapseIcon size={16} /> : <ExpandIcon size={16} />}
+              </button>
+            ) : null
+          }
+        >
           <div className={styles.view} data-step={step}>
             <div className={styles.notes}>
               <StevensNotes

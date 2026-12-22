@@ -8,7 +8,9 @@
 $breakpoints: (
   compact: 32.5rem,
   layout: 51.25rem,
+  wide: 68rem,
 );
 
 $breakpoint-compact: map.get($breakpoints, compact);
 $breakpoint-layout: map.get($breakpoints, layout);
+$breakpoint-wide: map.get($breakpoints, wide);

@@ -16,7 +16,9 @@ import { MobileMenu } from './MobileMenu';
  * On load the nav items drop in one after another, followed by the logo,
  * theme toggle and contact button.
  * Below the layout breakpoint there's no room for all of it, so
- * {@link MobileMenu} holds everything but the logo.
+ * {@link MobileMenu} holds everything but the logo. Between that and the
+ * wide breakpoint the row is still too long, so the brand suffix and the
+ * `wideOnly` nav items (Role, Lab) drop out.
  * Server Component; HeaderNav, MobileMenu, ThemeToggle and ContactMenu are
  * client islands.
  */
@@ -55,7 +57,7 @@ export function Header({ site }: { site: SiteSettings }) {
           </span>
           <span className={styles.cursor} aria-hidden="true" />
           {brand.suffix ? (
-            <span className="ml-0.5 text-ui font-normal tracking-normal whitespace-nowrap text-text-muted max-layout:hidden">
+            <span className="ml-0.5 text-ui font-normal tracking-normal whitespace-nowrap text-text-muted max-wide:hidden">
               {brand.suffix}
             </span>
           ) : null}

@@ -20,7 +20,8 @@ interface HeaderNavProps {
  * Section nav; items drop in one after another on load (the Header plays
  * the reveal). Marks the section in the middle of the viewport as current
  * and lets single keys (h, w, p, a, c) jump to sections, unless the nav is
- * hidden (small screens) or the visitor has turned them off.
+ * hidden (small screens) or the visitor has turned them off. Items marked
+ * `wideOnly` drop out below the wide breakpoint so the row fits.
  *
  * @see components/layout/Footer/ShortcutsToggle.tsx for the off switch.
  */
@@ -54,7 +55,11 @@ export function HeaderNav({ items, shortcuts }: HeaderNavProps) {
     <nav ref={navRef} className={styles.nav} aria-label="Primary">
       <ul className="flex gap-0.5">
         {items.map((item, index) => (
-          <li key={item.id} data-reveal-block={index}>
+          <li
+            key={item.id}
+            data-reveal-block={index}
+            className={item.wideOnly ? 'max-wide:hidden' : undefined}
+          >
             <a
               className={cn('text-ui', styles.link)}
               href={item.href}

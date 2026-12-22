@@ -4,6 +4,55 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - FlightStory hero text fades in again
+
+### What
+
+- The text under the FlightStory headline now plays on load as in the v3
+  hero: the sentence rises word by word (`RevealText`, base 2, step 1.2),
+  then the lede, buttons and location fade up (blocks 6, 7, 8). The
+  `.below` grid is the `Reveal` root.
+
+### Learnings
+
+- Section titles already reveal through `Section.Title`; only
+  `FlightHero` had been built without `Reveal`, so its text just appeared.
+
+### Pitfalls
+
+- A title scrolled past in one jump (no frame in view) stays hidden until
+  it's scrolled back into view. Same as v3.
+
+---
+
+## 2026-12-21 - Header nav fits mid-width screens; Ship opens full screen
+
+### What
+
+- New `wide` breakpoint (68rem) in `tailwind.css` and `_variables.scss`.
+  Between the mobile menu (51.25rem) and `wide`, the nav leaves out Role
+  and Lab (`wideOnly` on their `NavigationItem`) and the brand suffix
+  "for FlightStory". Their shortcut keys still work.
+- On the Ship step, a button at the right of the window's address bar
+  opens the live demo full screen. `MockWindow` takes an optional
+  `action` for it; `ExpandIcon` and `CollapseIcon` are new in `Icon`.
+
+### Learnings
+
+- The full row needs about 1020px; without Role and Lab it still needs
+  about 870px, so the suffix has to go too for the row to fit at 820px.
+- Full screen uses the Fullscreen API where it exists and falls back to a
+  fixed layer over the page (iPhone, embedded browsers). The layer sits at
+  z-index 100: over the FAQ launcher (60), under the cursor (200).
+
+### Pitfalls
+
+- `requestFullscreen` needs a real click. Called from a script or refused
+  by the browser, it rejects and the fallback layer stays, so Esc has to
+  close that layer by hand.
+
+---
+
 ## 2026-12-21 - FlightStory page checked against the final artifact
 
 ### What
