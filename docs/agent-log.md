@@ -4,6 +4,32 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - StevensNotes: Look further
+
+### What
+
+- The model ends each answer with a hidden `Partial: yes/no` line
+  (read like `Topic:`). On a partial answer ("Steven says little about
+  his parents") the follow-up chips start with **Look further**.
+- Look further sends the same question with the last answer's cited
+  spots (episode and second, read back from their links). The search
+  reads the passages from a minute before to six after each of up to
+  three spots, then runs a wider search (30 passages, four an episode).
+  It comes back as its own turn, "Look further", with its own sources.
+- A look further is logged as a `looked further` event and doesn't
+  count the topic again. It's offered once: not under its own answer.
+- Parents test: the look further read on in the Jaackmaate episode and
+  found Steven talking about his mother, which the first answer missed.
+
+### Pitfalls
+
+- Putting the look-further rule in the shared rules took every answer
+  back to about 50s, like the long attribution rule did. It's sent only
+  with a look-further request; the rules gain only the one-line
+  `Partial:` format line, and answers stay about 6s.
+
+---
+
 ## 2026-12-22 - The nav lists only sections on the page
 
 ### What

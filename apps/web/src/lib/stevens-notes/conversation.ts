@@ -1,6 +1,13 @@
 import { useSyncExternalStore } from 'react';
 
-import { type Answer, readAnswer, SAVED, type SourceNote } from './answer';
+import {
+  type Answer,
+  readAnswer,
+  SAVED,
+  type SourceNote,
+  type Spot,
+  spotOf,
+} from './answer';
 import type { Saved } from './record';
 
 /**
@@ -41,6 +48,8 @@ export interface Turn {
   seconds?: number;
   /** What the server saved, once done; null if it couldn't. */
   saved?: Saved | null;
+  /** A look further into the turn before (same question, read deeper). */
+  further?: boolean;
 }
 
 export interface Conversation {
@@ -132,6 +141,27 @@ export function markUsed() {
   if (!state.used) set({ ...state, used: true });
 }
 
+/**
+ * Whether the last answer told only part of the story, so it can be
+ * looked into further (once: not a look further's own answer).
+ */
+export function canLookFurther(turn: Turn | undefined): boolean {
+  return !!turn?.answer?.partial && !turn.further && turn.phase === 'done';
+}
+
+/**
+ * Looks further into the last answer: the same question, read around the
+ * passages it cited and more widely (app/api/stevens-notes/route.ts).
+ */
+export function lookFurther() {
+  const last = state.turns.at(-1);
+  if (!last || !canLookFurther(last)) return;
+  const spots = last
+    .answer!.notes.map((note) => spotOf(note.url))
+    .filter((spot): spot is Spot => !!spot);
+  void ask(last.question, last.topic, false, spots);
+}
+
 /** Whether a question is still being answered. */
 export function isBusy() {
   const last = state.turns.at(-1);
@@ -181,20 +211,28 @@ async function* answerStream(response: Response) {
  * Asks `question` as the next turn, unless one is still being answered.
  * `topic` is where the dial should rest; `auto` is the demo asking.
  */
-export async function ask(question: string, topic: number, auto = false) {
+export async function ask(
+  question: string,
+  topic: number,
+  auto = false,
+  further?: Spot[]
+) {
   const asked = question.trim();
   if (!asked || isBusy()) return;
   const history = state.turns
     .filter((turn) => turn.phase === 'done' && turn.answer && !turn.error)
     .slice(-HISTORY)
-    .map(({ question, answer }) => ({
-      question,
+    .map(({ question, answer, further }) => ({
+      question: further ? `Look further into: ${question}` : question,
       answer: `${answer!.heading}\n${answer!.answer}`,
     }));
   const id = ++ids;
   set({
     used: state.used || !auto,
-    turns: [...state.turns, { id, question: asked, topic, phase: 'searching' }],
+    turns: [
+      ...state.turns,
+      { id, question: asked, topic, phase: 'searching', further: !!further },
+    ],
   });
   const started = performance.now();
 
@@ -202,7 +240,7 @@ export async function ask(question: string, topic: number, auto = false) {
     const response = await fetch('/api/stevens-notes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: asked, history }),
+      body: JSON.stringify({ question: asked, history, further }),
     });
     if (!response.ok || !response.body) {
       const { message } = await response.json().catch(() => ({}));

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { readAnswer, type SourceNote, timestamp } from './answer';
+import { readAnswer, type SourceNote, spotOf, timestamp } from './answer';
 
 const source = (title: string, text: string): SourceNote => ({
   title,
@@ -63,6 +63,7 @@ describe('readAnswer', () => {
       notes: [],
       next: [],
       topic: '',
+      partial: false,
     });
   });
 
@@ -74,6 +75,35 @@ describe('readAnswer', () => {
     );
     expect(next).toEqual(['When?', 'How much?']);
     expect(topic).toBe('Salary');
+  });
+
+  it('reads whether the answer is partial, apart from the follow-ups', () => {
+    const { next, topic, partial } = readAnswer(
+      'H\nLittle on it [1].\nNext questions: A? | B?\nTopic: parents\nPartial: yes',
+      SOURCES,
+      true
+    );
+    expect(next).toEqual(['A?', 'B?']);
+    expect(topic).toBe('parents');
+    expect(partial).toBe(true);
+  });
+
+  it('reads where a source link points', () => {
+    expect(spotOf('https://www.youtube.com/watch?v=ab_C-1&t=752s')).toEqual({
+      episode: 'ab_C-1',
+      start: 752,
+    });
+    expect(spotOf('')).toBeNull();
+  });
+
+  it('drops markdown emphasis', () => {
+    const { heading, answer } = readAnswer(
+      '**Big** idea\nHe loved *The Social Network* [1].',
+      SOURCES,
+      true
+    );
+    expect(heading).toBe('Big idea');
+    expect(answer).toBe('He loved The Social Network [1].');
   });
 
   it('drops citations to sources that don’t exist', () => {

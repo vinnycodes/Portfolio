@@ -14,8 +14,10 @@ import { cn } from '@/lib/cn';
 import type { Answer } from '@/lib/stevens-notes/answer';
 import {
   ask,
+  canLookFurther,
   countOpened,
   isBusy,
+  lookFurther,
   markUsed,
   type Turn,
   useConversation,
@@ -169,8 +171,12 @@ function sample(topic: number): Answer {
     })),
     next: [],
     topic: '',
+    partial: false,
   };
 }
+
+/** The chip that looks further into a partial answer. */
+const LOOK_FURTHER = 'Look further';
 
 /** The stills' one turn: the sample answer to the preview question. */
 const STILL: readonly Turn[] = [
@@ -291,6 +297,8 @@ export function StevensNotes({
   const token = useRef(0);
   /** Where the newest question was asked from, for its flight. */
   const from = useRef<DOMRect | null>(null);
+  /** Whether this screen has shown the conversation it opened on. */
+  const shown = useRef(false);
   /** The last turn and phase the dial was set for. */
   const dialFor = useRef<string | null>(null);
   const screen = useRef<HTMLDivElement>(null);
@@ -322,6 +330,14 @@ export function StevensNotes({
     from.current = origin?.getBoundingClientRect() ?? null;
     setQuery('');
     void ask(asked, preset >= 0 ? preset : findTopic(asked), auto);
+  };
+
+  /** Looks further into the last answer, flying the chip in. */
+  const further = (origin: HTMLElement) => {
+    if (isBusy()) return;
+    token.current++;
+    from.current = origin.getBoundingClientRect();
+    lookFurther();
   };
 
   /** The still for Envision and Build: one answer, dial at rest. */
@@ -440,10 +456,14 @@ export function StevensNotes({
   }, [turns, busy]);
 
   // Opened with a conversation already there: show its latest question.
+  // The saved turns arrive just after the first render, so this waits for
+  // them, once. A question being answered is followed by the effect above.
   useEffect(() => {
-    if (live && conversation.turns.length) follow('instant');
+    if (!live || shown.current || !last) return;
+    shown.current = true;
+    if (last.phase === 'done') follow('instant');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [live]);
+  }, [live, last?.id]);
 
   // Fades the answer's foot while there's more to scroll (design: .more).
   useEffect(() => {
@@ -499,11 +519,12 @@ export function StevensNotes({
           ? 'source'
           : 'sources';
   const active = last?.answer ? last.topic : -1;
-  // Follow-ups from the last answer; the starters before there is one.
+  // Follow-ups from the last answer (led by "Look further" when it told
+  // only part of the story); the starters before there is one.
   const chips = busy
     ? []
-    : last?.answer?.next.length
-      ? last.answer.next
+    : last?.answer?.next.length || canLookFurther(last)
+      ? [...(canLookFurther(last) ? [LOOK_FURTHER] : []), ...last!.answer!.next]
       : CHIPS.map((i) => TOPICS[i]!.question);
 
   return (
@@ -597,7 +618,7 @@ export function StevensNotes({
               {turns.map((turn) => (
                 <div key={turn.id} className={styles.result}>
                   <p className={cn(styles.asked, 'text-lg/[1.4]')}>
-                    {turn.question}
+                    {turn.further ? LOOK_FURTHER : turn.question}
                   </p>
                   {turn.answer || turn.error ? null : (
                     <p className={cn(styles.wait, 'text-lg/[1.5]')}>
@@ -625,7 +646,11 @@ export function StevensNotes({
                   key={chip}
                   type="button"
                   className="text-ui"
-                  onClick={(event) => send(chip, event.currentTarget)}
+                  onClick={(event) =>
+                    chip === LOOK_FURTHER
+                      ? further(event.currentTarget)
+                      : send(chip, event.currentTarget)
+                  }
                 >
                   {chip}
                 </button>

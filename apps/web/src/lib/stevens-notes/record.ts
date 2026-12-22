@@ -24,7 +24,8 @@ export interface Saved {
 }
 
 /** What can happen, as counted in `events`. */
-export type EventKind = 'answered' | 'no match' | 'opened episode';
+export type EventKind =
+  'answered' | 'no match' | 'looked further' | 'opened episode';
 
 const ENV = process.env.VERCEL_ENV ?? 'development';
 /** Longest topic kept, in characters. */
@@ -71,6 +72,25 @@ export async function recordAnswer(
       DO UPDATE SET asked = topics.asked + 1, last_asked = now()
     RETURNING asked`;
   return { topic: name, asked: Number(row?.asked ?? 1) };
+}
+
+/**
+ * Counts a look further: an event, and the topic's count as it stands
+ * (the question was already counted when first asked).
+ */
+export async function recordFurther(
+  topic: string,
+  cited: number
+): Promise<Saved> {
+  const sql = db();
+  const name = cleanTopic(topic);
+  const [row] = await sql`
+    WITH logged AS (
+      INSERT INTO events (env, kind, sources)
+      VALUES (${ENV}, 'looked further', ${cited})
+    )
+    SELECT asked FROM topics WHERE env = ${ENV} AND topic = ${name}`;
+  return { topic: name || null, asked: Number(row?.asked ?? 0) };
 }
 
 /** Counts an episode opened from an answer. */

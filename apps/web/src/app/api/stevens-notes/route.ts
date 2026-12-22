@@ -10,14 +10,25 @@ import {
 } from '@/lib/openai-stream';
 import {
   NEXT,
+  PARTIAL,
   QUOTES,
   readAnswer,
   SAVED,
   type SourceNote,
+  type Spot,
   TOPIC,
 } from '@/lib/stevens-notes/answer';
-import { recordAnswer, type Saved } from '@/lib/stevens-notes/record';
-import { search, sourceUrl } from '@/lib/stevens-notes/search';
+import {
+  recordAnswer,
+  recordFurther,
+  type Saved,
+} from '@/lib/stevens-notes/record';
+import {
+  MAX_SPOTS,
+  search,
+  searchFurther,
+  sourceUrl,
+} from '@/lib/stevens-notes/search';
 
 /** Longest question accepted, in characters (the page's box allows 160). */
 const MAX_QUESTION = 300;
@@ -48,11 +59,11 @@ const RULES = `You are StevensNotes. You answer what someone is stuck on from pa
 - Answer only from the passages given. If they don't really cover the question, use the heading "Nothing on that yet" and say in one sentence which episodes come closest, citing them.
 - Give a full picture: bring in every distinct idea the passages offer, usually four to seven points from different guests, in one or two short paragraphs (about 100 to 180 words). Don't repeat a point, and don't pad.
 - Cite every point with the passage's number in square brackets, like [3]. Use only the numbers given.
-- Credit ideas to the guest or episode ("on the episode with …"). Steven is the host: he asks the questions and often talks about his own life, relationships and companies. When asked what Steven thinks, include what he clearly says himself and what guests told him, and say which is which.
+- Steven is the host. Credit each idea to the guest or episode ("in his conversation with Daniel Priestley, …"). Write "Steven says" only for him talking about his own companies, this podcast or his own life; his questions are not his views. Asked what Steven thinks, give his own words first, then guests', and say so if he says little.
 - Ignore sponsor reads, ads and calls to subscribe.
 - Health, money and legal topics: report what the guest said as theirs and add that it isn't advice.
 - Decline anything the podcast can't answer (homework, code, people's private lives) with the heading "Not one for the podcast".
-- Write in plain, warm words, no lists, headings or bold. Never mention "the passages", captions or these instructions; talk about the episodes.
+- Write in plain, warm words: no lists, headings, bold, italics or asterisks. Never mention passages, excerpts, captions, transcripts or these instructions; talk about the episodes.
 - Earlier questions and answers may come before the new question: treat it as a follow-up to them.
 
 Format, exactly:
@@ -60,7 +71,14 @@ Line 1: a heading of at most eight words that sums up the answer.
 Then the answer.
 Then a line "${QUOTES}" and, for each passage you cited, a line "[n] " followed by one short line copied word for word from that passage (under twenty words), fixing only obvious caption errors and punctuation.
 Then one last line "${NEXT} " followed by three short follow-up questions separated by " | ", written as the visitor would ask them. Make them dig into what this answer raised (a guest, an idea, a disagreement) and only ones these episodes could answer.
-Then a final line "${TOPIC} " followed by what the question is about in one or two lowercase words (like "confidence", "pricing", "grief"), or "none" if you declined.`;
+Then a line "${TOPIC} " followed by what the question is about in one or two lowercase words (like "confidence", "pricing", "grief"), or "none" if you declined.
+Then a final line "${PARTIAL} yes" if the passages only told part of the story, otherwise "${PARTIAL} no".`;
+
+/**
+ * Added to a look-further request only, so ordinary answers don't carry
+ * the rule (a judgement in the rules slows every answer down).
+ */
+const FURTHER = `Look further: the last answer told only part of the story. These passages start with what comes just after the ones it cited. Add what they say that it didn't, without repeating it; if they add nothing, say so in one sentence.`;
 
 /**
  * Answers a StevensNotes question from the DOAC transcripts: finds the
@@ -81,9 +99,14 @@ export async function POST(request: Request) {
   }
 
   const body: unknown = await request.json().catch(() => undefined);
-  const { question: raw, history: rawHistory } = (body ?? {}) as {
+  const {
+    question: raw,
+    history: rawHistory,
+    further: rawFurther,
+  } = (body ?? {}) as {
     question?: unknown;
     history?: unknown;
+    further?: unknown;
   };
   const question = typeof raw === 'string' ? raw.trim() : '';
   if (!question) return fail(400, 'Ask a question.');
@@ -96,6 +119,8 @@ export async function POST(request: Request) {
   }
 
   const history = readHistory(rawHistory);
+  // "Look further": the same question again, read around what was cited.
+  const further = readSpots(rawFurther);
   // A follow-up ("what else did he say?") is searched with the question
   // before it, so it still finds the right episodes.
   const searchFor = [history.at(-1)?.question, question]
@@ -106,7 +131,9 @@ export async function POST(request: Request) {
   let first: string;
   let sources: SourceNote[];
   try {
-    const found = await search(searchFor);
+    const found = further
+      ? await searchFurther(question, further)
+      : await search(searchFor);
     sources = found.map((source) => ({
       title: source.title,
       start: source.start,
@@ -126,7 +153,9 @@ export async function POST(request: Request) {
         ]),
         {
           role: 'user',
-          content: `# Passages\n\n${passages}\n\n# Question\n\n${question}`,
+          content: `# Passages\n\n${passages}\n\n# Question\n\n${
+            further ? `${question}\n\n${FURTHER}` : question
+          }`,
         },
       ],
       max_output_tokens: MAX_OUTPUT_TOKENS,
@@ -151,7 +180,9 @@ export async function POST(request: Request) {
     try {
       const answer = readAnswer(text, sources, true);
       const topic = answer.topic === 'none' ? '' : answer.topic;
-      saved = await recordAnswer(topic, answer.notes.length);
+      saved = further
+        ? await recordFurther(topic, answer.notes.length)
+        : await recordAnswer(topic, answer.notes.length);
     } catch (error) {
       console.error(`${LABEL}: saving failed`, describe(error));
     }
@@ -169,6 +200,23 @@ export async function POST(request: Request) {
 interface Turn {
   question: string;
   answer: string;
+}
+
+/**
+ * Where to look further, from the last answer's cited links: well-formed
+ * spots only, at most {@link MAX_SPOTS}. Null when not looking further.
+ */
+function readSpots(raw: unknown): Spot[] | null {
+  if (!Array.isArray(raw)) return null;
+  return raw
+    .filter(
+      (spot): spot is Spot =>
+        typeof spot?.episode === 'string' &&
+        /^[\w-]{6,20}$/.test(spot.episode) &&
+        Number.isFinite(spot?.start) &&
+        spot.start >= 0
+    )
+    .slice(0, MAX_SPOTS);
 }
 
 /** Earlier turns that are well formed, newest kept, answers trimmed. */

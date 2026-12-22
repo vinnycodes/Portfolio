@@ -9,7 +9,9 @@
  *    answer citing passages as `[n]`, then a line `Quotes:` and one line
  *    per cited passage, `[n] the line quoted from it`, then a line
  *    `Next questions: A? | B? | C?` with follow-ups, and last a line
- *    `Topic: confidence` naming what it's about.
+ *    `Topic: confidence` naming what it's about, and `Partial: yes` (or
+ *    `no`): whether the passages only told part of the story, so the page
+ *    offers to look further.
  * 3. Once the answer is done, a line starting with {@link SAVED} and
  *    JSON, `{"saved":{"topic":…,"asked":…}}`, or `{"saved":null}` when
  *    nothing could be saved (lib/stevens-notes/record.ts).
@@ -50,14 +52,25 @@ export interface Answer {
   next: string[];
   /** What it's about in a word or two, once done; `''` if not given. */
   topic: string;
+  /** The passages only told part of the story, once done. */
+  partial: boolean;
+}
+
+/** Where a cited passage is, read back from its link. */
+export interface Spot {
+  episode: string;
+  /** Seconds from the start of the episode. */
+  start: number;
 }
 
 /** Where the quotes start in the model's answer. */
 export const QUOTES = 'Quotes:';
 /** Where the follow-up questions start, after the quotes. */
 export const NEXT = 'Next questions:';
-/** The answer's topic, on the model's last line. */
+/** The answer's topic, on the model's last lines. */
 export const TOPIC = 'Topic:';
+/** Whether the answer is only part of the story, after the topic. */
+export const PARTIAL = 'Partial:';
 /**
  * Starts the route's last line, after the model's text: the ASCII record
  * separator, which never turns up in an answer.
@@ -123,9 +136,16 @@ export function readAnswer(
   const newline = body.indexOf('\n');
   const heading = (newline < 0 ? body : body.slice(0, newline))
     .replace(/^#+\s*/, '')
-    .replace(/\*\*/g, '')
+    .replace(/\*/g, '')
     .trim();
-  let answer = newline < 0 ? '' : body.slice(newline + 1).trim();
+  // No markdown on the page: emphasis asterisks are dropped.
+  let answer =
+    newline < 0
+      ? ''
+      : body
+          .slice(newline + 1)
+          .replace(/\*/g, '')
+          .trim();
   if (!done) answer = answer.replace(/\[\d*$/, '').trimEnd();
 
   // Cited sources in the order first cited, numbered from 1.
@@ -165,15 +185,24 @@ export function readAnswer(
           .replace(/[."“”]/g, '')
           .trim()
       : '';
+  const partialAt = raw.search(/^\s*partial:/im);
+  const partial = done && /^\s*partial:\s*yes/im.test(raw);
+  const tail = [topicAt, partialAt].filter((at) => at > nextAt);
   const next =
     done && nextAt >= 0
       ? raw
-          .slice(nextAt, topicAt > nextAt ? topicAt : undefined)
+          .slice(nextAt, tail.length ? Math.min(...tail) : undefined)
           .replace(/^next questions?:/i, '')
           .split('|')
           .map((question) => question.trim().replace(/^["“]|["”]$/g, ''))
           .filter(Boolean)
           .slice(0, 3)
       : [];
-  return { heading, answer, notes, next, topic };
+  return { heading, answer, notes, next, topic, partial };
+}
+
+/** The episode and second a source link points at, or null. */
+export function spotOf(url: string): Spot | null {
+  const match = url.match(/[?&]v=([\w-]+)&t=(\d+)s/);
+  return match ? { episode: match[1]!, start: Number(match[2]) } : null;
 }
