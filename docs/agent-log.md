@@ -4,6 +4,32 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - Lighter particles on phones
+
+### What
+
+- On the FlightStory page (words mode), phones under 820px now use 1,600
+  particles for the headline, down from 2,600. Of those, 700 stay for
+  the side field, down from 1,100. Desktop and the home page are
+  unchanged.
+- The slow-device fallback now steps in below about 35 frames a second
+  (an average frame over 28ms), checked from 2.5s in. Before, it waited
+  for 16 frames a second, from 5s in. It drops the extra particles and
+  shows the real words.
+
+### Learnings
+
+- The old 60ms bar let a phone at 30 frames a second keep all 2,600
+  particles and stutter.
+
+### Pitfalls
+
+- The hidden in-app browser runs at a few frames a second, so it always
+  takes the slow path now. Judge the full headline on a real phone or a
+  visible window.
+
+---
+
 ## 2026-12-21 - Ask Vinny: decision and Prismic models
 
 ### What

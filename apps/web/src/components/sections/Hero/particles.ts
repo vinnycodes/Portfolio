@@ -294,8 +294,11 @@ export function startParticles(
   }
 
   layout();
-  const keep = W < 820 ? 1100 : 2100;
-  const count = words ? (W < 820 ? 2600 : 5600) : keep;
+  const phone = W < 820;
+  // Words mode on a phone: fewer, since the headline is small and phones
+  // are slower (1,600 still fill its letters; 700 stay for the field).
+  const keep = words && phone ? 700 : phone ? 1100 : 2100;
+  const count = words ? (phone ? 1600 : 5600) : keep;
   for (let i = 0; i < count; i++) {
     const a = Math.random() * 6.2832;
     const u = (a / 6.2832 + 200 / 360) % 1;
@@ -425,7 +428,8 @@ export function startParticles(
       if (prevFrame && now - prevFrame < 400)
         frameAvg += (now - prevFrame - frameAvg) * 0.02;
       prevFrame = now;
-      if (!slow && t > 5 && frameAvg > 60) {
+      // Below about 35 frames a second, judged from 2.5s in.
+      if (!slow && t > 2.5 && frameAvg > 28) {
         slow = true;
         P = P.filter((q) => !q.extra);
         anchor.toggleAttribute('data-slow', true);
