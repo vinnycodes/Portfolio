@@ -47,114 +47,6 @@ type ContentRelationshipFieldWithData<
 }[Exclude<TCustomType[number], string>["id"]];
 
 /**
- * Item in *Book → Lessons*
- */
-export interface BookDocumentDataLessonsItem {
-	/**
-	 * Lesson field in *Book → Lessons*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: book.lessons[].lesson
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	lesson: prismic.KeyTextField;
-}
-
-/**
- * Content for Book documents
- */
-interface BookDocumentData {
-	/**
-	 * Title field in *Book*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: book.title
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	title: prismic.KeyTextField;
-	
-	/**
-	 * Author field in *Book*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: book.author
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	author: prismic.KeyTextField;
-	
-	/**
-	 * Where to read more field in *Book*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: book.link
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
-	
-	/**
-	 * What it is about field in *Book*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: book.note
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	note: prismic.KeyTextField;
-	
-	/**
-	 * Why I picked it up field in *Book*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: book.why
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	why: prismic.KeyTextField;
-	
-	/**
-	 * Lessons field in *Book*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: book.lessons[]
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	lessons: prismic.GroupField<Simplify<BookDocumentDataLessonsItem>>;
-	
-	/**
-	 * How I am applying it field in *Book*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: book.applying
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	applying: prismic.KeyTextField;
-}
-
-/**
- * Book document from Prismic
- *
- * - **API ID**: `book`
- * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/content-modeling
- *
- * @typeParam Lang - Language API ID of the document.
- */
-export type BookDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<BookDocumentData>, "book", Lang>;
-
-/**
  * Item in *Current inspiration → Groups → Links*
  */
 export interface CurrentInspirationDocumentDataGroupsLinksItem {
@@ -436,69 +328,6 @@ interface HomepageDocumentData {
  * @typeParam Lang - Language API ID of the document.
  */
 export type HomepageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomepageDocumentData>, "homepage", Lang>;
-
-/**
- * Item in *Inspiration group → Links*
- */
-export interface InspirationGroupDocumentDataLinksItem {
-	/**
-	 * Label field in *Inspiration group → Links*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: inspiration_group.links[].label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	label: prismic.KeyTextField;
-	
-	/**
-	 * Link field in *Inspiration group → Links*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: inspiration_group.links[].link
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
-}
-
-/**
- * Content for Inspiration group documents
- */
-interface InspirationGroupDocumentData {
-	/**
-	 * Heading field in *Inspiration group*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: inspiration_group.heading
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	heading: prismic.KeyTextField;
-	
-	/**
-	 * Links field in *Inspiration group*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: inspiration_group.links[]
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	links: prismic.GroupField<Simplify<InspirationGroupDocumentDataLinksItem>>;
-}
-
-/**
- * Inspiration group document from Prismic
- *
- * - **API ID**: `inspiration_group`
- * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/content-modeling
- *
- * @typeParam Lang - Language API ID of the document.
- */
-export type InspirationGroupDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<InspirationGroupDocumentData>, "inspiration_group", Lang>;
 
 /**
  * Content for Note documents
@@ -999,68 +828,7 @@ interface SideProjectDocumentData {
  */
 export type SideProjectDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<SideProjectDocumentData>, "side_project", Lang>;
 
-/**
- * Content for Timeline entry documents
- */
-interface TimelineEntryDocumentData {
-	/**
-	 * Kind field in *Timeline entry*
-	 *
-	 * - **Field Type**: Select
-	 * - **Placeholder**: *None*
-	 * - **Default Value**: Experience
-	 * - **API ID Path**: timeline_entry.kind
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/select
-	 */
-	kind: prismic.SelectField<"Experience" | "Award", "filled">;
-	
-	/**
-	 * Title field in *Timeline entry*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Company or award
-	 * - **API ID Path**: timeline_entry.title
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	title: prismic.KeyTextField;
-	
-	/**
-	 * Subtitle field in *Timeline entry*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Role or organization
-	 * - **API ID Path**: timeline_entry.subtitle
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	subtitle: prismic.KeyTextField;
-	
-	/**
-	 * Period field in *Timeline entry*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: 2024 – now
-	 * - **API ID Path**: timeline_entry.period
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	period: prismic.KeyTextField;
-}
-
-/**
- * Timeline entry document from Prismic
- *
- * - **API ID**: `timeline_entry`
- * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/content-modeling
- *
- * @typeParam Lang - Language API ID of the document.
- */
-export type TimelineEntryDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<TimelineEntryDocumentData>, "timeline_entry", Lang>;
-
-export type AllDocumentTypes = BookDocument | CurrentInspirationDocument | CurrentNotesDocument | CurrentReadsDocument | GlobalsDocument | HomepageDocument | InspirationGroupDocument | NoteDocument | ProjectDocument | ReadDocument | SideProjectDocument | TimelineEntryDocument;
+export type AllDocumentTypes = CurrentInspirationDocument | CurrentNotesDocument | CurrentReadsDocument | GlobalsDocument | HomepageDocument | NoteDocument | ProjectDocument | ReadDocument | SideProjectDocument;
 
 /**
  * Item in *About → Default → Primary → Experience (most recent first)*
@@ -1830,9 +1598,6 @@ declare module "@prismicio/client" {
 	
 	namespace Content {
 		export type {
-			BookDocument,
-			BookDocumentData,
-			BookDocumentDataLessonsItem,
 			CurrentInspirationDocument,
 			CurrentInspirationDocumentData,
 			CurrentInspirationDocumentDataGroupsLinksItem,
@@ -1848,9 +1613,6 @@ declare module "@prismicio/client" {
 			HomepageDocument,
 			HomepageDocumentData,
 			HomepageDocumentDataSlicesSlice,
-			InspirationGroupDocument,
-			InspirationGroupDocumentData,
-			InspirationGroupDocumentDataLinksItem,
 			NoteDocument,
 			NoteDocumentData,
 			ProjectDocument,
@@ -1866,8 +1628,6 @@ declare module "@prismicio/client" {
 			SideProjectDocumentDataTagsItem,
 			SideProjectDocumentDataNotesItem,
 			SideProjectDocumentDataSlicesSlice,
-			TimelineEntryDocument,
-			TimelineEntryDocumentData,
 			AllDocumentTypes,
 			AboutSlice,
 			AboutSliceDefaultPrimaryExperienceItem,
