@@ -4,6 +4,25 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - Ask Vinny: answers as long as the question needs
+
+### What
+
+- Checked every limit. Nothing was cut off mid-answer (all long tests
+  kept their follow-ups), but "two to five sentences" squeezed broad
+  questions: the CliftonStrengths walk-through became three sentences.
+- Rule: usually two to five sentences; when a question asks about
+  several things or for a full walk-through, cover each one in short
+  paragraphs. Broad answers roughly doubled (career 813 → 1,666
+  characters); simple ones are unchanged, and timing is the same (2–7s).
+- `MAX_OUTPUT_TOKENS` 700 → 2,000 as a ceiling only (it counts the
+  model's reasoning, and a cut-off answer ends silently without its
+  follow-ups). Questions may be up to 1,000 characters (was 500).
+- Kept: six earlier turns, each up to 2,000 characters, and the 1,200
+  character answer in the Email Vinny draft (a mailto link's length).
+
+---
+
 ## 2026-12-22 - Ask Vinny: friendlier when it has no exact answer
 
 ### What
