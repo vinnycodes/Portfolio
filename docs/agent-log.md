@@ -4,6 +4,49 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - FlightStory Sections
+
+### What
+
+- Built Why FlightStory (quote and tilted era cards), Role (posting lines
+  beside where they were done), Culture (answers behind paper walls that
+  tear open) and the StevensNotes concept (a working demo in a mock window
+  with a topic dial, the plan, then side projects).
+- Meltwater's row in Work shows its four highlights, with pixel-art scenes
+  converted from the design, in place of screenshots.
+- `RichText` renders Prismic rich text and shows "TODO:" copy in the
+  design's dashed placeholder box.
+- The side project card moved into `Play/SideProjectCard.tsx` so Play and
+  the concept share it.
+- The demo is set in Anton and Host Grotesk, as on steven.com, loaded with
+  `next/font` (not preloaded) as `font-poster` and `font-grotesk`.
+
+### Learnings
+
+- The highlight SVGs reuse PixelArt's frame and stepped animations, so
+  their classes map straight onto `PixelArt.module.scss`.
+- The dial's spin writes the ring's transform directly from a ref, so the
+  demo doesn't re-render every frame.
+
+### Pitfalls
+
+- The paper wall hides the original sheet instead of removing it; React
+  still owns that node until the wall unmounts.
+- Global `h3` styles set the serif; headings meant to be sans need
+  `font-sans`.
+- Still to come: the Monday brief demo, the hero redesign, and case-study
+  pages for the highlights under `/work/[slug]`.
+
+## 2026-12-21 - FlightStory Loader
+
+**What:** `getPortfolioContent` now reads the `flightstory` single instead of `homepage` and returns `FlightStoryContent`: the shared sections plus `flightStory` (hero, why, brief, highlights, role, culture, concept). `data/flightstory.ts` maps the `fs_` slices, follows FS Project links into highlights, and passes About and FAQ through `toHome`. `fs_project` was added to the linked types. Rich text fields become `RichParagraph`s (text plus bold, italic and link spans), so components still never see Prismic fields. The slice simulator now takes FlightStory slices; Why, Brief, Role, Culture and Concept draw nothing until their components exist.
+
+**Learnings:** Reusing `toHome` for the shared slices avoided copying the About and FAQ mapping. Mock content lives in the "FlightStory launch" release, so until it is published the page falls back to empty sections.
+
+**Pitfalls:** The old `hero`, `work` and `play` Home slices no longer render on this branch. Internal page links (`#brief`, `#lab`) were left out of the rich text, because Prismic web links expect URLs.
+
+---
+
 ## 2026-12-21 - FlightStory Page Models
 
 **What:** The `flightstory` branch gets its own Prismic models for a one-off version of the site at flightstory.vinnybuilds.com. `flightstory` is a single page type that replaces Home on this branch. Its slices are prefixed `fs_` (Hero, Why FlightStory, Monday brief, Work, Role, Culture, What we could build next), followed by the shared About and FAQ. `fs_project` holds the four Meltwater highlights, each shown under its parent Project. The demos' sample data (briefs, StevensNotes notes) stays in code.

@@ -1,7 +1,9 @@
 import { CaseStudyLink } from '@/components/case-study/CaseStudyLink';
 import { buttonClasses } from '@/components/ui/Button';
 import { workHref } from '@/lib/routes';
-import type { ProjectContent } from '@/types/content';
+import type { HighlightContent, ProjectContent } from '@/types/content';
+
+import { HighlightCard } from './HighlightCard';
 
 import { ProjectShot } from './ProjectShot';
 import styles from './Work.module.scss';
@@ -14,8 +16,17 @@ const SHOTS = 3;
  * summary, meta list) and a screenshot grid on the right whose first panel
  * spans both columns. "View case study" opens the overlay (see
  * {@link CaseStudyLink}). Stacks below the layout breakpoint.
+ *
+ * A project with highlights shows their cards in place of the screenshots
+ * (design: FlightStory's Meltwater row, .cg).
  */
-export function ProjectRow({ project }: { project: ProjectContent }) {
+export function ProjectRow({
+  project,
+  highlights = [],
+}: {
+  project: ProjectContent;
+  highlights?: readonly HighlightContent[];
+}) {
   const shots = Array.from({ length: SHOTS }, (_, i) => project.images[i]);
 
   return (
@@ -61,11 +72,19 @@ export function ProjectRow({ project }: { project: ProjectContent }) {
         ) : null}
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        {shots.map((image, i) => (
-          <ProjectShot key={i} image={image} wide={i === 0} />
-        ))}
-      </div>
+      {highlights.length ? (
+        <div className="grid grid-cols-2 gap-3 max-compact:grid-cols-1">
+          {highlights.map((highlight) => (
+            <HighlightCard key={highlight.slug} highlight={highlight} />
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-3">
+          {shots.map((image, i) => (
+            <ProjectShot key={i} image={image} wide={i === 0} />
+          ))}
+        </div>
+      )}
     </article>
   );
 }

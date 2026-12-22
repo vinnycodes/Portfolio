@@ -316,3 +316,127 @@ export interface Visitor {
    */
   isExample?: boolean;
 }
+
+/*
+ * The FlightStory page (flightstory branch): sections written for one job
+ * application. Its Prismic models are prefixed fs_; see data/flightstory.ts.
+ */
+
+/** A span inside a rich paragraph: bold, italic or a link. */
+export interface RichSpan {
+  type: 'strong' | 'em' | 'link';
+  /** Offsets into the paragraph's text, end exclusive. */
+  start: number;
+  end: number;
+  href?: string;
+}
+
+/** A paragraph with its bold, italic and link spans. */
+export interface RichParagraph {
+  text: string;
+  spans: readonly RichSpan[];
+}
+
+/** Where a hero card scrolls to. */
+export type FlightStoryTarget = 'about' | 'brief' | 'work' | 'play';
+
+/** One of the hero's floating cards. */
+export interface HeroCard {
+  label: string;
+  caption?: string;
+  target: FlightStoryTarget;
+}
+
+/** The FlightStory hero: a stacked title whose last word changes. */
+export interface FlightStoryHero {
+  /** Small line above the title, e.g. "I TURN". */
+  kicker: string;
+  /** The title's fixed lines, e.g. "IDEAS", "INTO". */
+  lines: readonly string[];
+  /** Cycled on click; the first renders on the server. */
+  lastWords: readonly [string, ...string[]];
+  /** Buttons to the brief demo and to the work. */
+  primaryLabel: string;
+  secondaryLabel: string;
+  location: string;
+  cards: readonly HeroCard[];
+}
+
+/** One step of the media timeline in Why FlightStory. */
+export interface Era {
+  label: string;
+  name: string;
+  text: string;
+}
+
+/** Why FlightStory: a quote over a row of eras. */
+export interface WhyContent {
+  title: string;
+  quote: string;
+  eras: readonly Era[];
+}
+
+/** The Monday brief demo's copy; its sample briefs are in code. */
+export interface BriefContent extends SectionCopy {
+  footnote: string;
+}
+
+/** A line of the job posting and where it has been done. */
+export interface RoleRow {
+  heading: string;
+  text: readonly RichParagraph[];
+}
+
+/** A culture question with its answer behind a paper wall. */
+export interface CultureQuestion {
+  question: string;
+  answer: readonly RichParagraph[];
+}
+
+/** A row of the concept's plan, e.g. "Keep it if". */
+export interface PlanRow {
+  label: string;
+  text: readonly RichParagraph[];
+}
+
+/** The product idea pitched in "What we could build next". */
+export interface ConceptContent {
+  title: string;
+  name: string;
+  intro: readonly RichParagraph[];
+  plan: readonly PlanRow[];
+  disclaimer: string;
+  /** Heading over the side projects. */
+  sideProjectsTitle: string;
+}
+
+/** The illustrations for Meltwater's highlights. */
+export type HighlightScene =
+  'cache-first' | 'monorepo' | 'connected' | 'standards';
+
+/** One piece of a project's work, with a case study of its own. */
+export interface HighlightContent extends ReviewableContent, HasCaseStudy {
+  slug: string;
+  title: string;
+  summary: string;
+  /** Slug of the project it shows under. */
+  parent?: string;
+  scene: HighlightScene;
+  tags: readonly string[];
+}
+
+/** The sections only the FlightStory page has. */
+export interface FlightStorySections {
+  hero: FlightStoryHero;
+  why: WhyContent;
+  brief: BriefContent;
+  highlights: readonly HighlightContent[];
+  role: SectionCopy & { rows: readonly RoleRow[] };
+  culture: SectionCopy & { questions: readonly CultureQuestion[] };
+  concept: ConceptContent;
+}
+
+/** The whole FlightStory page: the shared sections plus its own. */
+export interface FlightStoryContent extends PortfolioContent {
+  flightStory: FlightStorySections;
+}

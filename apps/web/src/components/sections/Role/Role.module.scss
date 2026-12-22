@@ -1,0 +1,26 @@
+// Role — what utilities can't say cleanly (ADR 008): the two-column row
+// that stacks on small screens and nudges right on hover (design: .fit).
+// Text is utilities in the component.
+
+@use 'scss' as *;
+
+@layer components {
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: space(9);
+    align-items: baseline;
+    padding-block: space(5);
+    border-bottom: var(--border-thin) solid var(--color-border);
+    transition: padding 250ms;
+
+    &:hover {
+      padding-left: space(2);
+    }
+
+    @include below($breakpoint-layout) {
+      grid-template-columns: 1fr;
+      gap: space(1.5);
+    }
+  }
+}

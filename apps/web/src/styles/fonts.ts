@@ -1,4 +1,9 @@
-import { Instrument_Serif, Inter_Tight } from 'next/font/google';
+import {
+  Anton,
+  Host_Grotesk,
+  Instrument_Serif,
+  Inter_Tight,
+} from 'next/font/google';
 
 export const instrumentSerif = Instrument_Serif({
   weight: '400',
@@ -14,4 +19,26 @@ export const interTight = Inter_Tight({
   variable: '--font-inter-tight',
 });
 
-export const fontVariables = `${instrumentSerif.variable} ${interTight.variable}`;
+/**
+ * The StevensNotes demo's faces, after steven.com: Anton for its poster
+ * headings and numbers, Host Grotesk for the rest. Not preloaded; the demo
+ * sits far down the page.
+ */
+export const anton = Anton({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-anton',
+});
+
+export const hostGrotesk = Host_Grotesk({
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-host-grotesk',
+});
+
+export const fontVariables = [instrumentSerif, interTight, anton, hostGrotesk]
+  .map((font) => font.variable)
+  .join(' ');

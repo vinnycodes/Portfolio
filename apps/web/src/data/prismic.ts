@@ -17,26 +17,27 @@ import type {
  * shapes in types/content.ts, so components never see Prismic's fields.
  */
 
-type Text = prismic.KeyTextField;
-type Row<K extends string> = Record<K, Text>;
+export type Text = prismic.KeyTextField;
+export type Row<K extends string> = Record<K, Text>;
 
 /** Everything entered in Prismic is real content, unlike the mock. */
-const verified = { status: 'verified' } as const;
+export const verified = { status: 'verified' } as const;
 
 /** A text field as a string; empty is "". */
-const text = (field: Text) => field ?? '';
+export const text = (field: Text) => field ?? '';
 
 /** A text field, or undefined when empty, for optional properties. */
-const optional = (field: Text) => field || undefined;
+export const optional = (field: Text) => field || undefined;
 
 /**
  * A group, rich text or slice zone as an array. Prismic leaves out fields
  * a document never stored, e.g. one published before the field was added.
  */
-const list = <T>(items: readonly T[] | undefined): readonly T[] => items ?? [];
+export const list = <T>(items: readonly T[] | undefined): readonly T[] =>
+  items ?? [];
 
 /** One text column of a group as strings, skipping empty rows. */
-const column = <K extends string>(rows: readonly Row<K>[], key: K) =>
+export const column = <K extends string>(rows: readonly Row<K>[], key: K) =>
   list(rows)
     .map((row) => text(row[key]))
     .filter(Boolean);
@@ -55,7 +56,7 @@ const paragraphs = (field: prismic.RichTextField) =>
 const url = (field: prismic.LinkField) => prismic.asLink(field) ?? undefined;
 
 /** A headline whose middle word cycles; undefined without any word. */
-function headline(
+export function headline(
   before: Text,
   rows: readonly Row<'word'>[],
   after: Text
@@ -132,7 +133,7 @@ export type Linked = ReadonlyMap<string, prismic.PrismicDocument>;
  * The document a content relationship points to, if it is published and
  * of type `T`; an unpublished or deleted link resolves to nothing.
  */
-function follow<T extends prismic.PrismicDocument>(
+export function follow<T extends prismic.PrismicDocument>(
   field: prismic.ContentRelationshipField | undefined,
   linked: Linked,
   type: T['type']
@@ -143,7 +144,7 @@ function follow<T extends prismic.PrismicDocument>(
 }
 
 /** The documents a column of relationships points to, in the order listed. */
-function followAll<T extends prismic.PrismicDocument, K extends string>(
+export function followAll<T extends prismic.PrismicDocument, K extends string>(
   rows: readonly Record<K, prismic.ContentRelationshipField>[] | undefined,
   key: K,
   linked: Linked,

@@ -1,0 +1,374 @@
+// StevensNotes concept — what utilities can't say cleanly (ADR 008): the
+// mock browser window and the dark StevensNotes screen inside it (design:
+// .mwin.snbox, .snk), whose children are styled from here because they
+// are many and stateful (busy spinner, staggered answer, pen underline,
+// the dial's spin). Type sizes and weights are utilities in the components.
+
+@use 'scss' as *;
+
+$ink: #141414;
+$red: #ff5a47;
+$soft-red: #ff7a69;
+$grey: #a6a6a6;
+$line: #333;
+
+@layer components {
+  .window {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-surface-solid);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: 1rem;
+    box-shadow: 0 30px 70px -36px rgb(124 92 255 / 55%);
+  }
+
+  .chrome {
+    display: flex;
+    gap: space(1.5);
+    align-items: center;
+    padding: space(2.5) space(3.5);
+    border-bottom: var(--border-thin) solid var(--color-border);
+
+    i {
+      width: 0.625rem;
+      height: 0.625rem;
+      background: var(--color-border-strong);
+      border-radius: 50%;
+    }
+  }
+
+  .screen {
+    display: flex;
+    flex-direction: column;
+    height: clamp(32.5rem, calc(100svh - 10.625rem), 43.75rem);
+    padding: space(6) space(7.5) 0;
+    color: var(--color-white);
+    background: $ink;
+
+    @include below($breakpoint-layout) {
+      display: block;
+      height: min(82svh, 47.5rem);
+      padding: space(5) space(5) space(7);
+      overflow-y: auto;
+    }
+  }
+
+  .grid {
+    display: grid;
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: space(11);
+    min-height: 0;
+    padding-top: space(7.5);
+
+    @include below($breakpoint-layout) {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding-top: space(5);
+    }
+  }
+
+  .ask {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    @include below($breakpoint-layout) {
+      display: block;
+    }
+  }
+
+  .field {
+    display: flex;
+    gap: space(2.5);
+    align-items: center;
+    padding: space(1.5) space(1.5) space(1.5) space(5.5);
+    margin: space(4.5) 0 space(3.5);
+    border: 1.5px solid #6b6b6b;
+    border-radius: 999px;
+    transition: border-color 200ms;
+
+    &:focus-within {
+      border-color: var(--color-white);
+    }
+
+    input::placeholder {
+      color: $grey;
+    }
+  }
+
+  .go {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    color: $ink;
+    cursor: pointer;
+    background: var(--color-white);
+    border-radius: 50%;
+    transition: background 200ms;
+
+    &:hover {
+      background: $red;
+    }
+  }
+
+  .answer {
+    flex: 1;
+    min-height: 0;
+    padding: space(5.5) space(3) space(7.5) 0;
+    margin-top: space(2);
+    overflow-y: auto;
+    border-top: var(--border-thin) solid $line;
+    outline: 0;
+    scrollbar-color: #6b6b6b transparent;
+    scrollbar-width: thin;
+
+    &:focus-visible {
+      border-color: var(--color-white);
+    }
+
+    @include below($breakpoint-layout) {
+      padding-right: 0;
+      overflow: visible;
+    }
+  }
+
+  .result {
+    margin-bottom: space(5.5);
+
+    > * {
+      animation: rise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @for $i from 2 through 4 {
+      > :nth-child(#{$i}) {
+        animation-delay: ($i - 1) * 80ms;
+      }
+    }
+
+    > svg {
+      display: block;
+      width: min(16.25rem, 65%);
+      margin: space(1.5) 0 space(3.5);
+
+      path {
+        fill: none;
+        stroke: $red;
+        stroke-dasharray: 1;
+        stroke-linecap: round;
+        stroke-width: 5;
+        animation: pen 900ms 300ms cubic-bezier(0.5, 0, 0.2, 1) both;
+      }
+    }
+
+    p {
+      max-width: 52ch;
+      margin: 0 0 space(4);
+      color: #e6e6e6;
+    }
+
+    sup {
+      margin-left: 2px;
+      color: $soft-red;
+    }
+
+    ol {
+      display: grid;
+      gap: space(2);
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: 1.375rem 1fr;
+      gap: space(1) space(2);
+      padding: space(3) space(3.5);
+      background: #1f1f1f;
+      border-radius: 0.75rem;
+
+      b {
+        color: $soft-red;
+      }
+
+      span {
+        grid-column: 2;
+        color: $grey;
+      }
+    }
+  }
+
+  .wait {
+    display: flex;
+    gap: space(3);
+    align-items: center;
+    color: #cfcfcf;
+
+    &::before {
+      width: 1rem;
+      height: 1rem;
+      content: '';
+      border: 2px solid #4a4a4a;
+      border-top-color: $red;
+      border-radius: 50%;
+      animation: turn 700ms linear infinite;
+    }
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2);
+
+    button {
+      min-height: 2.375rem;
+      padding: 0 space(3.5);
+      color: #cfcfcf;
+      cursor: pointer;
+      border: var(--border-thin) solid #4a4a4a;
+      border-radius: 99px;
+      transition:
+        background 200ms,
+        color 200ms;
+
+      &:hover {
+        color: $ink;
+        background: var(--color-white);
+      }
+    }
+  }
+
+  .dialWrap {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding-bottom: space(6.5);
+
+    @include below($breakpoint-layout) {
+      display: block;
+      order: -1;
+      padding: 0 0 space(4.5);
+    }
+  }
+
+  .dial {
+    display: block;
+    width: 100%;
+    max-width: 32.5rem;
+    max-height: 100%;
+    margin: auto;
+    overflow: visible;
+
+    @include below($breakpoint-layout) {
+      max-width: 15rem;
+    }
+
+    @include below($breakpoint-compact) {
+      max-width: 10.625rem;
+    }
+  }
+
+  .segment {
+    cursor: pointer;
+    outline: 0;
+
+    path {
+      stroke: $ink;
+      stroke-width: 7;
+      transition: filter 300ms;
+    }
+
+    text {
+      fill: #a9a9a9;
+      transition: fill 400ms;
+    }
+
+    &:hover path {
+      filter: brightness(1.35);
+    }
+
+    &:focus-visible path {
+      stroke: var(--color-white);
+      stroke-width: 3;
+    }
+
+    &[data-on] text {
+      fill: var(--color-white);
+    }
+  }
+
+  .count {
+    fill: var(--color-white);
+  }
+
+  .caption {
+    fill: $grey;
+  }
+
+  .arc {
+    fill: none;
+    stroke: #777;
+    stroke-dasharray: 180 1500;
+    stroke-width: 1.2;
+    transform-origin: 280px 280px;
+    animation: turn 14s linear infinite;
+
+    [data-state='busy'] & {
+      stroke: $red;
+      stroke-width: 3;
+      animation-duration: 1s;
+    }
+  }
+
+  // The plan under the demo (design: .sn dl).
+  .plan {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: space(6);
+    padding-top: space(5);
+    margin-top: space(7);
+    border-top: var(--border-thin) solid var(--color-border);
+
+    @include below($breakpoint-layout) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include below($breakpoint-compact) {
+      grid-template-columns: 1fr;
+      gap: space(4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .result > *,
+    .result > svg path,
+    .arc {
+      animation: none;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes pen {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

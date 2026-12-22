@@ -1,0 +1,84 @@
+// Culture — what utilities can't say cleanly (ADR 008): the paper wall
+// (design: .wall). The sheet dents under the pointer with a shadow that
+// follows it (--x, --y set by PaperWall), and the wall gives the shards
+// depth to fall into. Text is utilities in the components.
+
+@use 'scss' as *;
+
+@layer components {
+  .wall {
+    position: relative;
+    height: 18.125rem;
+    overflow: clip;
+    overflow-clip-margin: 0;
+    background: var(--color-surface-solid);
+    border: var(--border-thin) solid var(--color-border);
+    perspective: 700px;
+
+    @include below($breakpoint-layout) {
+      height: auto;
+      min-height: 12.5rem;
+    }
+  }
+
+  .button {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    transform-style: preserve-3d;
+    touch-action: manipulation;
+  }
+
+  .sheet {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    color: var(--color-white);
+    text-align: left;
+    transform-origin: var(--x, 50%) var(--y, 50%);
+    transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    b {
+      padding-left: space(3.5);
+    }
+
+    b:nth-child(even) {
+      padding-left: space(16);
+    }
+
+    b:first-child {
+      padding-top: space(2);
+    }
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background: radial-gradient(
+        circle at var(--x, 50%) var(--y, 50%),
+        rgb(0 0 0 / 60%),
+        rgb(0 0 0 / 28%) 45px,
+        rgb(255 255 255 / 14%) 95px,
+        transparent 135px
+      );
+      opacity: 0;
+      transition: opacity 200ms;
+    }
+  }
+
+  .button:hover .sheet::after,
+  .button:focus-visible .sheet::after {
+    opacity: 0.4;
+  }
+
+  .pressed .sheet {
+    transform: scale(0.965);
+
+    &::after {
+      opacity: 1;
+    }
+  }
+}

@@ -28,6 +28,9 @@
   --font-display:
     var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  /* The StevensNotes demo (after steven.com). */
+  --font-poster: var(--font-anton), Impact, sans-serif;
+  --font-grotesk: var(--font-host-grotesk), var(--font-sans);
   /* Arrows (→ ↗). Inter Tight's latin subset lacks them, and its fallback
      draws Arial's long arrows; the design lands on the system font's. */
   --font-symbol: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -119,6 +122,9 @@
   --color-cyan: #3de0ff;
   /* Live status dot (hero visitors). */
   --color-live: #3ddc84;
+  /* FlightStory's poster colors (era cards, hero cards). */
+  --color-fs-orange: #ffa62b;
+  --color-fs-violet: #5a37ff;
 
   /* Semantic color (light). */
   --color-canvas: #f5f3ef;

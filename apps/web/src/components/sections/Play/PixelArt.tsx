@@ -11,7 +11,7 @@ import type { PixelScene } from '@/types/content';
 import styles from './PixelArt.module.scss';
 
 /** Shared <svg> frame: 160×80 grid, crisp pixels. */
-function Frame({ children }: { children: ReactNode }) {
+export function Frame({ children }: { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 160 80"

@@ -10,7 +10,6 @@ import { SectionBlock } from '@/components/case-study/CaseStudy';
 import { Faq } from '@/components/layout/Footer/Faq';
 import { About } from '@/components/sections/About';
 import { Hero } from '@/components/sections/Hero';
-import { Play } from '@/components/sections/Play';
 import { Work } from '@/components/sections/Work';
 import { getSimulatedContent } from '@/data/portfolio';
 import { toSections } from '@/data/prismic';
@@ -19,7 +18,18 @@ export const metadata: Metadata = { title: 'Slice simulator' };
 
 type CaseStudySlice = Content.ProjectDocument['data']['slices'][number];
 
-const HOME_SLICES = new Set(['hero', 'work', 'play', 'about', 'faq']);
+/** The FlightStory page's slices; the rest are case-study slices. */
+const PAGE_SLICES = new Set([
+  'fs_hero',
+  'fs_why',
+  'fs_brief',
+  'fs_work',
+  'fs_role',
+  'fs_culture',
+  'fs_concept',
+  'about',
+  'faq',
+]);
 
 /**
  * Live slice previews for Prismic's Page Builder. Prismic loads this page
@@ -32,16 +42,16 @@ export default async function SliceSimulatorPage({
   searchParams,
 }: SliceSimulatorParams) {
   const slices = getSlices((await searchParams).state);
-  const home = slices.filter((slice) =>
-    HOME_SLICES.has(slice.slice_type)
-  ) as Content.HomepageDocument['data']['slices'];
-  const content = await getSimulatedContent(home);
+  const page = slices.filter((slice) =>
+    PAGE_SLICES.has(slice.slice_type)
+  ) as Content.FlightstoryDocument['data']['slices'];
+  const content = await getSimulatedContent(page);
 
   return (
     <SliceSimulator background="var(--color-canvas)">
       {slices.map((slice) => {
         switch (slice.slice_type) {
-          case 'hero':
+          case 'fs_hero':
             return (
               <Hero
                 key={slice.id}
@@ -50,7 +60,7 @@ export default async function SliceSimulatorPage({
                 visitors={[]}
               />
             );
-          case 'work':
+          case 'fs_work':
             return (
               <Work
                 key={slice.id}
@@ -58,19 +68,13 @@ export default async function SliceSimulatorPage({
                 projects={content.projects}
               />
             );
-          case 'play':
-            return (
-              <Play
-                key={slice.id}
-                copy={content.play}
-                sideProjects={content.sideProjects}
-                featuredSideProject={content.featuredSideProject}
-                inspiration={content.inspiration}
-                reading={content.reading}
-                notes={content.notes}
-                collections={content.collections}
-              />
-            );
+          // Drawn once their FlightStory components exist.
+          case 'fs_why':
+          case 'fs_brief':
+          case 'fs_role':
+          case 'fs_culture':
+          case 'fs_concept':
+            return null;
           case 'about':
             return (
               <About
