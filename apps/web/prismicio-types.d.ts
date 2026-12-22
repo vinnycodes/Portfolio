@@ -1699,22 +1699,22 @@ export interface FsHeroSliceDefaultPrimary {
 	/**
 	 * Main button field in *FS Hero → Default → Primary*
 	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Try a Monday brief
-	 * - **API ID Path**: fs_hero.default.primary.primary_label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 * - **Field Type**: Link
+	 * - **Placeholder**: A section such as #brief, or a URL
+	 * - **API ID Path**: fs_hero.default.primary.primary
+	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
-	primary_label: prismic.KeyTextField;
+	primary: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 	
 	/**
 	 * Second button field in *FS Hero → Default → Primary*
 	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: See the work
-	 * - **API ID Path**: fs_hero.default.primary.secondary_label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 * - **Field Type**: Link
+	 * - **Placeholder**: A section such as #work, or a URL
+	 * - **API ID Path**: fs_hero.default.primary.secondary
+	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
-	secondary_label: prismic.KeyTextField;
+	secondary: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 	
 	/**
 	 * Location field in *FS Hero → Default → Primary*

@@ -88,18 +88,24 @@
             "placeholder": ""
           }
         },
-        "primary_label": {
-          "type": "Text",
+        "primary": {
+          "type": "Link",
           "config": {
             "label": "Main button",
-            "placeholder": "Try a Monday brief"
+            "placeholder": "A section such as #brief, or a URL",
+            "allowText": true,
+            "allowTargetBlank": true,
+            "select": null
           }
         },
-        "secondary_label": {
-          "type": "Text",
+        "secondary": {
+          "type": "Link",
           "config": {
             "label": "Second button",
-            "placeholder": "See the work"
+            "placeholder": "A section such as #work, or a URL",
+            "allowText": true,
+            "allowTargetBlank": true,
+            "select": null
           }
         },
         "location": {
