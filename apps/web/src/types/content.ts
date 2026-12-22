@@ -358,6 +358,15 @@ export interface HeroCard {
   target: FlightStoryTarget;
 }
 
+/** One of the FlightStory hero's calls to action. */
+export interface HeroButton {
+  label: string;
+  /** A section anchor such as `#brief`, or any URL. */
+  href: string;
+  /** Open in a new tab, as the editor chose in Prismic. */
+  newTab: boolean;
+}
+
 /** The FlightStory hero: a stacked title whose last word changes. */
 export interface FlightStoryHero {
   /** Small line above the title, e.g. "I TURN". */
@@ -366,9 +375,10 @@ export interface FlightStoryHero {
   lines: readonly string[];
   /** Cycled on click; the first renders on the server. */
   lastWords: readonly [string, ...string[]];
-  /** Buttons to the brief demo and to the work. */
-  primaryLabel: string;
-  secondaryLabel: string;
+  /** The solid call to action; by default, to the Monday brief. */
+  primary: HeroButton;
+  /** The pill beside it; by default, to the work. */
+  secondary: HeroButton;
   location: string;
   cards: readonly HeroCard[];
 }

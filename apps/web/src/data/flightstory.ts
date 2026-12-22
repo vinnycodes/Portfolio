@@ -4,6 +4,7 @@ import type { Content } from '@prismicio/client';
 import type {
   CaseStudyTransition,
   FlightStorySections,
+  HeroButton,
   HighlightContent,
   HighlightScene,
   RichParagraph,
@@ -57,6 +58,19 @@ export function rich(field: prismic.RichTextField): RichParagraph[] {
   });
 }
 
+/**
+ * A hero button from a Prismic Link field: its text is the label and its
+ * URL the destination. A link left empty goes to `fallback`, the section
+ * the button pointed at before it was editable.
+ */
+export function button(field: prismic.LinkField, fallback: string): HeroButton {
+  return {
+    label: field.text ?? '',
+    href: prismic.asLink(field) ?? fallback,
+    newTab: 'target' in field && field.target === '_blank',
+  };
+}
+
 /** An FS Project as a highlight under its parent project. */
 export function toHighlight({
   uid,
@@ -84,8 +98,8 @@ const emptySections = (): FlightStorySections => ({
     kicker: '',
     lines: [],
     lastWords: [''],
-    primaryLabel: '',
-    secondaryLabel: '',
+    primary: { label: '', href: '#brief', newTab: false },
+    secondary: { label: '', href: '#work', newTab: false },
     location: '',
     cards: [],
   },
@@ -135,8 +149,8 @@ export function toFlightStory(
           kicker: text(p.kicker),
           lines: column(p.lines, 'line'),
           lastWords: last ? [last, ...more] : fs.hero.lastWords,
-          primaryLabel: text(p.primary_label),
-          secondaryLabel: text(p.secondary_label),
+          primary: button(p.primary, '#brief'),
+          secondary: button(p.secondary, '#work'),
           location: text(p.location),
           cards: list(p.cards).map((card) => ({
             label: text(card.label),

@@ -7,6 +7,7 @@ import { cn } from '@/lib/cn';
 import type {
   FlightStoryHero,
   FlightStoryTarget,
+  HeroButton,
   HeroCard,
   ProfileContent,
   SiteSettings,
@@ -96,6 +97,33 @@ function Card({
   );
 }
 
+/**
+ * A hero call to action. Section anchors stay plain links, so the jump
+ * glides by the page's `scroll-behavior` (styles/global.scss); a link the
+ * editor set to open in a new tab gets `noopener` with it.
+ *
+ * @see data/flightstory.ts for {@link HeroButton}'s fallbacks.
+ */
+function HeroLink({
+  button,
+  className,
+}: {
+  button: HeroButton;
+  className: string;
+}) {
+  return (
+    <a
+      href={button.href}
+      className={className}
+      {...(button.newTab
+        ? { target: '_blank', rel: 'noopener noreferrer' }
+        : {})}
+    >
+      {button.label}
+    </a>
+  );
+}
+
 interface FlightHeroProps {
   hero: FlightStoryHero;
   profile: ProfileContent;
@@ -172,12 +200,14 @@ export function FlightHero({ hero, profile, site }: FlightHeroProps) {
             {profile.introduction}
           </p>
           <div data-reveal-block="7" className="mt-5 flex flex-wrap gap-2.5">
-            <a href="#brief" className={buttonClasses('solid')}>
-              {hero.primaryLabel}
-            </a>
-            <a href="#work" className={buttonClasses('pill', 'min-h-11 px-5')}>
-              {hero.secondaryLabel}
-            </a>
+            <HeroLink
+              button={hero.primary}
+              className={buttonClasses('solid')}
+            />
+            <HeroLink
+              button={hero.secondary}
+              className={buttonClasses('pill', 'min-h-11 px-5')}
+            />
           </div>
           <p
             data-reveal-block="8"

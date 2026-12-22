@@ -4,6 +4,39 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - FlightStory hero buttons are set in Prismic
+
+### What
+
+- `fs_hero`'s `primary_label` and `secondary_label` text fields are now
+  the Link fields `primary` and `secondary`. The link's text is the
+  label and its URL the destination: a section anchor such as `#brief`,
+  or any address. New tab is allowed.
+- `data/flightstory.ts` maps each one with `button()` to a `HeroButton`
+  (`label`, `href`, `newTab`). An empty link falls back to `#brief` or
+  `#work`, the destinations hard-coded before.
+- `FlightHero` renders them through `HeroLink`. Anchors stay plain links,
+  so the global `scroll-behavior: smooth` still glides to the section.
+- The release "FlightStory hero buttons as links" fills the new fields
+  with today's labels and destinations. It is drafted, not published.
+
+### Learnings
+
+- One Link field with `allowText` holds a button's label and destination
+  together, which is simpler for the editor than two fields per button.
+- Prismic web links accept bare anchors (`#brief`); the Concept rich
+  text already stored `#play` the same way.
+
+### Pitfalls
+
+- The model was pushed before the release was published, so until it
+  is, the published hero has empty button labels (the links still fall
+  back to `#brief` and `#work`). Publish the release with the code.
+- The old `primary_label`/`secondary_label` values stay in the stored
+  document but are no longer in the model, so nothing reads them.
+
+---
+
 ## 2026-12-22 - "Show me StevensNotes" in the chats
 
 ### What

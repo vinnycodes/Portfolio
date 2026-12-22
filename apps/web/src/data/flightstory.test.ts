@@ -1,12 +1,20 @@
 import type { Content } from '@prismicio/client';
 import { describe, expect, it } from 'vitest';
 
-import { rich, toFlightStory } from './flightstory';
+import { button, rich, toFlightStory } from './flightstory';
 
 /** A document with only the fields a mapper reads. */
 const doc = <T>(fields: object) => fields as T;
 
 const link = (id: string) => ({ link_type: 'Document', id, isBroken: false });
+
+describe('button', () => {
+  it('falls back to its section when the link is empty', () => {
+    expect(button({ link_type: 'Any', text: 'See the work' }, '#work')).toEqual(
+      { label: 'See the work', href: '#work', newTab: false }
+    );
+  });
+});
 
 describe('rich', () => {
   it('keeps bold, italic and web links, and skips empty paragraphs', () => {
@@ -73,8 +81,17 @@ describe('toFlightStory', () => {
                 headline_words: [{ word: 'builder' }],
                 headline_after: '.',
                 lede: 'Hello',
-                primary_label: 'Try',
-                secondary_label: 'See',
+                primary: {
+                  link_type: 'Web',
+                  url: '#brief',
+                  text: 'Try',
+                },
+                secondary: {
+                  link_type: 'Web',
+                  url: 'https://example.com',
+                  target: '_blank',
+                  text: 'See',
+                },
                 location: 'Los Angeles',
                 cards: [{ label: 'WORK', caption: null, target: 'work' }],
               },
@@ -106,6 +123,8 @@ describe('toFlightStory', () => {
       lines: ['IDEAS', 'INTO'],
       lastWords: ['PRODUCTS', 'LAUNCHES'],
       cards: [{ label: 'WORK', caption: undefined, target: 'work' }],
+      primary: { label: 'Try', href: '#brief', newTab: false },
+      secondary: { label: 'See', href: 'https://example.com', newTab: true },
     });
     expect(home.profile.introduction).toBe('Hello');
     expect(home.profile.headline.words).toEqual(['builder']);
