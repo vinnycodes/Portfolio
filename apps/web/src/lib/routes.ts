@@ -1,3 +1,10 @@
+/**
+ * Where this site is served. Share previews need absolute URLs, and
+ * without this Vercel previews would use their own *.vercel.app address,
+ * which is behind Vercel's login, so link cards couldn't load the image.
+ */
+export const SITE_ORIGIN = 'https://flightstory.vinnybuilds.com';
+
 /** The portfolio page. */
 export const HOME_HREF = '/';
 

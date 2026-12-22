@@ -4,6 +4,46 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - Link previews for the FlightStory site
+
+### What
+
+- Title "Vinny Nyamu for FlightStory" and a FlightStory description in
+  `app/layout.tsx`, with Open Graph and Twitter card tags, and
+  `metadataBase` set to `SITE_ORIGIN` (lib/routes.ts).
+- Share images, drawn with `ImageResponse`:
+  - `app/opengraph-image.tsx`: the hero's stacked headline, its four cards
+    (portrait included) and "Vinny Nyamu, for FlightStory". Words come
+    from the hero in Prismic. Every page uses it except StevensNotes.
+  - `app/stevensnotes/opengraph-image.tsx`: the demo's dark screen, its
+    question and the dial.
+- Case studies keep their own title and intro on the card, with the
+  hero's image (`HERO_CARD`).
+- `lib/og.ts` holds the size, colors, fonts and `HERO_CARD`.
+
+### Learnings
+
+- `ImageResponse` reads only inline styles and TTF/OTF fonts, so the
+  images can't use Tailwind, the tokens or `next/font`. Fonts come from
+  Google Fonts at render time: asked without a browser user agent, it
+  answers with TrueType. A face that fails is left out, not fatal.
+- It can't draw CSS triangles or read AVIF/WebP: the portrait is asked
+  for as a PNG from imgix (`fm=png`).
+- In dev the image URLs show localhost whatever `metadataBase` says;
+  `og:url` shows the real domain.
+- A page that sets `openGraph` replaces its parent's whole card, image
+  included, so case studies name `HERO_CARD` again.
+
+### Pitfalls
+
+- Without `metadataBase`, Vercel previews use their `*.vercel.app`
+  address, which is behind Vercel Authentication, so Slack and LinkedIn
+  couldn't load the image.
+- Case-study cards show their intro as text under the image, so a
+  placeholder intro shows there too until it's filled in.
+
+---
+
 ## 2026-12-21 - Ship opens StevensNotes on its own page
 
 ### What

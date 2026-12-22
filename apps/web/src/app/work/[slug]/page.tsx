@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { CaseStudyPage } from '@/components/case-study/CaseStudyPage';
 import { getCaseStudy } from '@/data/case-studies';
 import { getPortfolioContent } from '@/data/portfolio';
+import { HERO_CARD } from '@/lib/og';
 import { workHref } from '@/lib/routes';
 
 interface Props {
@@ -21,7 +22,20 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const study = await getCaseStudy(workHref((await params).slug));
-  return study ? { title: study.title, description: study.intro } : {};
+  if (!study) return {};
+  // Its own card text, with the hero's image (as every page but StevensNotes).
+  const card = { title: study.title, description: study.intro };
+  return {
+    ...card,
+    openGraph: {
+      ...card,
+      images: [HERO_CARD],
+      type: 'article',
+      siteName: 'Vinny Builds',
+      url: study.href,
+    },
+    twitter: { ...card, card: 'summary_large_image', images: [HERO_CARD] },
+  };
 }
 
 /** A project's, side project's or FlightStory highlight's case study. */

@@ -6,10 +6,24 @@ import { buttonClasses } from '@/components/ui/Button';
 import { getPortfolioContent } from '@/data/portfolio';
 import { cn } from '@/lib/cn';
 
+const DESCRIPTION =
+  'Ask what you’re stuck on and get an answer from sample notes, with the episode and minute behind each line. A concept I built for the Monday brief.';
+
 export const metadata: Metadata = {
   title: 'StevensNotes',
-  description:
-    'Ask what you’re stuck on and get an answer from sample notes, with the episode and minute behind each line.',
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'Vinny Builds',
+    url: '/stevensnotes',
+    title: 'StevensNotes, a concept by Vinny',
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'StevensNotes, a concept by Vinny',
+    description: DESCRIPTION,
+  },
 };
 
 /**

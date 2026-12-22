@@ -15,15 +15,35 @@ import { PrismicPreview } from '@prismicio/next';
 import { Cursor } from '@/components/ui/Cursor';
 import { InlineScript } from '@/components/ui/InlineScript';
 import { repositoryName } from '@/lib/prismic';
+import { SITE_ORIGIN } from '@/lib/routes';
 import { revealInitScript } from '@/lib/reveal';
 import { shortcutsInitScript } from '@/lib/shortcuts';
 import { themeInitScript } from '@/lib/theme';
 
+const TITLE = 'Vinny Nyamu for FlightStory';
+const DESCRIPTION =
+  'I made this page for the Senior Engineer (Fullstack) role working with Steven: one Monday brief taken from idea to live, my work at Meltwater, and what I’d build next.';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   // Other pages give their own name, e.g. "VinnyBuilds · Vinny Builds".
-  title: { default: 'Vinny Builds', template: '%s · Vinny Builds' },
-  description:
-    'Portfolio of Vinny Nyamu, a Los Angeles software engineer who recently led software implementation on Meltwater’s global marketing team. Selected work, side projects, and an AI FAQ about his background.',
+  title: { default: TITLE, template: '%s · Vinny Builds' },
+  description: DESCRIPTION,
+  // The link card in Slack, LinkedIn, iMessage and email. The image is
+  // opengraph-image.tsx beside this file; pages with their own replace it.
+  openGraph: {
+    type: 'website',
+    siteName: 'Vinny Builds',
+    locale: 'en_US',
+    url: '/',
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+  },
   // Kept out of search results until the content is real; next.config.ts
   // sends the same as a header.
   robots: {

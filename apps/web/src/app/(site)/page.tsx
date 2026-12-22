@@ -11,8 +11,8 @@ import { getPortfolioContent } from '@/data/portfolio';
 /**
  * The FlightStory page: hero, why FlightStory, the Monday brief (which
  * builds StevensNotes), work with Meltwater's highlights, the role line by
- * line, culture questions, the lab's side projects, then the story. Title and description are
- * the site's own (app/layout.tsx).
+ * line, culture questions, the lab's side projects, then the story. Title,
+ * description and link card are the site's own (app/layout.tsx).
  */
 export default async function HomeRoute() {
   const content = await getPortfolioContent();
