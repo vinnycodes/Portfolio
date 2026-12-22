@@ -17,6 +17,7 @@ import type {
   PortfolioContent,
   ProjectImage,
   ProjectMeta,
+  ProjectScenes,
   ReadingItem,
 } from '@/types/content';
 
@@ -40,10 +41,13 @@ export interface CaseStudyContent {
     | { kind: 'image'; image: ProjectImage }
     | { kind: 'scene'; scene: PixelScene }
     | { kind: 'highlight'; scene: HighlightScene }
+    | { kind: 'project-scene'; set: ProjectScenes }
     | { kind: 'initial' };
   sections: readonly CaseStudySection[];
   /** Screenshots after the sections. */
   gallery: readonly ProjectImage[];
+  /** Pixel scenes in place of the gallery's screenshots. */
+  scenes?: ProjectScenes;
   /** Paragraphs under the header, without a section heading; notes only. */
   body?: readonly string[];
   /** Cards linking to other pages; the list pages only. */
@@ -99,9 +103,14 @@ export function toCaseStudies(
         // The design leads with the tagline twice; the summary says more.
         intro: project.summary,
         meta: project.meta,
-        media: image ? { kind: 'image', image } : { kind: 'initial' },
+        media: project.scenes
+          ? { kind: 'project-scene', set: project.scenes }
+          : image
+            ? { kind: 'image', image }
+            : { kind: 'initial' },
         sections: project.caseStudy,
         gallery: project.images,
+        scenes: project.scenes,
       },
     ];
   });

@@ -149,7 +149,12 @@ interface ProjectBase extends ReviewableContent {
   summary: string;
   meta: readonly ProjectMeta[];
   images: readonly ProjectImage[];
+  /** Pixel scenes shown in place of the screenshots, when set. */
+  scenes?: ProjectScenes;
 }
+
+/** Sets of project scenes (components/sections/Work/FlightStoryScenes). */
+export type ProjectScenes = 'flightstory';
 
 export interface CaseStudyProject extends ProjectBase, HasCaseStudy {
   presentation: 'case-study';

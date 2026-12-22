@@ -4,6 +4,32 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - FlightStory + VinnyBuilds gets its three scenes
+
+### What
+
+- `Work/FlightStoryScenes.tsx`: the redesign preview's three pixel
+  scenes (the founder's idea going live, the interview saved as
+  timestamped notes, the team assembling a screen), with their 8s
+  stepped motion in `FlightStoryScenes.module.scss`. Each has a
+  `role="img"` label; with reduced motion each rests on its ending.
+- Project gains an Illustrations select ("flightstory", `292fcc4`,
+  pushed to Prismic). When set, the row's three panels and the case
+  study's gallery show the scenes in place of screenshots, and the case
+  study leads with the first. A release sets it on the project.
+- `ProjectShot` takes `art` in place of an image, and `fit` to size a
+  panel to the scenes' own shape (160×86 wide, 160×104 otherwise).
+
+### Pitfalls
+
+- The scenes crop with `slice`. In a row the screen tucks under the
+  panel's edge, which is fine; the case study's shorter panels cut their
+  titles until `fit` matched the panels to the scenes.
+- Deploy this code before publishing the release; until then the
+  project keeps its placeholders.
+
+---
+
 ## 2026-12-22 - Meltwater Summit gets its own scene
 
 ### What

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 import type { ProjectImage } from '@/types/content';
@@ -15,8 +16,23 @@ export const focal = {
 interface ProjectShotProps {
   /** Missing images render the design's dashed placeholder. */
   image?: ProjectImage;
+  /** Drawn in place of a screenshot (a project's pixel scene). */
+  art?: ReactNode;
   /** Spans both grid columns with a wider ratio (16:9 below layout). */
   wide?: boolean;
+  /**
+   * Sized to the FlightStory scenes' own shape (160×86 wide, 160×104
+   * otherwise) so a case study shows them whole; a row's panels crop.
+   */
+  fit?: boolean;
+}
+
+/** Panel size: span and aspect ratio. */
+function panel(wide: boolean, fit: boolean) {
+  if (fit) return wide ? 'col-span-2 aspect-[160/86]' : 'aspect-[160/104]';
+  return wide
+    ? 'col-span-2 aspect-[16/6.6] max-layout:aspect-video'
+    : 'aspect-video';
 }
 
 /**
@@ -28,22 +44,25 @@ interface ProjectShotProps {
  *
  * @see components/sections/Work/Work.module.scss
  */
-export function ProjectShot({ image, wide = false }: ProjectShotProps) {
+export function ProjectShot({
+  image,
+  art,
+  wide = false,
+  fit = false,
+}: ProjectShotProps) {
   return (
     <div
-      className={cn(
-        'aspect-video',
-        wide && 'col-span-2 aspect-[16/6.6] max-layout:aspect-video',
-        styles.shot
-      )}
+      className={cn(panel(wide, fit), styles.shot)}
       data-particles-avoid
       data-particles-perch
     >
       <div
-        className={cn('text-sm', styles.screen, !image && styles.empty)}
+        className={cn('text-sm', styles.screen, !image && !art && styles.empty)}
         data-study-media
       >
-        {image ? (
+        {art ? (
+          art
+        ) : image ? (
           <Image
             src={image.src}
             alt={image.alt}

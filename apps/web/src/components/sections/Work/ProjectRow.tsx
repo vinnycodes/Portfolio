@@ -3,6 +3,7 @@ import { buttonClasses } from '@/components/ui/Button';
 import { workHref } from '@/lib/routes';
 import type { HighlightContent, ProjectContent } from '@/types/content';
 
+import { ProjectScene } from './FlightStoryScenes';
 import { HighlightCard } from './HighlightCard';
 
 import { ProjectShot } from './ProjectShot';
@@ -18,7 +19,7 @@ const SHOTS = 3;
  * {@link CaseStudyLink}). Stacks below the layout breakpoint.
  *
  * A project with highlights shows their cards in place of the screenshots
- * (design: FlightStory's Meltwater row, .cg).
+ * (design: FlightStory's Meltwater row, .cg); one with scenes shows those.
  */
 export function ProjectRow({
   project,
@@ -81,7 +82,16 @@ export function ProjectRow({
       ) : (
         <div className="grid grid-cols-2 gap-3">
           {shots.map((image, i) => (
-            <ProjectShot key={i} image={image} wide={i === 0} />
+            <ProjectShot
+              key={i}
+              image={image}
+              art={
+                project.scenes ? (
+                  <ProjectScene set={project.scenes} index={i} />
+                ) : undefined
+              }
+              wide={i === 0}
+            />
           ))}
         </div>
       )}

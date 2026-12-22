@@ -2,6 +2,10 @@ import Image from 'next/image';
 import type { CSSProperties, ComponentProps } from 'react';
 
 import { PixelArt } from '@/components/sections/Play/PixelArt';
+import {
+  ProjectScene,
+  sceneCount,
+} from '@/components/sections/Work/FlightStoryScenes';
 import { HighlightArt } from '@/components/sections/Work/HighlightArt';
 import { ProjectShot, focal } from '@/components/sections/Work/ProjectShot';
 import { RichText } from '@/components/ui/RichText';
@@ -56,6 +60,8 @@ function Media({ study }: { study: CaseStudyContent }) {
         <PixelArt scene={media.scene} />
       ) : media.kind === 'highlight' ? (
         <HighlightArt scene={media.scene} />
+      ) : media.kind === 'project-scene' ? (
+        <ProjectScene set={media.set} index={0} />
       ) : (
         <span
           aria-hidden="true"
@@ -192,13 +198,31 @@ function Entry({
   );
 }
 
-/** Screenshot grid; the first spans both columns (design: .cxr). */
-function Gallery({ images }: { images: CaseStudyContent['gallery'] }) {
+/**
+ * Screenshot grid, or the project's scenes in their place; the first spans
+ * both columns (design: .cxr).
+ */
+function Gallery({
+  images,
+  scenes,
+}: {
+  images: CaseStudyContent['gallery'];
+  scenes?: CaseStudyContent['scenes'];
+}) {
+  const art = scenes
+    ? Array.from({ length: sceneCount(scenes) }, (_, i) => (
+        <ProjectScene key={i} set={scenes} index={i} />
+      ))
+    : [];
   return (
     <div className="grid grid-cols-2 gap-3.5">
-      {images.map((image, i) => (
-        <ProjectShot key={i} image={image} wide={i === 0} />
-      ))}
+      {art.length
+        ? art.map((scene, i) => (
+            <ProjectShot key={i} art={scene} wide={i === 0} fit />
+          ))
+        : images.map((image, i) => (
+            <ProjectShot key={i} image={image} wide={i === 0} />
+          ))}
     </div>
   );
 }
@@ -320,9 +344,9 @@ export function CaseStudy({
         </ul>
       ) : null}
 
-      {study.gallery.length ? (
+      {study.gallery.length || study.scenes ? (
         <div className="mt-7" {...rise(5)}>
-          <Gallery images={study.gallery} />
+          <Gallery images={study.gallery} scenes={study.scenes} />
         </div>
       ) : null}
     </div>

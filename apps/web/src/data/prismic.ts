@@ -10,6 +10,7 @@ import type {
   PortfolioContent,
   ProjectContent,
   ProjectImage,
+  ProjectScenes,
   RichParagraph,
   RichSpan,
 } from '@/types/content';
@@ -193,6 +194,7 @@ export function toProject({
     summary: text(data.summary),
     meta: pairs(data.meta),
     images: screenshots(data.images),
+    ...(data.scenes ? { scenes: data.scenes as ProjectScenes } : {}),
   };
   const href = url(data.link);
   if (data.presentation === 'External link' && href) {
