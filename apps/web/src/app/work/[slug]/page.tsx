@@ -11,10 +11,11 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const { projects, sideProjects } = await getPortfolioContent();
+  const { projects, sideProjects, flightStory } = await getPortfolioContent();
   return [
     ...projects.filter((p) => p.presentation === 'case-study'),
     ...sideProjects,
+    ...flightStory.highlights,
   ].map(({ slug }) => ({ slug }));
 }
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return study ? { title: study.title, description: study.intro } : {};
 }
 
-/** A project's or side project's case study. */
+/** A project's, side project's or FlightStory highlight's case study. */
 export default async function WorkRoute({ params }: Props) {
   const study = await getCaseStudy(workHref((await params).slug));
   if (!study) notFound();

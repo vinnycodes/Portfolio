@@ -1,7 +1,9 @@
-// StevensNotes concept — what utilities can't say cleanly (ADR 008): the
-// dark StevensNotes screen inside the mock window (design: .snbox .snk),
+// StevensNotes — what utilities can't say cleanly (ADR 008): the dark
+// StevensNotes screen inside the Monday brief's window (design: #snk),
 // whose children are styled from here because they are many and stateful
-// (busy spinner, staggered answer, pen underline, the dial's spin). Type sizes and weights are utilities in the components.
+// (busy spinner, staggered answer, pen underline, the dial's spin), and
+// its two stills: a wireframe on Envision (data-mode=sketch) and its parts
+// named on Build (data-mode=build). Type is utilities in the components.
 
 @use 'scss' as *;
 
@@ -15,17 +17,34 @@ $line: #333;
   .screen {
     display: flex;
     flex-direction: column;
-    height: clamp(32.5rem, calc(100svh - 10.625rem), 43.75rem);
+    height: 100%;
     padding: space(6) space(7.5) 0;
     color: var(--color-white);
     background: $ink;
+    transition: background 600ms;
 
     @include below($breakpoint-layout) {
       display: block;
-      height: min(82svh, 47.5rem);
       padding: space(5) space(5) space(7);
       overflow-y: auto;
+      scrollbar-color: #6b6b6b transparent;
+      scrollbar-width: thin;
     }
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: space(4);
+    align-items: center;
+
+    @include below($breakpoint-compact) {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  .form {
+    position: relative;
   }
 
   .grid {
@@ -92,6 +111,7 @@ $line: #333;
   }
 
   .answer {
+    position: relative;
     flex: 1;
     min-height: 0;
     padding: space(5.5) space(3) space(7.5) 0;
@@ -106,9 +126,17 @@ $line: #333;
       border-color: var(--color-white);
     }
 
+    &[data-more] {
+      mask-image: linear-gradient(#000 calc(100% - 64px), transparent);
+    }
+
     @include below($breakpoint-layout) {
       padding-right: 0;
       overflow: visible;
+
+      &[data-more] {
+        mask-image: none;
+      }
     }
   }
 
@@ -216,6 +244,7 @@ $line: #333;
   }
 
   .dialWrap {
+    position: relative;
     display: grid;
     place-items: center;
     min-height: 0;
@@ -297,22 +326,117 @@ $line: #333;
     }
   }
 
-  // The plan under the demo (design: .sn dl).
-  .plan {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: space(6);
-    padding-top: space(5);
-    margin-top: space(7);
-    border-top: var(--border-thin) solid var(--color-border);
+  // A part's component name, shown only on the Build step.
+  .part {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    display: none;
+    padding: 5px 8px;
+    color: #141414;
+    background: var(--color-white);
+    border-radius: 0 0 0 6px;
 
-    @include below($breakpoint-layout) {
-      grid-template-columns: 1fr 1fr;
+    &.low {
+      top: auto;
+      bottom: -5px;
+      border-radius: 6px 0 0;
+    }
+  }
+
+  // Envision: the same screen as a wireframe, blocks where the words go.
+  [data-mode='sketch'] {
+    &.screen {
+      background: var(--color-surface-solid);
     }
 
-    @include below($breakpoint-compact) {
-      grid-template-columns: 1fr;
-      gap: space(4);
+    :is(
+      label,
+      .top > span,
+      .result h3,
+      .result p,
+      .result li *,
+      .chips button,
+      sup
+    ) {
+      color: transparent !important;
+    }
+
+    :is(label, .top > span, .result h3, .result p) {
+      width: fit-content;
+      max-width: 100%;
+      background: var(--color-border);
+      border-radius: 6px;
+    }
+
+    .top > span {
+      justify-self: start;
+
+      &:last-child {
+        justify-self: end;
+      }
+    }
+
+    .result > svg,
+    .dial :is(.count, .caption, text, .arc) {
+      opacity: 0;
+    }
+
+    .result li {
+      background: none;
+      outline: 1.5px dashed var(--color-text-muted);
+      outline-offset: -2px;
+    }
+
+    .chips button,
+    .field {
+      border: 1.5px dashed var(--color-text-muted);
+    }
+
+    .field input {
+      color: transparent;
+
+      &::placeholder {
+        color: transparent;
+      }
+    }
+
+    .go {
+      color: transparent;
+      background: var(--color-border);
+    }
+
+    .answer {
+      border-color: var(--color-border);
+    }
+
+    .segment path {
+      fill: none;
+      stroke: var(--color-text-muted);
+      stroke-dasharray: 7 6;
+      stroke-width: 2;
+    }
+  }
+
+  // Build: each part outlined and named.
+  [data-mode='build'] {
+    :is(.form, .answer, .dialWrap) {
+      outline: 1.5px dashed #8d8d8d;
+      outline-offset: 5px;
+    }
+
+    .answer {
+      overflow: hidden;
+      mask-image: none;
+
+      @include below($breakpoint-layout) {
+        overflow: visible;
+      }
+    }
+
+    .part {
+      display: block;
     }
   }
 

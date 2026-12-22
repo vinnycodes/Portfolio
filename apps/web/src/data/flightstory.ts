@@ -94,14 +94,8 @@ const emptySections = (): FlightStorySections => ({
   highlights: [],
   role: { title: '', rows: [] },
   culture: { title: '', questions: [] },
-  concept: {
-    title: '',
-    name: '',
-    intro: [],
-    plan: [],
-    disclaimer: '',
-    sideProjectsTitle: '',
-  },
+  pitch: { name: '', intro: [] },
+  lab: { title: '', intro: '' },
 });
 
 /** What the FlightStory document fills. */
@@ -217,16 +211,12 @@ export function toFlightStory(
         break;
       case 'fs_concept': {
         const p = slice.primary;
-        fs.concept = {
+        // fs_concept carries the StevensNotes pitch the brief builds,
+        // then the lab: its title, and its intro in side_projects_title.
+        fs.pitch = { name: text(p.name), intro: rich(p.intro) };
+        fs.lab = {
           title: text(p.title),
-          name: text(p.name),
-          intro: rich(p.intro),
-          plan: list(p.plan).map((row) => ({
-            label: text(row.label),
-            text: rich(row.text),
-          })),
-          disclaimer: text(p.disclaimer),
-          sideProjectsTitle: text(p.side_projects_title),
+          intro: text(p.side_projects_title),
         };
         home.play = { title: text(p.title) };
         home.sideProjects = followAll<

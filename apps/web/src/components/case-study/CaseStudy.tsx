@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { CSSProperties, ComponentProps } from 'react';
 
 import { PixelArt } from '@/components/sections/Play/PixelArt';
+import { HighlightArt } from '@/components/sections/Work/HighlightArt';
 import { ProjectShot, focal } from '@/components/sections/Work/ProjectShot';
 import { Tag } from '@/components/ui/Tag';
 import type { CaseStudyContent, CaseStudyEntry } from '@/data/case-studies';
@@ -24,7 +25,10 @@ function rise(order: number) {
   };
 }
 
-/** Image, pixel-art scene or initial beside the title (design: .cxv). */
+/**
+ * Image, pixel-art scene (a side project's or a highlight's) or initial
+ * beside the title (design: .cxv).
+ */
 function Media({ study }: { study: CaseStudyContent }) {
   const { media, title } = study;
   if (!media) return null;
@@ -49,6 +53,8 @@ function Media({ study }: { study: CaseStudyContent }) {
         />
       ) : media.kind === 'scene' ? (
         <PixelArt scene={media.scene} />
+      ) : media.kind === 'highlight' ? (
+        <HighlightArt scene={media.scene} />
       ) : (
         <span
           aria-hidden="true"

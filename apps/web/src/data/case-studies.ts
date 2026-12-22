@@ -11,6 +11,8 @@ import {
 import type {
   CaseStudySection,
   CaseStudyTransition,
+  FlightStorySections,
+  HighlightScene,
   PixelScene,
   PortfolioContent,
   ProjectImage,
@@ -37,6 +39,7 @@ export interface CaseStudyContent {
   media?:
     | { kind: 'image'; image: ProjectImage }
     | { kind: 'scene'; scene: PixelScene }
+    | { kind: 'highlight'; scene: HighlightScene }
     | { kind: 'initial' };
   sections: readonly CaseStudySection[];
   /** Screenshots after the sections. */
@@ -77,8 +80,13 @@ export function bookLink(
 /** Used by cards that don't choose one (design: DEF). */
 const DEFAULT_TRANSITION: CaseStudyTransition = 'circle';
 
-/** Maps all portfolio content that has a case study to one shape. */
-export function toCaseStudies(content: PortfolioContent): CaseStudyContent[] {
+/**
+ * Maps all portfolio content that has a case study to one shape, with
+ * FlightStory's highlights when the page has them.
+ */
+export function toCaseStudies(
+  content: PortfolioContent & { flightStory?: FlightStorySections }
+): CaseStudyContent[] {
   const projects = content.projects.flatMap((project): CaseStudyContent[] => {
     if (project.presentation !== 'case-study') return [];
     const [image] = project.images;
@@ -108,6 +116,24 @@ export function toCaseStudies(content: PortfolioContent): CaseStudyContent[] {
       tags: project.tags,
       media: { kind: 'scene', scene: project.scene },
       sections: project.caseStudy,
+      gallery: [],
+    })
+  );
+
+  // FlightStory's highlights: one piece of a job each, its project as
+  // the eyebrow and its scene beside the title, as on its card.
+  const highlights = (content.flightStory?.highlights ?? []).map(
+    (highlight): CaseStudyContent => ({
+      href: workHref(highlight.slug),
+      transition: highlight.transition ?? DEFAULT_TRANSITION,
+      eyebrow:
+        content.projects.find((p) => p.slug === highlight.parent)?.title ??
+        'Highlight',
+      title: highlight.title,
+      intro: highlight.summary,
+      tags: highlight.tags,
+      media: { kind: 'highlight', scene: highlight.scene },
+      sections: highlight.caseStudy,
       gallery: [],
     })
   );
@@ -160,6 +186,7 @@ export function toCaseStudies(content: PortfolioContent): CaseStudyContent[] {
   return [
     ...projects,
     ...sideProjects,
+    ...highlights,
     ...books,
     ...notes,
     {

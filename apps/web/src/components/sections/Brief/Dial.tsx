@@ -1,10 +1,10 @@
 'use client';
 
-import { forwardRef } from 'react';
+import { forwardRef, type Ref } from 'react';
 
 import { cn } from '@/lib/cn';
 
-import styles from './Concept.module.scss';
+import styles from './StevensNotes.module.scss';
 import { TOPICS } from './notes';
 
 /** The dial's center and radii, in its 560-unit view box. */
@@ -36,6 +36,8 @@ interface DialProps {
   /** Line under the number. */
   caption: string;
   onPick: (topic: number) => void;
+  /** The number's element, so the demo can count through notes per frame. */
+  countRef?: Ref<SVGTextElement>;
 }
 
 /**
@@ -44,7 +46,7 @@ interface DialProps {
  * it and ease a topic to the pointer without re-rendering.
  */
 export const Dial = forwardRef<SVGGElement, DialProps>(function Dial(
-  { active, count, caption, onPick },
+  { active, count, caption, onPick, countRef },
   ring
 ) {
   return (
@@ -109,6 +111,7 @@ export const Dial = forwardRef<SVGGElement, DialProps>(function Dial(
       </g>
       <path d="M280 62l-11-24h22z" fill="#ff5a47" />
       <text
+        ref={countRef}
         className={cn(styles.count, 'font-poster text-[120px]')}
         x={C}
         y={312}

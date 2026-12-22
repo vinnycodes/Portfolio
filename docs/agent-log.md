@@ -4,6 +4,64 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - FlightStory highlights get their own pages
+
+### What
+
+- Meltwater's highlights (FS Projects) now open as case studies, in the
+  overlay from their cards and at `/work/<slug>` on their own. The
+  eyebrow is the parent project's title, the highlight's scene sits
+  beside the title (a new `highlight` media kind), and the sections come
+  from the FS Project's slices.
+- `toCaseStudies` reads `flightStory.highlights` when the content has
+  them, so the Storybook fixture without them still works.
+
+### Pitfalls
+
+- The cards already linked to `/work/<slug>`, which 404'd until the
+  highlights joined the case-study list and `generateStaticParams`.
+
+## 2026-12-21 - The Monday brief builds StevensNotes
+
+### What
+
+- The design merged the brief and the concept: the Monday brief now takes
+  one imagined note ("Put my DOAC notes online…") and builds StevensNotes
+  in five steps: Understand, Envision, Build, Ship, Learn. The three
+  sample briefs (`briefs.ts`, `BriefArt.tsx`) are gone.
+- StevensNotes (with `Dial` and `notes.ts`) moved from `Concept/` into
+  `Brief/`. The brief drives it through a `NotesHandle` ref: a wireframe
+  still on Envision (`data-mode="sketch"`), its parts named on Build
+  (QuestionBox, AnswerWithSources, TopicDial), and live on Ship, where it
+  types its question by itself the first time unless the visitor got
+  there first. It reports each search, and the systems strip under the
+  window (Search, Answer, CRM, Warehouse) picks it up one by one.
+- The brief's fixture (note, steps, questions, a week's numbers, the
+  systems' lines) is in `Brief/brief.ts`.
+- `#play` is now the lab: a title, a line and the side projects
+  (`Lab/`, was `Concept/`). The nav says Lab instead of Next.
+- Content: `fs_concept` now feeds two things, with no model change:
+  `pitch` (name and intro, shown beside the note in the brief) and `lab`
+  (title, and its intro from `side_projects_title`). The plan rows and
+  disclaimer are no longer read.
+
+### Learnings
+
+- Writing the dial's count per frame through its text node's `nodeValue`
+  (not `textContent`) keeps the node React rendered, so React's next
+  update still lands.
+- The design's AI answers for open questions use its own runtime; here
+  unmatched questions fall back to the keyword match and say so.
+
+### Pitfalls
+
+- The React compiler lint rejects setting state from an effect, so the
+  brief tells the demo to preview or play from its own step changes
+  instead of the demo reacting to a `mode` prop.
+- The copy in Prismic still reads as the old design until it's updated:
+  the brief intro and footnote, the pitch (drop the bold "StevensNotes"
+  that leads it, add the link to the lab), and the lab's title and line.
+
 ## 2026-12-21 - FlightStory Brief and Hero
 
 ### What
@@ -67,7 +125,6 @@ Running log of decisions, learnings, and pitfalls encountered during development
   still owns that node until the wall unmounts.
 - Global `h3` styles set the serif; headings meant to be sans need
   `font-sans`.
-- Still to come: case-study pages for the highlights under `/work/[slug]`.
 
 ## 2026-12-21 - FlightStory Loader
 

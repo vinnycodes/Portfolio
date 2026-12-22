@@ -395,21 +395,17 @@ export interface CultureQuestion {
   answer: readonly RichParagraph[];
 }
 
-/** A row of the concept's plan, e.g. "Keep it if". */
-export interface PlanRow {
-  label: string;
-  text: readonly RichParagraph[];
+/** The StevensNotes idea the Monday brief builds: its name and pitch. */
+export interface PitchContent {
+  name: string;
+  /** The pitch, with links (e.g. to Founders Notes and the lab). */
+  intro: readonly RichParagraph[];
 }
 
-/** The product idea pitched in "What we could build next". */
-export interface ConceptContent {
+/** The lab: what's being built on nights and weekends. */
+export interface LabContent {
   title: string;
-  name: string;
-  intro: readonly RichParagraph[];
-  plan: readonly PlanRow[];
-  disclaimer: string;
-  /** Heading over the side projects. */
-  sideProjectsTitle: string;
+  intro: string;
 }
 
 /** The illustrations for Meltwater's highlights. */
@@ -435,7 +431,8 @@ export interface FlightStorySections {
   highlights: readonly HighlightContent[];
   role: SectionCopy & { rows: readonly RoleRow[] };
   culture: SectionCopy & { questions: readonly CultureQuestion[] };
-  concept: ConceptContent;
+  pitch: PitchContent;
+  lab: LabContent;
 }
 
 /** The whole FlightStory page: the shared sections plus its own. */

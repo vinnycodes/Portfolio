@@ -10,9 +10,9 @@ import { SectionBlock } from '@/components/case-study/CaseStudy';
 import { Faq } from '@/components/layout/Footer/Faq';
 import { About } from '@/components/sections/About';
 import { Brief } from '@/components/sections/Brief';
-import { Concept } from '@/components/sections/Concept';
 import { Culture } from '@/components/sections/Culture';
 import { FlightHero } from '@/components/sections/FlightHero';
+import { Lab } from '@/components/sections/Lab';
 import { Role } from '@/components/sections/Role';
 import { Why } from '@/components/sections/Why';
 import { Work } from '@/components/sections/Work';
@@ -69,7 +69,7 @@ export default async function SliceSimulatorPage({
           case 'fs_why':
             return <Why key={slice.id} content={fs.why} />;
           case 'fs_brief':
-            return <Brief key={slice.id} content={fs.brief} />;
+            return <Brief key={slice.id} content={fs.brief} pitch={fs.pitch} />;
           case 'fs_work':
             return (
               <Work
@@ -85,9 +85,9 @@ export default async function SliceSimulatorPage({
             return <Culture key={slice.id} content={fs.culture} />;
           case 'fs_concept':
             return (
-              <Concept
+              <Lab
                 key={slice.id}
-                content={fs.concept}
+                content={fs.lab}
                 sideProjects={content.sideProjects}
               />
             );

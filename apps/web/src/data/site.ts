@@ -26,7 +26,7 @@ export const SITE: SiteSettings = {
     { id: 'brief', label: 'Brief', href: '#brief', shortcut: 'b' },
     { id: 'work', label: 'Work', href: '#work', shortcut: 'w' },
     { id: 'role', label: 'Role', href: '#role', shortcut: 'r' },
-    { id: 'play', label: 'Next', href: '#play', shortcut: 'p' },
+    { id: 'play', label: 'Lab', href: '#play', shortcut: 'p' },
     { id: 'about', label: 'Story', href: '#about', shortcut: 'a' },
     { id: 'contact', label: 'Contact', href: '#contact', shortcut: 'c' },
   ],
