@@ -1,8 +1,8 @@
 {
   "id": "fs_concept",
   "type": "SharedSlice",
-  "name": "FS What we could build next",
-  "description": "A concept demo (its sample notes are in code), then side projects",
+  "name": "FS Lab",
+  "description": "The Lab section, plus the StevensNotes heading and intro shown in the Monday brief",
   "variations": [
     {
       "id": "default",
@@ -15,65 +15,35 @@
         "title": {
           "type": "Text",
           "config": {
-            "label": "Title",
-            "placeholder": "What we could build next"
+            "label": "Lab title",
+            "placeholder": "The lab"
           }
         },
         "name": {
           "type": "Text",
           "config": {
-            "label": "Concept name",
+            "label": "StevensNotes heading (shows in the Monday brief)",
             "placeholder": "StevensNotes"
           }
         },
         "intro": {
           "type": "StructuredText",
           "config": {
-            "label": "Intro (bold the concept name)",
+            "label": "StevensNotes intro (shows in the Monday brief)",
             "multi": "paragraph,strong,em,hyperlink"
-          }
-        },
-        "plan": {
-          "type": "Group",
-          "config": {
-            "label": "Plan",
-            "repeat": true,
-            "fields": {
-              "label": {
-                "type": "Text",
-                "config": {
-                  "label": "Label",
-                  "placeholder": "First version"
-                }
-              },
-              "text": {
-                "type": "StructuredText",
-                "config": {
-                  "label": "Text",
-                  "multi": "paragraph,strong,em,hyperlink"
-                }
-              }
-            }
-          }
-        },
-        "disclaimer": {
-          "type": "Text",
-          "config": {
-            "label": "Disclaimer",
-            "placeholder": ""
           }
         },
         "side_projects_title": {
           "type": "Text",
           "config": {
-            "label": "Side projects title",
+            "label": "Lab intro",
             "placeholder": ""
           }
         },
         "side_projects": {
           "type": "Group",
           "config": {
-            "label": "Side projects",
+            "label": "Lab side projects",
             "repeat": true,
             "fields": {
               "side_project": {

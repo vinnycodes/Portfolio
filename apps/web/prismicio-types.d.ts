@@ -1321,36 +1321,11 @@ type FsBriefSliceVariation = FsBriefSliceDefault
 export type FsBriefSlice = prismic.SharedSlice<"fs_brief", FsBriefSliceVariation>;
 
 /**
- * Item in *FS What we could build next → Default → Primary → Plan*
- */
-export interface FsConceptSliceDefaultPrimaryPlanItem {
-	/**
-	 * Label field in *FS What we could build next → Default → Primary → Plan*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: First version
-	 * - **API ID Path**: fs_concept.default.primary.plan[].label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	label: prismic.KeyTextField;
-	
-	/**
-	 * Text field in *FS What we could build next → Default → Primary → Plan*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: fs_concept.default.primary.plan[].text
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	text: prismic.RichTextField;
-}
-
-/**
- * Item in *FS What we could build next → Default → Primary → Side projects*
+ * Item in *FS Lab → Default → Primary → Lab side projects*
  */
 export interface FsConceptSliceDefaultPrimarySideProjectsItem {
 	/**
-	 * Side project field in *FS What we could build next → Default → Primary → Side projects*
+	 * Side project field in *FS Lab → Default → Primary → Lab side projects*
 	 *
 	 * - **Field Type**: Content Relationship
 	 * - **Placeholder**: *None*
@@ -1361,21 +1336,21 @@ export interface FsConceptSliceDefaultPrimarySideProjectsItem {
 }
 
 /**
- * Primary content in *FS What we could build next → Default → Primary*
+ * Primary content in *FS Lab → Default → Primary*
  */
 export interface FsConceptSliceDefaultPrimary {
 	/**
-	 * Title field in *FS What we could build next → Default → Primary*
+	 * Lab title field in *FS Lab → Default → Primary*
 	 *
 	 * - **Field Type**: Text
-	 * - **Placeholder**: What we could build next
+	 * - **Placeholder**: The lab
 	 * - **API ID Path**: fs_concept.default.primary.title
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
 	
 	/**
-	 * Concept name field in *FS What we could build next → Default → Primary*
+	 * StevensNotes heading (shows in the Monday brief) field in *FS Lab → Default → Primary*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: StevensNotes
@@ -1385,7 +1360,7 @@ export interface FsConceptSliceDefaultPrimary {
 	name: prismic.KeyTextField;
 	
 	/**
-	 * Intro (bold the concept name) field in *FS What we could build next → Default → Primary*
+	 * StevensNotes intro (shows in the Monday brief) field in *FS Lab → Default → Primary*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
@@ -1395,27 +1370,7 @@ export interface FsConceptSliceDefaultPrimary {
 	intro: prismic.RichTextField;
 	
 	/**
-	 * Plan field in *FS What we could build next → Default → Primary*
-	 *
-	 * - **Field Type**: Group
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: fs_concept.default.primary.plan[]
-	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
-	 */
-	plan: prismic.GroupField<Simplify<FsConceptSliceDefaultPrimaryPlanItem>>;
-	
-	/**
-	 * Disclaimer field in *FS What we could build next → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: fs_concept.default.primary.disclaimer
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	disclaimer: prismic.KeyTextField;
-	
-	/**
-	 * Side projects title field in *FS What we could build next → Default → Primary*
+	 * Lab intro field in *FS Lab → Default → Primary*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
@@ -1425,7 +1380,7 @@ export interface FsConceptSliceDefaultPrimary {
 	side_projects_title: prismic.KeyTextField;
 	
 	/**
-	 * Side projects field in *FS What we could build next → Default → Primary*
+	 * Lab side projects field in *FS Lab → Default → Primary*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
@@ -1436,7 +1391,7 @@ export interface FsConceptSliceDefaultPrimary {
 }
 
 /**
- * Default variation for FS What we could build next Slice
+ * Default variation for FS Lab Slice
  *
  * - **API ID**: `default`
  * - **Description**: Default
@@ -1445,15 +1400,15 @@ export interface FsConceptSliceDefaultPrimary {
 export type FsConceptSliceDefault = prismic.SharedSliceVariation<"default", Simplify<FsConceptSliceDefaultPrimary>, never>;
 
 /**
- * Slice variation for *FS What we could build next*
+ * Slice variation for *FS Lab*
  */
 type FsConceptSliceVariation = FsConceptSliceDefault
 
 /**
- * FS What we could build next Shared Slice
+ * FS Lab Shared Slice
  *
  * - **API ID**: `fs_concept`
- * - **Description**: A concept demo (its sample notes are in code), then side projects
+ * - **Description**: The Lab section, plus the StevensNotes heading and intro shown in the Monday brief
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type FsConceptSlice = prismic.SharedSlice<"fs_concept", FsConceptSliceVariation>;
@@ -2643,7 +2598,6 @@ declare module "@prismicio/client" {
 			FsBriefSliceVariation,
 			FsBriefSliceDefault,
 			FsConceptSlice,
-			FsConceptSliceDefaultPrimaryPlanItem,
 			FsConceptSliceDefaultPrimarySideProjectsItem,
 			FsConceptSliceDefaultPrimary,
 			FsConceptSliceVariation,

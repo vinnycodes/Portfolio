@@ -4,6 +4,31 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - The Lab slice says what its fields are for
+
+### What
+
+- `fs_concept` was named "FS What we could build next" from an earlier
+  page, but it now feeds two places: the StevensNotes heading and intro
+  in the Monday brief, and the Lab section. It's renamed "FS Lab" and
+  each field's label says where it shows ("StevensNotes heading (shows
+  in the Monday brief)", "Lab title", "Lab intro", "Lab side
+  projects").
+- `plan` and `disclaimer` are removed: nothing read them since the pitch
+  moved into the brief. Their old values stay stored in the document,
+  unread.
+- `prismicio-types.d.ts` regenerated. API ids are unchanged, so the code
+  and content are untouched.
+
+### Pitfalls
+
+- The `prismic` CLI now asks for `--task-id` and `--user-intent` on every
+  command (`prismic task-id` gives one).
+- Moving the StevensNotes fields (and the hard-coded sticky note in
+  `Brief/brief.ts`) into `fs_brief` is a later step.
+
+---
+
 ## 2026-12-22 - Story's last role no longer stays faded
 
 ### What
