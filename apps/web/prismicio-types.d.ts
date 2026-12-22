@@ -443,7 +443,7 @@ interface FsProjectDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
-	scene: prismic.SelectField<"cache-first" | "monorepo" | "connected" | "standards", "filled">;
+	scene: prismic.SelectField<"cache-first" | "monorepo" | "connected" | "standards" | "summit", "filled">;
 	
 	/**
 	 * Tags field in *FS Project*

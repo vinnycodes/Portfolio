@@ -44,7 +44,8 @@
             "cache-first",
             "monorepo",
             "connected",
-            "standards"
+            "standards",
+            "summit"
           ],
           "default_value": "cache-first"
         }
