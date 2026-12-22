@@ -4,6 +4,18 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - Empty list pages 404
+
+### What
+
+- `/reading`, `/notes` and `/inspiration` came from the main portfolio's
+  Lab lists. On this branch nothing links to them and Prismic has no
+  reads, notes or inspiration, so each showed a big heading over nothing.
+- `toCaseStudies` now leaves a list out when it has no entries (or, for
+  inspiration, no groups), so its page finds no case study and shows the 404. Adding items in Prismic brings a page back; nothing was deleted.
+
+---
+
 ## 2026-12-22 - Case study text keeps links, bold and italics
 
 ### What

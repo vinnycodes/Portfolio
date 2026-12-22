@@ -183,12 +183,7 @@ export function toCaseStudies(
 
   const { collections } = content;
 
-  return [
-    ...projects,
-    ...sideProjects,
-    ...highlights,
-    ...books,
-    ...notes,
+  const lists: CaseStudyContent[] = [
     {
       href: READING_HREF,
       transition: 'slide-over',
@@ -240,6 +235,15 @@ export function toCaseStudies(
       })),
       gallery: [],
     },
+  ];
+  return [
+    ...projects,
+    ...sideProjects,
+    ...highlights,
+    ...books,
+    ...notes,
+    // An empty list has no page (it 404s) rather than a heading alone.
+    ...lists.filter((list) => list.entries?.length || list.sections.length),
   ];
 }
 
