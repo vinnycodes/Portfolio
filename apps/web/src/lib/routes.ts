@@ -9,6 +9,9 @@ export function bookHref(slug: string) {
   return `${READING_HREF}/${slug}`;
 }
 
+/** StevensNotes on its own page (app/stevensnotes). */
+export const STEVENS_NOTES_HREF = '/stevensnotes';
+
 /** A project's or side project's case study (app/work/[slug]). */
 export function workHref(slug: string) {
   return `/work/${slug}`;

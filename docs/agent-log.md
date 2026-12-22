@@ -4,6 +4,36 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-21 - Ship opens StevensNotes on its own page
+
+### What
+
+- The Ship step's button no longer goes full screen. It's a
+  `CaseStudyLink` to `/stevensnotes`, so StevensNotes opens over the page
+  with the curtain transition, like a case study, and Close, Esc and Back
+  return to the brief.
+- `StevensNotesPage` shows the live demo filling the screen, under a strip
+  with the brief's footnote and room for the Close button. The site
+  layout adds it to the overlay's entries; `app/stevensnotes` serves it at
+  its own address with a "Back to the brief" link.
+- Removed the full-screen state, its `.full` styles and `CollapseIcon`.
+
+### Learnings
+
+- Any page can open through the case-study overlay: give the provider an
+  entry (address, title, transition, content) and a route for direct
+  visits.
+
+### Pitfalls
+
+- In a hidden browser pane frames drop to about two a second and GSAP
+  caps each step, so a transition can look stuck there. Judge timing only
+  with the page on screen.
+- The demo on its own page starts fresh: a question asked in the brief's
+  window doesn't carry over.
+
+---
+
 ## 2026-12-21 - FlightStory hero text fades in again
 
 ### What

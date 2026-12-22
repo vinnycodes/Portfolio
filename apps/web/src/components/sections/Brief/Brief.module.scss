@@ -4,8 +4,8 @@
 // window holds three layers, and the step shows one: the questions
 // (Understand), StevensNotes (Envision, Build, Ship; it draws its own
 // stills, see StevensNotes.module.scss), and the week's numbers (Learn).
-// Then the systems strip under it (.evs), and the window's full-screen
-// state. Type is utilities in the components.
+// Then the systems strip under it (.evs). Type is utilities in the
+// components.
 
 @use 'scss' as *;
 
@@ -84,31 +84,6 @@ $red: #ff5a47;
         scroll-margin-left: space(6);
         scroll-snap-align: start;
       }
-    }
-  }
-
-  // Full screen (Ship): the window fills the screen, through the
-  // Fullscreen API or, where there is none, a layer over the page.
-  .full {
-    position: fixed;
-    inset: 0;
-    z-index: 100; // over the FAQ launcher (60), under the cursor (200)
-    display: flex;
-    flex-direction: column;
-    padding: space(3);
-    padding-top: max(space(3), env(safe-area-inset-top));
-    background: var(--color-canvas);
-
-    > * {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .view {
-      flex: 1;
-      height: auto;
     }
   }
 
