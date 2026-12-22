@@ -7,6 +7,7 @@ import type { FaqContent } from '@/types/content';
 
 import styles from './AskPanel.module.scss';
 import type { Conversation } from './AskProvider';
+import { AnswerText } from './AnswerText';
 import { SuggestedQuestions } from './SuggestedQuestions';
 
 /**
@@ -83,7 +84,9 @@ export function AskPanel({
             <p className="self-end rounded-panel rounded-br-sm bg-violet/25 px-3 py-2">
               {item.question}
             </p>
-            <p className="whitespace-pre-wrap">{item.answer}</p>
+            <p className="whitespace-pre-wrap">
+              <AnswerText text={item.answer} pending={item.pending} />
+            </p>
           </div>
         ))}
       </div>

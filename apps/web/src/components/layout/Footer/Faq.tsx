@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { AnswerText } from '@/components/ask/AnswerText';
 import { useConversation } from '@/components/ask/AskProvider';
 import { SuggestedQuestions } from '@/components/ask/SuggestedQuestions';
 import { Reveal } from '@/components/ui/Reveal';
@@ -110,6 +111,8 @@ export function Faq({ content }: { content: FaqContent }) {
           ref={logRef}
           data-reveal-block="7"
           aria-live="polite"
+          // Announce an answer once it's written, not word by word.
+          aria-busy={conversation.log.some(({ pending }) => pending)}
           className="min-h-38"
         >
           {log.map((item) => (
@@ -119,7 +122,7 @@ export function Faq({ content }: { content: FaqContent }) {
             >
               <p className="prtfo-question mb-2">{item.question}</p>
               <p className="leading-[1.6] whitespace-pre-wrap text-text-muted">
-                {item.answer}
+                <AnswerText text={item.answer} pending={item.pending} />
               </p>
             </div>
           ))}

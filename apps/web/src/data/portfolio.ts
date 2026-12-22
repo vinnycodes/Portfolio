@@ -3,7 +3,9 @@ import type { Content } from '@prismicio/client';
 import { cache } from 'react';
 
 import { createClient } from '@/lib/prismic';
-import type { FlightStoryContent } from '@/types/content';
+import type { FaqEntry, FlightStoryContent } from '@/types/content';
+
+import { getSuggestedAnswers } from './ask';
 
 import { type FlightStoryParts, toFlightStory } from './flightstory';
 import type { Linked } from './prismic';
@@ -44,9 +46,13 @@ const getLinked = cache(async (): Promise<Linked> => {
   return new Map(docs.map((doc) => [doc.id, doc]));
 });
 
-/** The page's sections with the settings and FAQ chat kept in code. */
+/**
+ * The page's sections with the settings and the chat's fixed lines kept in
+ * code, and its suggested questions from Prismic.
+ */
 function assemble(
   { home, flightStory }: FlightStoryParts,
+  entries: readonly FaqEntry[],
   contactLabel?: string
 ): FlightStoryContent {
   const { faq, ...sections } = home;
@@ -54,7 +60,7 @@ function assemble(
     ...sections,
     flightStory,
     site: { ...SITE, contactLabel: contactLabel || SITE.contactLabel },
-    faq: { ...faq, ...FAQ_CHAT },
+    faq: { ...faq, ...FAQ_CHAT, entries },
   };
 }
 
@@ -62,9 +68,9 @@ function assemble(
  * All the site's content. On this branch the FlightStory document replaces
  * Home: its slices give each section, following their links to projects,
  * their highlights and side projects; Globals gives the contact button's
- * text. Settings and the
- * FAQ chat's fixed lines and answers are in code (data/site.ts) until the
- * AI FAQ replaces them. A section with no slice in Prismic is empty.
+ * text. The chat's suggested questions are the `ask_answer` documents
+ * marked as suggested (data/ask.ts); settings and the chat's fixed lines
+ * are in code (data/site.ts). A section with no slice in Prismic is empty.
  *
  * @see {@link ./flightstory.ts} and {@link ./prismic.ts} for how documents
  * become these shapes.
@@ -72,13 +78,15 @@ function assemble(
 export const getPortfolioContent = cache(
   async (): Promise<FlightStoryContent> => {
     const client = createClient();
-    const [globals, page, linked] = await Promise.all([
+    const [globals, page, linked, suggested] = await Promise.all([
       single(client.getSingle('globals')),
       single(client.getSingle('flightstory')),
       getLinked(),
+      getSuggestedAnswers(),
     ]);
     return assemble(
       toFlightStory(page ?? EMPTY_PAGE, linked),
+      suggested,
       globals?.data.contact_label ?? undefined
     );
   }
@@ -92,5 +100,9 @@ export async function getSimulatedContent(
   slices: Content.FlightstoryDocument['data']['slices']
 ): Promise<FlightStoryContent> {
   const page = { data: { slices } } as Content.FlightstoryDocument;
-  return assemble(toFlightStory(page, await getLinked()));
+  const [linked, suggested] = await Promise.all([
+    getLinked(),
+    getSuggestedAnswers(),
+  ]);
+  return assemble(toFlightStory(page, linked), suggested);
 }

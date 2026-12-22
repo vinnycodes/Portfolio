@@ -4,6 +4,66 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-22 - Ask Vinny answers from OpenAI
+
+### What
+
+- `app/api/ask/route.ts` answers chat questions with OpenAI's Responses
+  API and streams plain text back. The prompt is fixed rules, then the
+  material (`data/ask.ts`: the `ask_background` document and every
+  `ask_answer`), then up to six earlier turns and the question. Questions
+  are capped at 500 characters and answers at 700 output tokens, with
+  `store: false` so OpenAI keeps nothing.
+- The model is `gpt-6.1-terra` by default, chosen for cost (about $1 in and
+  $5 out per million tokens, cached input far less); `OPENAI_MODEL`
+  overrides it without a code change.
+- The chat's suggested questions are now the `ask_answer` documents marked
+  as suggested. They answer at once from the approved text, with no
+  request. The mock entries in `data/site.ts` are gone; Storybook keeps two
+  sample entries in its fixtures.
+- The model ends every answer with "Next question: …". The client splits
+  it off (`components/ask/split-next.ts`) and offers it first among the
+  suggestions: the "infinite FAQ".
+- `components/ask/AnswerText.tsx` turns `[label](url)` links in an answer
+  into links, and PDF links (the two reports) into download buttons.
+  `data/answer-text.ts` writes Prismic rich text in that form.
+- The footer FAQ's live region is `aria-busy` while an answer streams, so
+  screen readers hear it once, finished.
+
+### Learnings
+
+- The installed OpenAI SDK (7.80) is far newer than older examples; its
+  model ids and stream event names came from its own README and types.
+- Answering suggested questions locally keeps the most common questions
+  free and exact.
+- The rules and material lead every request and never change between
+  questions, so OpenAI's automatic prompt caching applies.
+
+### Pitfalls
+
+- OpenAI reports account problems (such as "no credits remaining") as an
+  event inside a stream that has already started, not as a failed
+  request. Returning that stream made Next fail with "failed to pipe
+  response". The route now waits for the first words before it answers,
+  so these become a 502 with the cause in the server log.
+- A monthly spending cap isn't credit: the OpenAI account needs prepaid
+  credit before any answer streams.
+- The first live test refused the LA story: "never discuss where he
+  lives" read as "never say where he's from". The rule now names home
+  address or neighborhood, and says the rest of the material is fine.
+- A new OpenAI account allows 10,000 tokens a minute, and each question
+  sends about 5,300 (rules and material), so the whole site gets about
+  two typed questions a minute until the account's usage tier rises.
+  Busy moments get the fallback line.
+- The starting suggestions had no CliftonStrengths question, and "what
+  else can I ask?" never named the reports. The top-five question is now
+  marked as suggested, and a rule asks the bot to spread its ideas across
+  work, story and the personality reports.
+- No rate limit yet (step 4): until then only the OpenAI spending cap
+  bounds cost.
+
+---
+
 ## 2026-12-21 - Lighter particles on phones
 
 ### What

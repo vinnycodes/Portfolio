@@ -12,9 +12,9 @@ anything about my work. ADR 005 deferred choosing AI and storage providers
 until a feature needed them. This is that feature, built for the
 FlightStory site first.
 
-The material it answers from is small: case studies, the Story section, a
-résumé, and a set of questions and answers. It is a few tens of thousands
-of words at most.
+The material it answers from is small: a set of approved questions and
+answers plus a background document (résumé, LinkedIn, the earlier
+vinnycodes.com portfolio). It is a few tens of thousands of words at most.
 
 ## Decision
 
@@ -28,13 +28,14 @@ of words at most.
   discounts a repeated prompt start, so the material leads the prompt and
   the question comes last. If the material outgrows a request, ADR 005's
   pipeline (chunks and pgvector) replaces this.
-- **The material comes from Prismic,** which stays the source of truth:
-  - the case studies and Story section it already holds
+- **The material comes from Prismic,** which stays the source of truth.
+  It is written for the bot, not read off the page: the case studies and
+  Story section are marketing copy, so the bot never answers from them.
   - `ask_answer`: one question and its approved answer per document,
     optionally marked as a suggested question. This replaces the
     placeholders in `data/site.ts`.
-  - `ask_background`: one document with background the case studies don't
-    cover, such as the résumé.
+  - `ask_background`: one document with background no single answer
+    covers: the résumé, LinkedIn and the earlier portfolio.
 
   Publishing clears the cache through the existing webhook, so a new answer
   needs no deploy. This reverses "FAQ answers stay out of Prismic" from the
@@ -44,7 +45,14 @@ of words at most.
 - **The bot speaks about me ("Vinny…"),** not as me. It answers only from
   the material. It says so when the material doesn't cover a question,
   never invents employers, dates or numbers, and ends with one suggested
-  next question.
+  next question. Some topics it never answers (faith, relationships,
+  where he lives, references' contact details, opinions on former
+  coworkers); it says those are for Vinny directly and offers the email.
+- **Files can be downloaded from an answer.** The CliftonStrengths and
+  Seven Frequencies reports are in Prismic's media library, and their
+  answers link to them. The chat shows a link to a PDF as a download
+  button. The bot offers a report only when someone asks for it, and only
+  the one they asked for.
 - **To talk to me, visitors email me.** An "Email Vinny" button opens a
   `mailto:` link with the question filled in. Nothing is stored or sent for
   them.

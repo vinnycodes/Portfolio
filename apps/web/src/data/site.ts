@@ -52,37 +52,8 @@ export const SITE: SiteSettings = {
 };
 
 /** The FAQ chat's fixed lines; the heading copy comes from Prismic. */
-export const FAQ_CHAT: Pick<FaqContent, 'greeting' | 'fallback' | 'entries'> = {
+export const FAQ_CHAT: Pick<FaqContent, 'greeting' | 'fallback'> = {
   greeting: 'Hi, I can answer questions about Vinny’s work and background.',
   fallback:
-    'I don’t have an answer for that yet. Use the contact links to ask Vinny directly.',
-  entries: [
-    {
-      status: 'mock',
-      reviewNote: 'Replace with an approved answer.',
-      question: 'What have you built at Meltwater?',
-      answer:
-        'Vinny recently led software implementation on Meltwater’s global marketing team.',
-    },
-    {
-      status: 'mock',
-      question: 'What kind of work are you looking for?',
-      answer:
-        'Thoughtful digital work where product clarity and interaction quality matter.',
-    },
-    {
-      status: 'mock',
-      reviewNote: 'Replace with an approved answer.',
-      question: 'What are you building on the side?',
-      answer:
-        'Browser-to-browser connections with no server in the middle, and a RAG experiment that answers questions from his own notes.',
-    },
-    {
-      status: 'mock',
-      reviewNote: 'Replace with an approved answer.',
-      question: 'How is this site built?',
-      answer:
-        'A monorepo deployed on Vercel, refreshed by scheduled GitHub Actions and webhooks, with work tracked in Linear.',
-    },
-  ],
+    'I couldn’t answer that just now. Try again in a moment, or email Vinny directly.',
 };

@@ -1,6 +1,6 @@
 # Ask Vinny: plan
 
-**Status:** Agreed, not started
+**Status:** In progress: steps 1–3 done, tested live in development
 **Date:** 2026-12-21
 
 Ask Vinny is the floating chat button and the footer FAQ, which already
@@ -28,9 +28,11 @@ Visitor asks ──▶ /api/ask ──▶ OpenAI (my material in the prompt) ─
 ### 1. The material (the "knowledge")
 
 - **What goes in:**
-  - my case studies and the Story section (already in Prismic)
-  - my résumé
   - a large set of questions and answers we write together
+  - one background document: my résumé, LinkedIn and the earlier
+    vinnycodes.com portfolio
+- **What stays out:** the case studies and Story section. They're written
+  for the page, not as facts, so the bot never reads them.
 - **The Q&A lives in Prismic** as its own document type, so answers can be
   added or changed without a deploy. The publish webhook already refreshes
   the site.
@@ -51,8 +53,18 @@ Visitor asks ──▶ /api/ask ──▶ OpenAI (my material in the prompt) ─
   - Say plainly when it doesn't cover something, and point to "Email
     Vinny".
   - Never invent employers, dates or numbers.
+  - Never answer about faith, relationships, where I live, references'
+    contact details or former coworkers. Say those are for me directly
+    and offer "Email Vinny".
+  - Offer a file only when someone asks for it, and only the one they
+    asked for (the CliftonStrengths or the Seven Frequencies report).
+    When an answer mentions a report, its suggested next question is the
+    download (for example "Can I download his CliftonStrengths report?").
   - Stay on topic.
   - End with one suggested next question (the "infinite FAQ").
+- **Downloads:** the reports live in Prismic's media library, and their
+  answers link to them. The chat shows any link to a PDF as a download
+  button, so no new field is needed.
 - **Limits:**
   - a maximum question length
   - a short conversation history
@@ -87,7 +99,10 @@ Visitor asks ──▶ /api/ask ──▶ OpenAI (my material in the prompt) ─
 2. **The Prismic Q&A type.** Then we write the questions and answers
    together, and I approve every one.
 3. **The answer route,** wired into the chat with streaming. Test it with
-   the question set, including questions it should turn down.
+   the question set, including questions it should turn down. Built with
+   the OpenAI SDK's Responses API on `gpt-6.1-terra` (the cheapest current
+   model; `OPENAI_MODEL` overrides it). Suggested questions answer from
+   Prismic as written, without the model.
 4. **The rate limit.**
 5. **The "Email Vinny" button.**
 6. **A line in the chat** saying answers are written by AI from Vinny's

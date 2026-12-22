@@ -380,5 +380,20 @@ export const portfolioFixture = {
     intro:
       'Pick a question or ask your own. Every answer suggests the next one.',
     ...FAQ_CHAT,
+    // On the site these come from Prismic (data/ask.ts).
+    entries: [
+      {
+        status: 'mock',
+        question: 'Who is Vinny?',
+        answer:
+          'Vinny Nyamu is a software engineer in Los Angeles, with six years in the job.',
+      },
+      {
+        status: 'mock',
+        question: 'Can I download his CliftonStrengths report?',
+        answer:
+          'Here’s his full report: [Download the CliftonStrengths report](https://example.com/report.pdf).',
+      },
+    ],
   },
 } as const satisfies PortfolioContent;
