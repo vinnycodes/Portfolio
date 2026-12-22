@@ -752,6 +752,17 @@ interface ProjectDocumentData {
 	meta: prismic.GroupField<Simplify<ProjectDocumentDataMetaItem>>;
 	
 	/**
+	 * Illustrations (show in place of the screenshots) field in *Project*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: project.scenes
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	scenes: prismic.SelectField<"flightstory">;
+	
+	/**
 	 * Screenshots field in *Project*
 	 *
 	 * - **Field Type**: Group

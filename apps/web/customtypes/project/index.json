@@ -97,6 +97,15 @@
           }
         }
       },
+      "scenes": {
+        "type": "Select",
+        "config": {
+          "label": "Illustrations (show in place of the screenshots)",
+          "options": [
+            "flightstory"
+          ]
+        }
+      },
       "images": {
         "type": "Group",
         "config": {
