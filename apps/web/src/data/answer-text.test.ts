@@ -42,4 +42,25 @@ describe('toAnswerText', () => {
       )
     ).toBe('Top five:\n- Focus\n- Learner');
   });
+
+  it('writes images as ![alt](url), without brackets in the alt', () => {
+    expect(
+      toAnswerText(
+        field([
+          { type: 'paragraph', text: 'His desk:', spans: [] },
+          {
+            type: 'image',
+            url: 'https://images.prismic.io/u9hlwc49/desk.jpg?auto=format',
+            alt: 'His [home] desk',
+            copyright: null,
+            dimensions: { width: 1200, height: 800 },
+            edit: { x: 0, y: 0, zoom: 1, background: 'transparent' },
+            id: 'desk',
+          },
+        ])
+      )
+    ).toBe(
+      'His desk:\n![His home desk](https://images.prismic.io/u9hlwc49/desk.jpg?auto=format)'
+    );
+  });
 });

@@ -20,6 +20,15 @@
     max-width: 100%;
   }
 
+  // An answer's image: on its own line, the chat's width at most.
+  .picture {
+    display: block;
+    width: auto;
+    max-height: 22rem;
+    margin: space(2) 0;
+    border-radius: var(--radius-panel);
+  }
+
   // A report to save: icon, name, and "PDF" under it, on its own line.
   .download {
     display: grid;

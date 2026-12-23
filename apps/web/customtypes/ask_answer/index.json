@@ -18,7 +18,7 @@
         "config": {
           "label": "Answer",
           "placeholder": "The approved answer, about Vinny (“Vinny led…”)",
-          "multi": "paragraph,strong,em,hyperlink,list-item"
+          "multi": "paragraph,strong,em,hyperlink,list-item,image"
         }
       },
       "suggested": {

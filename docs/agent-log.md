@@ -4,6 +4,30 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-23 - Ask Vinny: images in answers
+
+### What
+
+- `ask_answer`'s answer field now allows images. `toAnswerText` writes
+  them as `![alt](url)`, and the rules keep them as written, like links.
+- `AnswerText` shows an image on its own line, faded in like the words,
+  at most the chat's width and 22rem tall, asked of Prismic at 900px.
+  Only images from Vinny's Prismic library (`images.prismic.io/u9hlwc49/`)
+  show; any other is left out, so the model can't show one from
+  elsewhere. Suggested answers (shown as written) show theirs too.
+- Tested in the browser with a stand-in answer: the Prismic portrait
+  showed, an outside image was dropped.
+
+### Pitfalls
+
+- `![alt](url)` contains a link, so the link pattern takes an optional
+  `!`, and the streaming cut-off keeps the `!` with a half-written image.
+- The chat keeps line breaks, so the ones around an image doubled the
+  gap; they're dropped, and its margin spaces it.
+- An image only shows when the model uses the answer it's in.
+
+---
+
 ## 2026-12-22 - Ask Vinny: answers as long as the question needs
 
 ### What
