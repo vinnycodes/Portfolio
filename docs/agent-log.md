@@ -4,6 +4,33 @@ Running log of decisions, learnings, and pitfalls encountered during development
 
 ---
 
+## 2026-12-23 - Ask Vinny: answer as fully as the material supports
+
+### What
+
+- The length rule "usually two to five sentences, longer for several
+  things" became "answer as fully as the material supports, with no
+  filler. Use short paragraphs."
+- Both chats now run on `gpt-5.6-terra` via `OPENAI_MODEL` and
+  `STEVENS_NOTES_MODEL` in Vercel (Config, all environments). It sits in
+  OpenAI's free daily data-sharing group, so cost no longer argues for
+  short answers.
+
+### Learnings
+
+- Timed locally on `gpt-5.6-terra`: short questions 1.2-4.5s, broad ones
+  3.4-9.6s. Narrow questions still get two or three sentences; the
+  literal rule didn't add padding or slow answers down.
+- The material sits in `instructions` and is identical every request, so
+  OpenAI's automatic prompt caching applies to it.
+
+### Pitfalls
+
+- Local dev reads the model from `.env.local`; without the two variables
+  there it tests `gpt-6.1-terra`, not what the site runs.
+
+---
+
 ## 2026-12-23 - Ask Vinny: images in answers
 
 ### What
